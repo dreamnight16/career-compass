@@ -63,8 +63,15 @@ npm run dev        # Development
 npm run build      # Production build
 npm run start      # Production server
 npm run typecheck  # TypeScript type check
-npm run lint       # ESLint
+npm run lint       # Same as typecheck (tsc --noEmit)
+npm run test       # Vitest unit tests
 ```
+
+### API authentication (optional)
+
+When `API_AUTH_TOKEN` is set, `/api/chat`, `/api/plan` and `/api/competency` require `Authorization: Bearer <token>`; a missing or wrong token returns 401. The browser token is never embedded in the build: on the first 401 the page asks for the deployment token and stores it only in the current tab's `sessionStorage`, which is cleared when the tab closes. `src/lib/api-client.ts` attaches the header to every request. Token matching is case-sensitive; the `Bearer` scheme name is not.
+
+With `API_AUTH_TOKEN` unset (the local default), authentication is disabled and no prompt appears. Never put the token in `NEXT_PUBLIC_*`, `.env.example` or any committed file; set it as a server-side environment variable on Vercel or another platform. This protects API routes only — it does not replace platform access control or HTTPS. Any script that can read the tab can read the token, so this fits low-sensitivity personal deployments. Rate limiting remains 30 requests per minute per source IP.
 
 ---
 

@@ -10,6 +10,7 @@ import { PersonalityTest } from './PersonalityTest';
 import { toast } from '@/components/ui/toast';
 import { addActivity, getStats } from '@/lib/activity-store';
 import { Beaker, Brain, Download } from 'lucide-react';
+import { apiFetch } from '@/lib/api-client';
 
 /** 导出用户全部本地数据为 JSON 文件（数据主权归用户） */
 function exportAllData(): void {
@@ -100,7 +101,7 @@ export function ProfileDashboard() {
     if (!occupation) return;
     setCompetencyLoading(true);
     try {
-      const res = await fetch('/api/competency', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ occupation }) });
+      const res = await apiFetch('/api/competency', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ occupation }) });
       const json = await res.json();
       if (json.success && isValidCompetencyProfile(json.data)) {
         setCompetencyProfile(json.data);
@@ -258,7 +259,7 @@ export function ProfileDashboard() {
             onClick={async () => {
               setPlanLoading(true);
               try {
-                const res = await fetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile }) });
+                const res = await apiFetch('/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ profile }) });
                 const json = await res.json();
                 if (json.success && json.data?.routes && Array.isArray(json.data.routes)) {
                   const { saveRoutes } = await import('@/lib/route-store');

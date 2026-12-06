@@ -63,8 +63,15 @@ npm run dev        # 開発モード
 npm run build      # 本番ビルド
 npm run start      # 本番サーバー
 npm run typecheck  # TypeScript型チェック
-npm run lint       # ESLint
+npm run lint       # typecheck と同じ（tsc --noEmit）
+npm run test       # Vitest ユニットテスト
 ```
+
+### API 認証（任意）
+
+`API_AUTH_TOKEN` を設定すると、`/api/chat`、`/api/plan`、`/api/competency` は `Authorization: Bearer <token>` を要求し、欠落または不一致なら 401 を返します。ブラウザ側のトークンはビルド成果物に含めません。最初の 401 でデプロイ時に設定したトークンの入力を求め、現在のタブの `sessionStorage` にのみ保存します（タブを閉じると消えます）。すべてのリクエストは `src/lib/api-client.ts` がヘッダーを付与します。トークンは大文字小文字を区別し、`Bearer` スキーム名は区別しません。
+
+`API_AUTH_TOKEN` 未設定（ローカル既定）では認証は無効で、入力は求められません。トークンを `NEXT_PUBLIC_*`、`.env.example`、その他のコミット対象ファイルに書かないでください。Vercel などではサーバー側の環境変数として設定します。この仕組みは API ルートのみを保護し、プラットフォームのアクセス制御や HTTPS の代わりにはなりません。タブを読めるスクリプトはトークンを読めるため、低機密の個人デプロイ向けです。レート制限は引き続き送信元 IP あたり毎分 30 リクエストです。
 
 ---
 

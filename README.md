@@ -67,8 +67,15 @@ npm run dev        # 开发模式
 npm run build      # 生产构建
 npm run start      # 生产运行
 npm run typecheck  # TypeScript 类型检查
-npm run lint       # ESLint 检查
+npm run lint       # 与 typecheck 相同（tsc --noEmit）
+npm run test       # Vitest 单元测试
 ```
+
+### API 鉴权（可选）
+
+设置 `API_AUTH_TOKEN` 后，`/api/chat`、`/api/plan`、`/api/competency` 要求 `Authorization: Bearer <token>`，缺失或错误返回 401。浏览器端不会把令牌打包进构建产物：首次收到 401 时，页面会要求输入部署时设置的令牌，令牌只写入当前标签页的 `sessionStorage`，关闭标签页即失效；所有请求由 `src/lib/api-client.ts` 统一附加请求头。令牌比对区分大小写，`Bearer` 方案名不区分大小写。
+
+不设置 `API_AUTH_TOKEN`（本地默认）时鉴权关闭，不需要输入令牌。不要把令牌写进 `NEXT_PUBLIC_*`、`.env.example` 或任何提交文件；在 Vercel 等平台通过服务端环境变量配置。该机制只保护 API 路由，不替代平台级访问控制或 HTTPS；能读取该标签页的脚本即可读到令牌，适合低敏感度的个人部署。限流仍为每个来源 IP 每分钟 30 次。
 
 ---
 

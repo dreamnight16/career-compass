@@ -63,8 +63,15 @@ npm run dev        # 開發模式
 npm run build      # 生產構建
 npm run start      # 生產執行
 npm run typecheck  # TypeScript 類型檢查
-npm run lint       # ESLint 檢查
+npm run lint       # 與 typecheck 相同（tsc --noEmit）
+npm run test       # Vitest 單元測試
 ```
+
+### API 身分驗證（選用）
+
+設定 `API_AUTH_TOKEN` 後，`/api/chat`、`/api/plan`、`/api/competency` 要求 `Authorization: Bearer <token>`，缺少或錯誤時回傳 401。瀏覽器端不會把權杖打包進建置產物：首次收到 401 時，頁面會要求輸入部署時設定的權杖，權杖只寫入目前分頁的 `sessionStorage`，關閉分頁即失效；所有請求由 `src/lib/api-client.ts` 統一附加標頭。權杖比對區分大小寫，`Bearer` 方案名不區分大小寫。
+
+未設定 `API_AUTH_TOKEN`（本機預設）時關閉驗證，不會要求輸入權杖。不要把權杖寫進 `NEXT_PUBLIC_*`、`.env.example` 或任何提交檔案；請在 Vercel 等平台以伺服器端環境變數設定。此機制只保護 API 路由，不取代平台存取控制或 HTTPS；能讀取該分頁的指令碼即可讀到權杖，適合低敏感度的個人部署。限流仍為每個來源 IP 每分鐘 30 次。
 
 ---
 

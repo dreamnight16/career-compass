@@ -6,6 +6,7 @@ import { extractProfile } from '@/lib/profile-extractor';
 import { addActivity } from '@/lib/activity-store';
 import { hasRoutes as clientHasRoutes } from '@/lib/route-store';
 import { parseSourcesLine, stripDoneMarker } from '@/lib/stream-protocol';
+import { apiFetch } from '@/lib/api-client';
 
 const WELCOME_MESSAGE: ChatMessage = {
   role: 'assistant', timestamp: new Date().toISOString(),
@@ -66,7 +67,7 @@ export function ChatInterface() {
     streamingRef.current = '';
 
     try {
-      const res = await fetch('/api/chat', {
+      const res = await apiFetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: newMessages, hasRoutes: clientHasRoutes() }),
