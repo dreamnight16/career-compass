@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.3.0] - 2026-12-07
 
 ### Changed
 - 视觉语言迁移到 DNDL 2.0（实现 2.0.0，来源 `dreamnight16/dreamnight-design @ 72b8eb4`）：
