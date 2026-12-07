@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-// DNDL（DreamNight Design Language）以确定版本引入，保留同级关系。
-// 版本与来源见 public/vendor/dndl/VERSION；文件请勿就地改动数值。
+// DNDL 2.0 以固定上游提交引入；版本与文件清单见 public/vendor/dndl/VERSION。
+// vendor 目录与上游逐字节一致，token 数值只能由上游 tokens.json 生成。
 import './globals.css';
+import { DndlRuntime } from '@/components/dndl-runtime';
 import { Toaster } from '@/components/ui/toast';
 
 export const metadata: Metadata = {
@@ -10,27 +11,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F9FBFA',
+  themeColor: '#EFEADC',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" data-product="lab">
       <head>
-        {/* DNDL · Implementation 1.1.0 · 品牌基准 DNDL v1.0 */}
-        <link rel="stylesheet" href="/vendor/dndl/tokens.css" />
-        <link rel="stylesheet" href="/vendor/dndl/materials.css" />
-        <link rel="stylesheet" href="/vendor/dndl/motion.css" />
+        <link rel="stylesheet" href="/vendor/dndl/css/dndl.css" />
       </head>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        <a
-          href="#cc-main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:bg-dn-ink focus:px-4 focus:py-2 focus:text-dn-on-ink"
-        >
+      <body className="min-h-screen antialiased">
+        <a href="#cc-main" className="skip">
           跳到主要内容
         </a>
         {children}
         <Toaster />
+        <DndlRuntime />
       </body>
     </html>
   );

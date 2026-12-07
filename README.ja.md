@@ -11,6 +11,27 @@
 
 ---
 
+## スクリーンショット
+
+現在の本番ビルド（`npm run build` + `npm start`）から撮影したもので、設計稿や旧版の画像ではありません。
+
+| ホーム · 1440×900 | コーチングワークベンチ · 1440×900 |
+| --- | --- |
+| ![ホーム：巨大なタイトル、2つの入口、181専攻の初任給サンプルを示すインクのデータ面](docs/screenshots/home-1440.png) | ![ワークベンチ：コーチング会話、ロールカード、任意の補助パネル](docs/screenshots/main-1440.png) |
+| 巨大な「歧点」と181専攻の初任給サンプル。データ面は静的でリアルタイムではないと明記。 | 左に会話、右に8次元ロールカード。6/8未満では情報を並べるだけで推薦しない。 |
+
+| ホーム · 390×844 | ワークベンチ · 390×844 |
+| --- | --- |
+| ![モバイルのホーム：1列のタイトル、2つの入口、インクのデータ面](docs/screenshots/home-390.png) | ![モバイルのワークベンチ：1列の会話、入力欄、下部ナビゲーション](docs/screenshots/main-390.png) |
+| モバイルでは1列にし、操作領域の後にデータ面を置く。横スクロールはない。 | ロールカードは上部の入口に畳み、下部はコーチ・プロフィール・経路探索・その他を残す。 |
+
+| 読み込み · 1440×900 | 失敗 · 1440×900 |
+| --- | --- |
+| ![ワークベンチの読み込み状態：実色パネル、プレースホルダー線、読み込み表示](docs/screenshots/loading-1440.png) | ![会話の失敗状態：API未設定の案内と引き続き使えるローカル機能](docs/screenshots/failure-1440.png) |
+| 本番ビルドの初回描画待ち。プレースホルダー線はデータを偽装しない。 | `/api/chat` が503を返すと会話を止め、引き続き使えるローカル機能を明示する。 |
+
+---
+
 ## なぜこれを作ったのか
 
 多くの大学生は三年生になるまで「自分は何をしたいのか」を考え始めません。大学院？就職？公務員？留学？どの道にも賛成派と反対派がいて、誰の言うことが正しいのかわかりません。
@@ -49,7 +70,7 @@ cd career-compass
 npm install
 
 cp .env.example .env
-# .envを編集し、ANTHROPIC_API_KEYを設定
+# AI は任意です。キーがなくてもプロフィール、リソース、比較、診断、経路シミュレーションは利用できます
 
 npm run dev
 ```
@@ -87,9 +108,52 @@ npm run test       # Vitest ユニットテスト
 | [TypeScript](https://www.typescriptlang.org/) | 型安全性 |
 | [shadcn/ui](https://ui.shadcn.com/) | UIコンポーネントライブラリ |
 | [Tailwind CSS](https://tailwindcss.com/) | スタイリングシステム |
-| [Claude API](https://docs.anthropic.com/) | AIチャットエンジン |
+| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI文法、token、マテリアル、モーション。固定版を `public/vendor/dndl` に vendored |
+| [Claude API](https://docs.anthropic.com/) | 任意のAIチャット／計画支援 |
 | [lucide-react](https://lucide.dev/) | アイコンライブラリ |
 | ブラウザ localStorage + 静的 JSON | チャット（直近 50 件）、プロフィール、意思決定ログ、実績などのローカル状態。コンテンツデータは `public/data/*.json` から取得し、サーバー側 DB はありません |
+
+---
+
+## プロジェクト構成
+
+```
+career-compass/
+├── src/
+│   ├── app/
+│   │   ├── api/{chat,plan,competency}/  # サーバールート（認証 + レート制限）
+│   │   ├── main/page.tsx                # ワークベンチ外殻：DNDL rail + コンテンツルーター
+│   │   ├── layout.tsx                   # ルートレイアウト：DNDL 読み込み、data-product=lab
+│   │   ├── page.tsx                     # ホーム
+│   │   └── globals.css                  # shadcn -> --sys-* マッピング、.cc-* 製品レイヤー
+│   ├── components/
+│   │   ├── landing/                     # HeroSection、FeatureGrid
+│   │   ├── layout/                      # AppSidebar、ContentRouter
+│   │   ├── chat/                        # ChatInterface、MessageBubble、ProfileCard、CoachWorkspace
+│   │   ├── onboarding/                  # WelcomeGuide
+│   │   ├── explore/ · profile/ · routes/ · decisions/ · history/
+│   │   └── ui/                          # 共通部品と DNDL アダプター
+│   ├── data/
+│   │   ├── resources.ts                 # リソース索引（310+ のキュレーションリンク）
+│   │   └── knowledge/                    # 原子的な知識ベース（7次元）
+│   ├── lib/                              # ai、rag、planner、data-store、achievement…
+│   └── types/
+├── public/
+│   ├── vendor/dndl/                      # DNDL 2.0：css、js、tokens.json、fonts、VERSION
+│   └── data/*.json                       # 給与・都市・業界などの静的データ
+├── docs/
+│   ├── screenshots/                      # README 用スクリーンショット（本番ビルド）
+│   ├── design-process/                   # DNDL 導入と情報アーキテクチャ
+│   └── superpowers/                      # 製品・知識ベース・MVP の設計資料
+├── knowledge-crawler/                    # 知識ベースクローラー（Python）
+├── .github/                              # CI、Issue/PR テンプレート
+├── README.md / README.en.md / README.zh-Hant.md / README.ja.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── CHANGELOG.md
+└── LICENSE
+```
 
 ---
 
@@ -131,6 +195,16 @@ python main.py
 - 知識ベースの原子データの改善
 - AIプロンプトの改良
 - バグ報告や機能リクエスト
+
+---
+
+## 設計ドキュメント
+
+- [DNDL 2.0 の導入と情報アーキテクチャ](docs/design-process/dndl-adoption.md)
+- [設計の導出：CIP CASVE から四段階の進路盤へ](docs/design-process/design-derivation.md)
+- [製品設計ドキュメント](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
+- [知識ベース設計ドキュメント](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)
+- [MVP 実装計画](docs/superpowers/plans/2026-07-16-college-career-maze-mvp.md)
 
 ---
 

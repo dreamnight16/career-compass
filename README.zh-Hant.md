@@ -11,6 +11,27 @@
 
 ---
 
+## 介面
+
+四張核心頁截圖來自目前的生產構建（`npm run build` + `npm start`），不是設計稿或舊版截圖。
+
+| 首頁 · 1440×900 | 決策教練工作台 · 1440×900 |
+| --- | --- |
+| ![歧點首頁：巨字標題、雙入口與 181 個科系起薪樣本的 Ink 資料場](docs/screenshots/home-1440.png) | ![歧點工作台：決策教練對話、角色卡與可選輔助面板](docs/screenshots/main-1440.png) |
+| 巨字「歧點」與 181 個大學部科系的起薪樣本；資料場標示為靜態、非即時。 | 左側對話、右側 8 維角色卡；6/8 之前只攤開資訊，不給推薦。 |
+
+| 首頁 · 390×844 | 工作台 · 390×844 |
+| --- | --- |
+| ![歧點首頁行動版：單欄標題、雙入口與 Ink 資料場](docs/screenshots/home-390.png) | ![歧點工作台行動版：單欄對話、輸入區與底部導覽](docs/screenshots/main-390.png) |
+| 行動版改為單欄，操作區之後接資料場，沒有橫向捲動。 | 角色卡收合為頂部入口，底部保留決策教練、個人畫像、路徑探索與「更多」。 |
+
+| 載入態 · 1440×900 | 失敗態 · 1440×900 |
+| --- | --- |
+| ![工作台首屏載入態：實色面板、佔位線與載入提示](docs/screenshots/loading-1440.png) | ![對話失敗態：API 未設定提示與仍可使用的本機模組說明](docs/screenshots/failure-1440.png) |
+| 生產構建預渲染的首屏等待狀態；佔位線不偽造資料。 | `/api/chat` 回傳 503 時，對話停止並明確列出仍可使用的本機模組。 |
+
+---
+
 ## 為什麼要做這個
 
 上大學的時候，很多人到大三才開始想「我到底要幹嘛」。考研？工作？考公？出國？每條路都有人說好有人說坑，不知道誰說的是真的。
@@ -87,9 +108,52 @@ npm run test       # Vitest 單元測試
 | [TypeScript](https://www.typescriptlang.org/) | 類型安全 |
 | [shadcn/ui](https://ui.shadcn.com/) | UI 組件庫 |
 | [Tailwind CSS](https://tailwindcss.com/) | 樣式系統 |
+| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI 語法、token、材質與動態；固定版本 vendored 到 `public/vendor/dndl` |
 | [Claude API](https://docs.anthropic.com/) | 選用的 AI 對話與規劃輔助 |
 | [lucide-react](https://lucide.dev/) | 圖標庫 |
 | 瀏覽器 localStorage + 靜態 JSON | 對話（最近 50 條）、畫像、決策日誌、成就等本機狀態；內容資料來自 `public/data/*.json`，無伺服器端資料庫 |
+
+---
+
+## 專案結構
+
+```
+career-compass/
+├── src/
+│   ├── app/
+│   │   ├── api/{chat,plan,competency}/  # 伺服器路由（驗證 + 限流）
+│   │   ├── main/page.tsx                # 工作台外殼：DNDL rail + 內容路由
+│   │   ├── layout.tsx                   # 根佈局：載入 DNDL、data-product=lab
+│   │   ├── page.tsx                     # 首頁
+│   │   └── globals.css                  # shadcn -> --sys-* 映射、.cc-* 產品層
+│   ├── components/
+│   │   ├── landing/                     # HeroSection、FeatureGrid
+│   │   ├── layout/                      # AppSidebar、ContentRouter
+│   │   ├── chat/                        # ChatInterface、MessageBubble、ProfileCard、CoachWorkspace
+│   │   ├── onboarding/                  # WelcomeGuide
+│   │   ├── explore/ · profile/ · routes/ · decisions/ · history/
+│   │   └── ui/                          # 通用元件與 DNDL 適配
+│   ├── data/
+│   │   ├── resources.ts                 # 資源索引（310+ 策展連結）
+│   │   └── knowledge/                    # 原子知識庫（7 維度）
+│   ├── lib/                              # ai、rag、planner、data-store、achievement…
+│   └── types/
+├── public/
+│   ├── vendor/dndl/                      # DNDL 2.0：css、js、tokens.json、fonts、VERSION
+│   └── data/*.json                       # 薪資、城市、行業等靜態資料
+├── docs/
+│   ├── screenshots/                      # README 截圖（生產構建）
+│   ├── design-process/                   # DNDL 接入與資訊架構
+│   └── superpowers/                      # 產品設計、知識庫設計、MVP 計畫
+├── knowledge-crawler/                    # 知識庫爬蟲（Python）
+├── .github/                              # CI、Issue/PR 模板
+├── README.md / README.en.md / README.zh-Hant.md / README.ja.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── CHANGELOG.md
+└── LICENSE
+```
 
 ---
 
@@ -131,6 +195,16 @@ python main.py
 - 完善知識庫原子數據
 - 改進 AI 提示詞
 - 報告 Bug 或提出功能請求
+
+---
+
+## 設計文件
+
+- [DNDL 2.0 接入與資訊架構](docs/design-process/dndl-adoption.md)
+- [設計推導：從 CIP CASVE 到四段路](docs/design-process/design-derivation.md)
+- [產品設計文件](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
+- [知識庫設計文件](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)
+- [MVP 實作計畫](docs/superpowers/plans/2026-07-16-college-career-maze-mvp.md)
 
 ---
 

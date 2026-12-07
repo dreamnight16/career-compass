@@ -51,11 +51,11 @@ const TOTAL = QUESTIONS.length;
 
 /** 维度色全部取自 DNDL Token，不在组件里写死十六进制色值 */
 const DIM_INFO: Record<string, { name: string; high: string; low: string; color: string }> = {
-  O: { name: '开放性', high: '好奇心强、有创造力、喜欢新体验', low: '务实、传统、喜欢常规', color: 'var(--dn-violet)' },
-  C: { name: '尽责性', high: '自律、有条理、追求卓越', low: '随性、灵活、不拘小节', color: 'var(--dn-emerald)' },
-  E: { name: '外向性', high: '社交活跃、充满能量、乐观', low: '内向、安静、喜欢独处', color: 'var(--dn-amber)' },
-  A: { name: '宜人性', high: '友善、乐于助人、容易合作', low: '直率、独立、有主见', color: 'var(--dn-cyan)' },
-  N: { name: '情绪稳定性', high: '抗压、情绪平稳、从容冷静', low: '敏感、容易焦虑、情绪波动', color: 'var(--dn-crimson)' },
+  O: { name: '开放性', high: '好奇心强、有创造力、喜欢新体验', low: '务实、传统、喜欢常规', color: 'var(--ref-lilac)' },
+  C: { name: '尽责性', high: '自律、有条理、追求卓越', low: '随性、灵活、不拘小节', color: 'var(--ref-mint)' },
+  E: { name: '外向性', high: '社交活跃、充满能量、乐观', low: '内向、安静、喜欢独处', color: 'var(--ref-acid)' },
+  A: { name: '宜人性', high: '友善、乐于助人、容易合作', low: '直率、独立、有主见', color: 'var(--ref-moe-sky)' },
+  N: { name: '情绪稳定性', high: '抗压、情绪平稳、从容冷静', low: '敏感、容易焦虑、情绪波动', color: 'var(--ref-coral)' },
 };
 
 const CAREER_MAP: Record<string, string[]> = {

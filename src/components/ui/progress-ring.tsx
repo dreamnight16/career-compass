@@ -17,10 +17,10 @@ interface ProgressRingProps {
 /** 进度档位 → DNDL 品牌 Token + 文字语义。
  *  档位不只靠颜色表达：同一档位的文字同时写进 aria-label。 */
 function ringTier(pct: number): { token: string; label: string } {
-  if (pct >= 0.75) return { token: '--dn-emerald', label: '接近达标' };
-  if (pct >= 0.5)  return { token: '--dn-cyan', label: '过半' };
-  if (pct >= 0.25) return { token: '--dn-teal', label: '推进中' };
-  return { token: '--dn-steel', label: '起步' };
+  if (pct >= 0.75) return { token: '--ref-mint', label: '接近达标' };
+  if (pct >= 0.5)  return { token: '--ref-moe-sky', label: '过半' };
+  if (pct >= 0.25) return { token: '--ref-lilac', label: '推进中' };
+  return { token: '--ref-slate', label: '起步' };
 }
 
 export function ProgressRing({ value, total, size = 36, strokeWidth = 3, className }: ProgressRingProps) {

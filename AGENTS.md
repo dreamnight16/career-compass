@@ -38,30 +38,36 @@ npm run typecheck  # tsc --noEmit
 npm run test       # vitest
 ```
 
-## Design System — DNDL (DreamNight Design Language)
+## Design System — DNDL 2.0 (DreamNight Design Language)
 
-The product uses DNDL v1.0 (implementation 1.1.0). Read `docs/design-process/dndl-adoption.md`
-for how it is wired in, and `public/vendor/dndl/VERSION` for the pinned source.
+The product uses DNDL 2.0 (implementation 2.0.0, upstream `72b8eb4`). Read
+`docs/design-process/dndl-adoption.md` for how it is wired in, and
+`public/vendor/dndl/VERSION` for the pinned source.
 
-- Token source of truth: `public/vendor/dndl/tokens.css` (loaded via `<link>` in `src/app/layout.tsx`).
-  **These five vendored files are byte-identical to upstream — never edit values in place.**
-- `src/app/globals.css` maps shadcn semantic variables onto `--dn-*` and defines the
-  product-local `.cc-*` classes. Do not redefine brand primitives there.
-- Use semantic tokens (`bg-background`, `text-foreground`, `border-border`) or the
-  `bg-dn-*` / `text-dn-*` brand utilities. Never hardcode a colour.
+- Token source of truth: `public/vendor/dndl/tokens.json`. The token block in
+  `public/vendor/dndl/css/dndl.css` is generated from it. **Vendored files are byte-identical
+  to upstream — never edit values in place.**
+- `src/app/layout.tsx` loads `css/dndl.css` and mounts `DndlRuntime`; the document uses
+  `data-product="lab"` (the documented light palette). `js/dndl.js` only drives reveal,
+  stagger and spatial motion.
+- `src/app/globals.css` maps shadcn semantic variables onto `--sys-*` and defines the
+  product-local `--cc-*` / `.cc-*` layer. Do not redefine brand primitives there.
+- Use semantic tokens (`bg-background`, `text-foreground`, `border-border`) first. The
+  Tailwind `dn-*` aliases map to 2.0 reference tokens for the modules that still use them.
 
 Rules that are easy to get wrong:
 
 - **Tailwind v3 silently drops opacity modifiers on `var()` colours.** `bg-primary/10`
   and `text-muted-foreground/40` generate *nothing*. Use full-strength tokens, or the
-  `.cc-tint-*` classes for light tints.
-- Text on a brand colour field uses `text-dn-on-color`; text on the Ink field uses
-  `text-dn-on-ink`. Never `text-white`.
-- `text-muted-foreground` (`#5B716B`) is the only secondary text colour allowed on light
-  backgrounds. The raw `--dn-ink-muted` must not be used for small text.
-- Default radius is 0. `rounded-full` is allowed only for avatars, icon circles and status dots.
-- Shadows explain elevation only (Level 0/1 = none). Acrylic (`.dn-acrylic`) is for overlays
-  only and must keep an opaque fallback.
-- Entrance animation plays once on load (`.dn-rise` + `--dn-enter-index`); never replay it on
-  data refresh. No decorative infinite motion.
+  `.cc-tint-*` classes for tints.
+- Text on the Ink field uses `text-[var(--cc-on-ink)]`; text on a brand colour field uses
+  `text-[var(--ref-ink)]`. Never `text-white`.
+- `text-muted-foreground` maps to `--sys-muted`; it is the only secondary text colour for
+  small text. Do not reach for raw reference tokens to dim text.
+- Shape follows the `--shape-*` scale. Product surfaces use `.d-card` / `.d-panel`;
+  `rounded-full` is only for avatars, dots and status marks.
+- No gradients, glass, blur, inner highlights or acrylic. Surfaces are solid; shadows use
+  `--elev-*` only to explain elevation.
+- Entrance motion comes from DNDL reveal/stagger and runs once; do not replay it on data
+  refresh and do not add decorative infinite motion. Respect reduced-motion.
 - Never fabricate dynamic data. Static values must be labelled as static.

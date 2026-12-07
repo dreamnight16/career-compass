@@ -61,7 +61,7 @@ export function BadgeUnlockOverlay({ badge, onClose }: BadgeUnlockOverlayProps) 
   if (phase === 'exiting') {
     return (
       <div className="fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-200 opacity-0">
-        <div className="absolute inset-0" style={{ background: 'var(--dn-overlay)' }} onClick={handleClose} />
+        <div className="absolute inset-0" style={{ background: 'color-mix(in srgb, var(--ref-night) 78%, transparent)' }} onClick={handleClose} />
       </div>
     );
   }
@@ -74,7 +74,7 @@ export function BadgeUnlockOverlay({ badge, onClose }: BadgeUnlockOverlayProps) 
       {/* Backdrop：DNDL 覆盖层实色，不再用 bg-black 与 backdrop-blur */}
       <div
         className="absolute inset-0"
-        style={{ background: 'var(--dn-overlay)' }}
+        style={{ background: 'color-mix(in srgb, var(--ref-night) 78%, transparent)' }}
         onClick={handleClose}
         aria-hidden="true"
       />

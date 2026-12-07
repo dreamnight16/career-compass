@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { Sparkles, UserCircle, Map, ArrowRight, X } from 'lucide-react';
+import { ArrowRight, Check, Map, Sparkles, UserCircle, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 const STEPS = [
@@ -28,7 +28,6 @@ export function WelcomeGuide() {
     setVisible(false);
   };
 
-  // Esc 关闭
   useEffect(() => {
     if (!visible) return;
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') dismiss(); };
@@ -36,7 +35,6 @@ export function WelcomeGuide() {
     return () => document.removeEventListener('keydown', handler);
   }, [visible]);
 
-  // 打开时焦点移入对话框；关闭后焦点回到打开前的元素
   useEffect(() => {
     if (!visible) return;
     restoreRef.current = (document.activeElement as HTMLElement | null) ?? null;
@@ -47,7 +45,6 @@ export function WelcomeGuide() {
     };
   }, [visible]);
 
-  // 键盘可达：Tab 焦点保持在对话框内循环
   const trapFocus = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'Tab') return;
     const nodes = panelRef.current?.querySelectorAll<HTMLElement>(
@@ -64,7 +61,10 @@ export function WelcomeGuide() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[color:var(--dn-overlay)] p-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      style={{ backgroundColor: 'color-mix(in srgb, var(--ref-night) 80%, transparent)' }}
+    >
       <div
         ref={panelRef}
         role="dialog"
@@ -72,51 +72,72 @@ export function WelcomeGuide() {
         aria-labelledby="welcome-guide-title"
         tabIndex={-1}
         onKeyDown={trapFocus}
-        className="spring-in dn-acrylic dn-elevation-4 w-full max-w-md p-8"
+        className="w-full max-w-[520px] border-[1.5px] border-[var(--sys-ink)] bg-[var(--sys-surface)] p-6 shadow-[var(--shadow-far)] outline-none sm:p-8"
       >
         <div className="mb-6 flex items-start justify-between gap-4">
-          <h2 id="welcome-guide-title" className="cc-h2 text-foreground">👋 欢迎来到歧点</h2>
-          <button onClick={dismiss} aria-label="关闭欢迎引导"
-            className="dn-interactive dn-focus -mr-2 -mt-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground">
+          <div>
+            <p className="cc-kicker text-muted-foreground">四段路 / 第一次来</p>
+            <h2 id="welcome-guide-title" className="cc-h2 mt-2 text-foreground">先看清楚，再决定</h2>
+          </div>
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label="关闭欢迎引导"
+            className="dn-focus -mr-2 -mt-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground"
+          >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
+        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+          歧点不替你选路。它把每条路的薪资、时间、自由度和代价摆出来，决定仍由你做。
+        </p>
+
         <div className="mb-6 space-y-2">
           {STEPS.map((s, i) => {
-            const isActive = i === step;
-            const isDone = i < step;
-            const onField = isActive || isDone;
+            const active = i === step;
+            const done = i < step;
+            const onField = active || done;
             return (
-              <button key={i} onClick={() => setStep(i)}
-                aria-current={isActive ? 'step' : undefined}
-                className={`dn-focus flex min-h-11 w-full items-center gap-4 border px-4 py-3.5 text-left transition-colors duration-hover ${
-                  isActive ? 'border-transparent bg-dn-teal' : isDone ? 'border-transparent bg-dn-emerald' : 'border-border bg-secondary'
-                }`}>
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center ${
-                  onField ? 'bg-dn-ink text-dn-on-ink' : 'bg-dn-divider text-muted-foreground'
-                }`}>
+              <button
+                key={s.title}
+                type="button"
+                onClick={() => setStep(i)}
+                aria-current={active ? 'step' : undefined}
+                className={`dn-focus flex min-h-14 w-full items-center gap-4 border px-4 py-3 text-left transition-colors ${
+                  active
+                    ? 'border-[var(--ref-moe-sky)] bg-[var(--ref-moe-sky)] text-[var(--ref-ink)]'
+                    : done
+                      ? 'border-[var(--ref-mint)] bg-[var(--ref-mint)] text-[var(--ref-ink)]'
+                      : 'border-[var(--sys-line-strong)] bg-[var(--sys-surface-2)] text-foreground'
+                }`}
+              >
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center ${onField ? 'bg-[var(--cc-ink)] text-[var(--cc-on-ink)]' : 'bg-[var(--sys-line)] text-muted-foreground'}`}>
                   <s.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
-                  <span className={`block text-base font-medium ${onField ? 'text-dn-on-color' : 'text-foreground'}`}>{s.title}</span>
-                  <span className={`mt-0.5 block text-sm ${onField ? 'text-dn-on-color' : 'text-muted-foreground'}`}>{s.desc}</span>
+                  <span className="block text-sm font-bold">{s.title}</span>
+                  <span className={`mt-0.5 block text-xs leading-relaxed ${onField ? 'text-[var(--ref-ink)] opacity-80' : 'text-muted-foreground'}`}>{s.desc}</span>
                 </span>
-                {isDone && <span className="cc-kicker ml-auto shrink-0 text-dn-on-color">✓ 已完成</span>}
-                {isActive && <span className="cc-kicker ml-auto shrink-0 text-dn-on-color">当前</span>}
+                {done && <Check className="ml-auto h-4 w-4 shrink-0" aria-label="已完成" />}
+                {active && <span className="cc-kicker ml-auto shrink-0">当前</span>}
               </button>
             );
           })}
         </div>
 
-        <button onClick={() => { dismiss(); router.push('/main?tab=coach'); }}
-          className="dn-interactive dn-focus flex min-h-11 w-full items-center justify-center gap-2 bg-primary px-5 py-3 text-base font-medium text-primary-foreground">
+        <button
+          type="button"
+          onClick={() => { dismiss(); router.push('/main?tab=coach'); }}
+          className="d-btn w-full"
+        >
           开始探索 <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
-        {/* 该按钮直接落在 acrylic 覆盖层上：`--dn-text-secondary` 只在 Canvas/Surface
-            平面验证过，半透明底的实际对比度随背后内容变化，因此这里用可读的正文语义色。 */}
-        <button onClick={dismiss}
-          className="dn-focus mt-2 flex min-h-11 w-full items-center justify-center py-2 text-sm text-foreground underline decoration-1 underline-offset-4 hover:decoration-2">
+        <button
+          type="button"
+          onClick={dismiss}
+          className="dn-focus mt-2 flex min-h-11 w-full items-center justify-center py-2 text-sm text-muted-foreground underline decoration-1 underline-offset-4 hover:text-foreground"
+        >
           跳过，直接进入
         </button>
       </div>

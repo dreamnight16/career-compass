@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { ChatInterface } from '@/components/chat/ChatInterface';
+import { CoachWorkspace } from '@/components/chat/CoachWorkspace';
 import { ResourceBrowser } from '@/components/chat/ResourceBrowser';
 import { ProfileDashboard } from '@/components/profile/ProfileDashboard';
 import { RouteBoard } from '@/components/routes/RouteBoard';
@@ -12,7 +12,7 @@ import { DecisionJournal } from '@/components/decisions/DecisionJournal';
 
 /**
  * 所有模块同时挂载，通过 display 切换，避免切换时丢失状态。
- * `?tab=` 取值与导航信息架构一一对应，未知取值回落到 `coach`。
+ * ?tab= 取值与导航信息架构一一对应，未知取值回落到 coach。
  */
 const TABS = ['coach', 'profile', 'resources', 'routes', 'journal', 'explore', 'sim', 'careers'] as const;
 
@@ -22,9 +22,9 @@ export function ContentRouter() {
   const tab = (TABS as readonly string[]).includes(raw) ? raw : 'coach';
 
   return (
-    <div id="cc-main" className="flex-1 overflow-hidden pb-16 lg:pb-0">
+    <div id="cc-main" className="min-h-0 flex-1 overflow-hidden">
       <div className={tab === 'coach' ? 'h-full' : 'hidden'}>
-        <ChatInterface />
+        <CoachWorkspace />
       </div>
       <div className={tab === 'profile' ? 'h-full' : 'hidden'}>
         <ProfileDashboard />

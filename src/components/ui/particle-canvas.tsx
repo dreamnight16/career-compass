@@ -20,33 +20,16 @@ interface ParticleCanvasProps {
   onComplete?: () => void;
 }
 
-/** DNDL Token 兜底值：仅在 getComputedStyle 读不到 Token 时使用（SSR / Token 文件未加载）。 */
-const TOKEN_FALLBACK: Record<string, string> = {
-  '--dn-teal': '#59AAA5',
-  '--dn-cyan': '#70B2D1',
-  '--dn-emerald': '#72AD8C',
-  '--dn-violet': '#A18BC8',
-  '--dn-amber': '#D4AC65',
-  '--dn-orange': '#D78E74',
-  '--dn-steel': '#829BA9',
-  '--dn-ink-secondary': '#657B77',
-  '--dn-ink-muted': '#82938F',
-};
-
 function readToken(name: string): string {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return TOKEN_FALLBACK[name] ?? TOKEN_FALLBACK['--dn-teal'];
-  }
-  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  return value || TOKEN_FALLBACK[name] || TOKEN_FALLBACK['--dn-teal'];
+  if (typeof window === 'undefined' || typeof document === 'undefined') return 'transparent';
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'transparent';
 }
 
-/** 粒子配色全部来自 DNDL Token，不使用品牌外颜色或金色渐变。
- *  gold-spark 改为 Amber / Orange / Cyan / Teal 的品牌组合。 */
+/** 粒子配色全部来自 DNDL 2.0 reference token，不使用品牌外颜色。 */
 const TOKENS_BY_MODE: Record<ParticleMode, string[]> = {
-  'confetti': ['--dn-teal', '--dn-cyan', '--dn-emerald', '--dn-violet', '--dn-amber', '--dn-orange', '--dn-steel'],
-  'gold-spark': ['--dn-amber', '--dn-orange', '--dn-cyan', '--dn-teal'],
-  'smoke': ['--dn-ink-secondary', '--dn-ink-muted', '--dn-ink-secondary'],
+  'confetti': ['--ref-mint', '--ref-moe-sky', '--ref-acid', '--ref-lilac', '--ref-coral', '--ref-moe-cream', '--ref-slate'],
+  'gold-spark': ['--ref-acid', '--ref-coral', '--ref-moe-sky', '--ref-mint'],
+  'smoke': ['--ref-slate', '--sys-muted', '--ref-slate'],
 };
 
 function colorsByMode(mode: ParticleMode): string[] {

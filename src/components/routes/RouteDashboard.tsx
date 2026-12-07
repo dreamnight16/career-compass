@@ -154,7 +154,7 @@ export function RouteDashboard() {
                       {idx > 0 && (
                         <div className="relative flex items-center w-10 h-12">
                           <div className="w-full h-[2px]"
-                            style={{ background: isDone ? 'var(--dn-emerald)' : isActive ? 'var(--dn-teal)' : 'var(--dn-divider)' }}
+                            style={{ background: isDone ? 'var(--ref-mint)' : isActive ? 'var(--ref-lilac)' : 'var(--sys-line)' }}
                           />
                           {isActive && (
                             <div className="absolute top-1/2 left-0 w-2 h-2 bg-dn-teal" style={{ transform: 'translate(-50%, -50%)' }} />

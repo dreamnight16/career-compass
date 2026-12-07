@@ -18,17 +18,17 @@ interface IndustryRow { name: string; nonPrivate: number; private: number }
 
 // ── Constants ────────────────────────────────────────────────
 
-/* 图表系列色：直接引用 DNDL 品牌实色 Token（--dn-*），不再使用 Tailwind 默认调色板。
+/* 图表系列色直接引用 DNDL 2.0 reference token，不再使用 Tailwind 默认调色板。
    语义固定，同一颜色在不同图表里表达同一件事：
-     teal    = 品牌主序列        cyan    = 数据 / 常规通道
-     emerald = 达标 / 完成       violet  = 探索 / 长期投入
-     amber   = 提醒 / 待关注     orange  = 活动 / 次级强调
-     steel   = 中性信息          crimson = 差距 / 风险
+     mint      = 品牌主序列      moe-sky = 数据 / 常规通道
+     mint      = 达标 / 完成     lilac   = 探索 / 长期投入
+     acid      = 提醒 / 待关注   coral   = 活动 / 次级强调
+     moe-cream = 中性信息        coral   = 差距 / 风险
    缺陷 1：Tailwind v3 无法给 var(--x) 应用透明度修饰符，所以这里一律按实色使用，
    需要更淡的层级时改用 Canvas/Surface 平面或 Divider 分隔线，而不是降低 alpha。 */
 const DN_SERIES_COLORS = [
-  'var(--dn-teal)', 'var(--dn-cyan)', 'var(--dn-emerald)', 'var(--dn-violet)',
-  'var(--dn-amber)', 'var(--dn-orange)', 'var(--dn-steel)', 'var(--dn-crimson)',
+  'var(--ref-mint)', 'var(--ref-moe-sky)', 'var(--ref-mint)', 'var(--ref-lilac)',
+  'var(--ref-acid)', 'var(--ref-coral)', 'var(--ref-moe-cream)', 'var(--ref-coral)',
 ];
 const MAJOR_COLORS = DN_SERIES_COLORS;
 const SERIES_COLORS = DN_SERIES_COLORS;

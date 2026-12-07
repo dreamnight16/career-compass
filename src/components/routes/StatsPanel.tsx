@@ -112,14 +112,14 @@ export function StatsPanel(_props: StatsPanelProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{ stroke: 'var(--dn-teal, #59AAA5)' }}
+            style={{ stroke: 'var(--ref-mint)' }}
           />
           {weekDays.map((d, i) => {
             const x = i * (200 / (weekDays.length - 1));
             const y = 60 - (d.count / maxCount) * 50;
             return (
               <g key={d.date}>
-                <circle cx={x} cy={y} r="3" style={{ fill: 'var(--dn-teal, #59AAA5)' }} />
+                <circle cx={x} cy={y} r="3" style={{ fill: 'var(--ref-mint)' }} />
                 <title>{d.date}: {d.count} 次</title>
               </g>
             );

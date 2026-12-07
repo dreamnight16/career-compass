@@ -51,15 +51,15 @@ const TREE: Node[] = [
    结果图标块直接使用同一实色场（原先把 `color + '15'` 拼接成带 alpha 的十六进制，
    既不是 DNDL 颜色，也依赖字符串拼接，已删除）。 */
 const DIR_FIELDS: Record<string, string> = {
-  '就业路径': 'var(--dn-cyan)',
-  '升学路径': 'var(--dn-violet)',
-  '留学路径': 'var(--dn-emerald)',
-  '体制路径': 'var(--dn-steel)',
+  '就业路径': 'var(--ref-moe-sky)',
+  '升学路径': 'var(--ref-lilac)',
+  '留学路径': 'var(--ref-mint)',
+  '体制路径': 'var(--ref-moe-cream)',
 };
-const DIR_FALLBACK_FIELD = 'var(--dn-teal)';
+const DIR_FALLBACK_FIELD = 'var(--ref-mint)';
 
 /* 选择按钮的实色场：第一步的四个方向按上面的语义取色，
-   后续步骤按位置轮换品牌实色。文字一律用 text-dn-on-color（#102A27），不使用 text-white。 */
+   后续步骤按位置轮换 reference 实色。文字使用 dn-on-color 角色，不使用 text-white。 */
 const DIR_CHOICE_FIELDS: Record<string, string> = {
   '就业路径': 'bg-dn-cyan',
   '升学路径': 'bg-dn-violet',
@@ -133,7 +133,7 @@ export function DecisionTree() {
           <ol className="mb-8 text-left">
             {result.steps.map((s, i) => (
               <li key={i} className="dn-rise flex items-center gap-3 border-b border-border py-3 text-sm"
-                style={{ ['--dn-enter-index' as string]: i + 1 }}>
+                style={{ ['--cc-enter-index' as string]: i + 1 }}>
                 <span className="cc-num flex h-7 w-7 shrink-0 items-center justify-center bg-dn-teal text-xs text-dn-on-color" aria-hidden>
                   {i + 1}
                 </span>

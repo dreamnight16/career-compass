@@ -1,5 +1,6 @@
 'use client';
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { ArrowUp } from 'lucide-react';
 import type { ChatMessage, UserProfile } from '@/types';
 import { MessageBubble } from './MessageBubble';
 import { extractProfile } from '@/lib/profile-extractor';
@@ -13,30 +14,29 @@ const WELCOME_MESSAGE: ChatMessage = {
   content: `嗨，我是歧点里的决策助手。\n\n我不会替你选路，但可以陪你把信息、代价和顾虑摊开来看。\n\n先从眼前的情况开始：\n\n**你现在大几，读什么专业？**`,
 };
 
+function readStored<T>(key: string, fallback: T): T {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved) return JSON.parse(saved) as T;
+  } catch { /* ignore */ }
+  return fallback;
+}
+
 export function ChatInterface() {
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
-    try {
-      const saved = localStorage.getItem('career-compass-messages');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed as ChatMessage[];
-      }
-    } catch { /* ignore */ }
+    const saved = readStored<unknown>('career-compass-messages', null);
+    if (Array.isArray(saved) && saved.length > 0) return saved as ChatMessage[];
     return [WELCOME_MESSAGE];
   });
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [profile, setProfile] = useState<Partial<UserProfile>>(() => {
-    try {
-      const saved = localStorage.getItem('career-compass-profile');
-      if (saved) return JSON.parse(saved);
-    } catch { /* ignore */ }
-    return {};
-  });
+  const [profile, setProfile] = useState<Partial<UserProfile>>(
+    () => readStored<Partial<UserProfile>>('career-compass-profile', {})
+  );
   const chatEndRef = useRef<HTMLDivElement>(null);
   const streamingRef = useRef<string>('');
 
-  // listen for profile changes from other components
   useEffect(() => {
     const load = () => {
       try {
@@ -52,7 +52,10 @@ export function ChatInterface() {
     try { localStorage.setItem('career-compass-messages', JSON.stringify(msgs.slice(-50))); } catch { /* ignore */ }
   }, []);
 
-  useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages]);
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    chatEndRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }, [messages]);
 
   const handleSend = async () => {
     const text = input.trim(); if (!text || loading) return;
@@ -61,7 +64,6 @@ export function ChatInterface() {
     const newMessages = [...filtered, userMsg];
     setMessages(newMessages); setInput(''); setLoading(true);
 
-    // 先添加一个空的 assistant 消息，用于流式填充
     const assistantMsg: ChatMessage = { role: 'assistant', content: '', timestamp: new Date().toISOString() };
     setMessages(prev => [...prev, assistantMsg]);
     streamingRef.current = '';
@@ -81,9 +83,9 @@ export function ChatInterface() {
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let sources: ChatMessage['sources'] = [];
-      let pending = '';          // 等待 sources 首行完整到达的缓冲
+      let pending = '';
       let sourcesParsed = false;
-      let raw = '';              // sources 行之后的全部正文（可含换行）
+      let raw = '';
 
       while (true) {
         const { done, value } = await reader.read();
@@ -93,7 +95,7 @@ export function ChatInterface() {
         if (!sourcesParsed) {
           pending += text;
           const parsed = parseSourcesLine(pending);
-          if (!parsed.complete) continue; // 首行未完整，继续等待
+          if (!parsed.complete) continue;
           if (parsed.meta) {
             sources = (parsed.meta.sources || []) as ChatMessage['sources'];
             const p = parsed.meta.profile;
@@ -119,7 +121,6 @@ export function ChatInterface() {
         });
       }
 
-      // 最终状态（flush 解码器 + 未收到换行时 pending 也是正文）
       raw += decoder.decode();
       if (!sourcesParsed) raw = pending;
       const finalContent = stripDoneMarker(raw, true);
@@ -132,7 +133,6 @@ export function ChatInterface() {
       setMessages(finalMessages);
       persistMessages(finalMessages);
 
-      // 提取画像并合并保存
       const extractedProfile = extractProfile(finalMessages);
       let merged: Partial<UserProfile>;
       try {
@@ -143,7 +143,6 @@ export function ChatInterface() {
       localStorage.setItem('career-compass-profile', JSON.stringify(merged));
       window.dispatchEvent(new Event('profile-updated'));
 
-      // 记录活动
       addActivity({ type: 'chat', title: userMsg.content.slice(0, 30), detail: finalContent.slice(0, 60) });
 
     } catch (error) {
@@ -154,7 +153,6 @@ export function ChatInterface() {
         const updated = [...prev];
         const last = updated[updated.length - 1];
         const fallback = `${message}\n\n聊天先停一下。个人画像、资源库、数据对比、路径模拟和决策日志仍然可以继续用。`;
-        // 替换空的 assistant 占位为错误消息（不追加）
         if (last.role === 'assistant' && last.content === '') {
           updated[updated.length - 1] = { ...last, content: fallback, timestamp: new Date().toISOString() };
         } else {
@@ -171,42 +169,88 @@ export function ChatInterface() {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
   };
 
+  const visibleCount = messages.filter(m => m.content.trim().length > 0).length;
+  const showSuggestion = !loading
+    && messages.length > 0
+    && messages[messages.length - 1].role === 'assistant'
+    && messages[messages.length - 1].content.length > 20;
+
   return (
-    <div className="flex h-full flex-col bg-background">
-      <div className="chat-scroll flex-1 overflow-y-auto px-5 py-6">
-        {messages.map((msg, i) => (
-          <div key={i}>
-            <MessageBubble message={msg} />
-            {msg.role === 'assistant' && i === messages.length - 1 && msg.content.length > 20 && !loading && (
-              <div className="mb-5 flex justify-start">
-                <div className="max-w-[82%] ml-6">
-                  <button
-                    onClick={() => { setInput('能再详细解释一下吗？'); }}
-                    className="dn-focus btn-press inline-flex min-h-11 items-center border-b border-border px-1 py-2 text-left text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
-                  >
-                  还想继续的话，可以问：“能再详细解释一下吗？”
-                  </button>
-                </div>
-              </div>
-            )}
+    <div className="flex h-full min-h-0 flex-col bg-background">
+      <div className="chat-scroll flex-1 overflow-y-auto">
+        <div className="mx-auto w-full max-w-[880px] px-4 py-5 sm:px-6">
+          <div className="mb-5 flex items-center justify-between border-b border-border pb-2">
+            <span className="cc-kicker">对话记录</span>
+            <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground">
+              {visibleCount} 条 · 不排名不评分
+            </span>
           </div>
-        ))}
-        {loading && messages[messages.length - 1]?.content === '' && <div className="mb-5 flex justify-start" role="status">
-            <div className="max-w-[82%]"><div className="mb-1 flex items-center gap-2"><span className="cc-kicker text-foreground">歧点</span><span className="h-px flex-1 bg-border" /></div>
-          <div className="flex items-center gap-2.5 border-l-[3px] border-primary bg-card px-4 py-3">
-            <span className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden="true" />
-            <span className="text-sm text-muted-foreground">正在整理回复…</span></div></div></div>}
-        <div ref={chatEndRef} />
-      </div>
-      <div className="shrink-0 border-t border-border bg-card px-5 py-3">
-        <div className="flex items-end gap-2">
-          <textarea value={input} onChange={e => setInput(e.target.value)} onKeyDown={handleKeyDown} placeholder="说说你现在在纠结什么..." rows={2}
-            className="min-h-11 flex-1 resize-none border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary disabled:bg-secondary disabled:text-muted-foreground" disabled={loading}
-            aria-label="聊天输入" />
-          <button onClick={handleSend} disabled={loading || !input.trim()}
-            className="dn-focus btn-press min-h-11 shrink-0 bg-primary px-5 py-2.5 text-sm text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground">发送</button>
+
+          <div role="log" aria-live="polite" aria-relevant="additions text">
+            {messages.map((msg, i) => (
+              <div key={i}>
+                <MessageBubble message={msg} />
+                {showSuggestion && i === messages.length - 1 && (
+                  <div className="mb-6 pl-4">
+                    <button
+                      type="button"
+                      onClick={() => setInput('能再详细解释一下吗？')}
+                      className="dn-focus min-h-11 border-b border-border py-1 text-left text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                    >
+                      还想继续的话，可以问：“能再详细解释一下吗？”
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {loading && messages[messages.length - 1]?.content === '' && (
+            <div className="mb-6 border-l-2 border-[var(--sys-primary)] pl-4" role="status" aria-live="polite">
+              <div className="mb-3 flex items-center gap-2">
+                <span className="cc-kicker text-foreground">歧点</span>
+                <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground">正在整理</span>
+              </div>
+              <div className="max-w-[420px] space-y-2" aria-hidden="true">
+                <span className="block h-2 w-[78%] bg-[var(--sys-line)] motion-safe:animate-pulse" />
+                <span className="block h-2 w-[62%] bg-[var(--sys-line)] motion-safe:animate-pulse" />
+                <span className="block h-2 w-[45%] bg-[var(--sys-line)] motion-safe:animate-pulse" />
+              </div>
+              <span className="sr-only">正在整理回复</span>
+            </div>
+          )}
+          <div ref={chatEndRef} />
         </div>
-        <p className="mt-1.5 text-center text-[11px] text-muted-foreground">先把路看清楚，决定还是你来做</p>
+      </div>
+
+      <div className="shrink-0 border-t border-[var(--sys-line-strong)] bg-[var(--sys-surface)]">
+        <div className="mx-auto w-full max-w-[880px] px-4 py-3 sm:px-6">
+          <div className="flex items-end border-[1.5px] border-[var(--sys-line-strong)] bg-background focus-within:border-[var(--sys-primary)]">
+            <textarea
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="说说你现在在纠结什么..."
+              rows={2}
+              className="min-h-[56px] flex-1 resize-none bg-transparent px-3 py-3 text-sm leading-relaxed text-foreground outline-none placeholder:text-muted-foreground disabled:text-muted-foreground"
+              disabled={loading}
+              aria-label="聊天输入"
+            />
+            <button
+              type="button"
+              onClick={handleSend}
+              disabled={loading || !input.trim()}
+              className="d-btn m-1.5 shrink-0 px-4"
+            >
+              发送
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
+            <span>Enter 发送 · Shift + Enter 换行</span>
+            <span className="hidden sm:inline">决定权在你</span>
+          </div>
+        </div>
       </div>
     </div>
   );

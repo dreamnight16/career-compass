@@ -1,5 +1,16 @@
 import Link from 'next/link';
-import { ArrowRight, Sparkles, UserCircle, Map, BookOpen, BarChart3, GitBranch, Compass, Library } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  Compass,
+  GitBranch,
+  Library,
+  Map,
+  Sparkles,
+  UserCircle,
+} from 'lucide-react';
 import {
   ACHIEVEMENT_COUNT,
   CAREER_ENTRY_COUNT,
@@ -10,16 +21,6 @@ import {
   RESOURCE_LINK_COUNT,
   SALARY_SAMPLE_COUNT,
 } from '@/data/catalog';
-
-/**
- * 四段路 · 歧路板。
- *
- * 信息架构：把 8 个模块收进产品自身的四段推进（看清自己 → 看清路 → 做决定 → 走下去），
- * 加上横跨四段的决策教练。每一段是一块品牌实色场，模块是场内的行式入口。
- * 版式不对称：12 栏中按内容重要度分配 12 / 5+7 / 7+5，而不是等分卡片网格。
- *
- * 所有数字都来自 src/data/catalog.ts 的真实数据，没有动态数据时不编造。
- */
 
 interface ModuleLink {
   tab: string;
@@ -42,7 +43,7 @@ const STAGES: Stage[] = [
     index: '一',
     title: '看清自己',
     premise: '先知道自己站在哪，才有比较的基准。',
-    fieldClass: 'bg-dn-cyan',
+    fieldClass: 'bg-[var(--ref-moe-sky)]',
     spanClass: 'lg:col-span-5',
     modules: [
       {
@@ -57,7 +58,7 @@ const STAGES: Stage[] = [
     index: '二',
     title: '看清路',
     premise: '每条路的门槛、代价和去向，都摆在同一张桌上。',
-    fieldClass: 'bg-dn-emerald',
+    fieldClass: 'bg-[var(--ref-mint)]',
     spanClass: 'lg:col-span-7',
     modules: [
       {
@@ -84,7 +85,7 @@ const STAGES: Stage[] = [
     index: '三',
     title: '做决定',
     premise: '把取舍写下来，回头才能看见自己是怎么变的。',
-    fieldClass: 'bg-dn-violet',
+    fieldClass: 'bg-[var(--ref-lilac)]',
     spanClass: 'lg:col-span-7',
     modules: [
       {
@@ -105,7 +106,7 @@ const STAGES: Stage[] = [
     index: '四',
     title: '走下去',
     premise: '进度、连续天数和里程碑都在本地留下痕迹。',
-    fieldClass: 'bg-dn-amber',
+    fieldClass: 'bg-[var(--ref-acid)]',
     spanClass: 'lg:col-span-5',
     modules: [
       {
@@ -118,76 +119,105 @@ const STAGES: Stage[] = [
   },
 ];
 
+const MODULE_COUNT = STAGES.reduce((n, stage) => n + stage.modules.length, 0);
+
 function ModuleRow({ module }: { module: ModuleLink }) {
   const Icon = module.icon;
   return (
     <Link
       href={`/main?tab=${module.tab}`}
-      className="cc-row dn-focus group flex min-h-11 items-start gap-4 px-6 py-5 lg:px-8"
+      className="cc-stage-row dn-focus group flex min-h-12 items-start gap-3 py-4"
     >
-      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-dn-on-color" aria-hidden="true" />
+      <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="cc-h2 text-dn-on-color">{module.label}</span>
-        <span className="cc-body mt-1 text-dn-on-color">{module.detail}</span>
+        <span className="text-lg font-black leading-tight tracking-[-0.02em]">{module.label}</span>
+        <span className="mt-1 text-sm leading-relaxed opacity-80">{module.detail}</span>
       </span>
-      <ArrowRight className="cc-row-arrow mt-1 h-4 w-4 shrink-0 text-dn-on-color" aria-hidden="true" />
+      <ArrowRight className="cc-row-arrow mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
     </Link>
   );
 }
 
 export function FeatureGrid() {
   return (
-    <section id="board" className="border-b border-border">
-      <header className="mx-auto max-w-[1400px] px-6 pb-10 pt-20 lg:px-14">
-        <p className="cc-kicker text-muted-foreground">四段路 · 一条循环</p>
-        <h2 className="cc-h1 mt-4 max-w-3xl text-foreground">
-          先看清自己，再看清路，然后自己决定
-        </h2>
-        <p className="cc-body mt-4 max-w-2xl text-muted-foreground">
-          八个模块分布在四段推进里。任何一段都可以单独使用，也可以随时回到上一段重看一遍。
-        </p>
+    <section id="board" aria-labelledby="board-heading" className="border-b border-border">
+      <header className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 pb-10 pt-14 sm:px-6 lg:grid-cols-12 lg:px-14 lg:pt-20">
+        <div className="lg:col-span-8">
+          <p className="cc-kicker text-muted-foreground">四段路 · 一条循环</p>
+          <h2 id="board-heading" className="mt-4 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)] font-black leading-[1.02] tracking-[-0.04em] text-foreground">
+            先看清自己，再看清路，然后自己决定
+          </h2>
+        </div>
+        <div className="flex flex-col justify-end gap-4 lg:col-span-4">
+          <p className="cc-body text-muted-foreground">
+            {MODULE_COUNT} 个模块分布在四段推进里。任何一段都可以单独使用，也可以随时回到上一段重看一遍。
+          </p>
+          <dl className="grid grid-cols-3 border-t border-border pt-4">
+            <div>
+              <dt className="cc-kicker text-muted-foreground">模块</dt>
+              <dd className="cc-num mt-1 text-2xl text-foreground">{MODULE_COUNT}</dd>
+            </div>
+            <div>
+              <dt className="cc-kicker text-muted-foreground">阶段</dt>
+              <dd className="cc-num mt-1 text-2xl text-foreground">4</dd>
+            </div>
+            <div>
+              <dt className="cc-kicker text-muted-foreground">推荐</dt>
+              <dd className="cc-num mt-1 text-2xl text-foreground">0</dd>
+            </div>
+          </dl>
+        </div>
       </header>
 
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-px bg-dn-divider lg:grid-cols-12">
-        {/* 决策教练：横跨四段的可选辅助 */}
-        <Link
-          href="/main?tab=coach"
-          className="cc-row dn-focus bg-dn-teal px-6 py-8 lg:col-span-12 lg:px-14 lg:py-10"
-        >
-          <div className="grid grid-cols-1 items-baseline gap-6 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1440px] px-0 lg:px-14">
+        <div className="grid grid-cols-1 gap-px bg-[var(--sys-line)] lg:grid-cols-12">
+          <Link
+            href="/main?tab=coach"
+            className="cc-ink dn-focus group grid grid-cols-1 gap-6 px-5 py-8 sm:px-8 lg:col-span-12 lg:grid-cols-12 lg:items-end lg:px-10 lg:py-9"
+          >
             <div className="lg:col-span-6">
-              <p className="cc-kicker text-dn-on-color">可选辅助</p>
-              <h3 className="cc-h1 mt-3 flex items-center gap-3 text-dn-on-color">
+              <p className="cc-kicker">可选辅助 · 不给答案</p>
+              <h3 className="mt-3 flex items-center gap-3 text-[clamp(2rem,3.4vw,3.2rem)] font-black leading-none tracking-[-0.04em]">
                 <Sparkles className="h-6 w-6" aria-hidden="true" />
                 决策教练
               </h3>
             </div>
-            <p className="cc-body lg:col-span-6 text-dn-on-color">
-              不给答案，只把 A 与 B 的优势和风险摊开。每次引用都标注来源，可以点开核对，
-              数据来源包括 {KNOWLEDGE_ATOM_COUNT} 条带来源与可信度标记的原子知识条目。
-            </p>
-          </div>
-        </Link>
-
-        {STAGES.map((stage) => (
-          <section
-            key={stage.index}
-            aria-labelledby={`stage-${stage.index}`}
-            className={`${stage.fieldClass} ${stage.spanClass} flex flex-col px-6 py-8 lg:px-8 lg:py-10`}
-          >
-            <p className="cc-kicker text-dn-on-color">第 {stage.index} 段</p>
-            <h3 id={`stage-${stage.index}`} className="cc-h1 mt-3 text-dn-on-color">
-              {stage.title}
-            </h3>
-            <p className="cc-body mt-3 max-w-lg text-dn-on-color">{stage.premise}</p>
-
-            <div className="cc-rule-on-color mt-8 flex flex-1 flex-col">
-              {stage.modules.map((m) => (
-                <ModuleRow key={m.tab} module={m} />
-              ))}
+            <div className="lg:col-span-5">
+              <p className="text-sm leading-relaxed text-[var(--cc-on-ink-dim)]">
+                只把 A 与 B 的优势和风险摊开。每次引用都标注来源，可以点开核对；知识库包含{' '}
+                {KNOWLEDGE_ATOM_COUNT} 条带来源与可信度标记的原子条目。
+              </p>
             </div>
-          </section>
-        ))}
+            <div className="flex lg:col-span-1 lg:justify-end">
+              <span className="grid h-11 w-11 place-items-center border border-[var(--cc-on-ink-rule)]">
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
+
+          {STAGES.map((stage) => (
+            <section
+              key={stage.index}
+              aria-labelledby={`stage-${stage.index}`}
+              className={`${stage.fieldClass} ${stage.spanClass} flex flex-col px-5 py-7 text-[var(--ref-ink)] sm:px-8 lg:px-8 lg:py-9`}
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="cc-kicker">第 {stage.index} 段</p>
+                <span className="cc-kicker opacity-60">{stage.modules.length.toString().padStart(2, '0')} 模块</span>
+              </div>
+              <h3 id={`stage-${stage.index}`} className="mt-3 text-[clamp(1.9rem,3vw,3rem)] font-black leading-none tracking-[-0.04em]">
+                {stage.title}
+              </h3>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed opacity-80">{stage.premise}</p>
+
+              <div className="mt-7 flex flex-1 flex-col border-b border-[var(--cc-on-color-rule)]">
+                {stage.modules.map((m) => (
+                  <ModuleRow key={m.tab} module={m} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     </section>
   );

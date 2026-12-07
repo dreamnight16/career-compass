@@ -11,6 +11,27 @@
 
 ---
 
+## 界面
+
+四张核心页截图来自当前生产构建（`npm run build` + `npm start`），未使用设计稿或旧版本截图。
+
+| 首页 · 1440×900 | 决策教练工作台 · 1440×900 |
+| --- | --- |
+| ![歧点首页：巨字标题、双入口与 181 个专业起薪样本的 Ink 数据场](docs/screenshots/home-1440.png) | ![歧点工作台：决策教练对话、角色卡与可选辅助面板](docs/screenshots/main-1440.png) |
+| 巨字「歧点」与 181 个本科专业的起薪样本，数据场标为静态、非实时。 | 左侧对话、右侧 8 维角色卡；6/8 前只摊开信息，不给推荐。 |
+
+| 首页 · 390×844 | 工作台 · 390×844 |
+| --- | --- |
+| ![歧点首页移动端：单列标题、双入口与 Ink 数据场](docs/screenshots/home-390.png) | ![歧点工作台移动端：单列对话、输入区与底部导航](docs/screenshots/main-390.png) |
+| 移动端改为单列，操作区之后接数据场，没有横向滚动。 | 角色卡收起为顶部入口，底部保留决策教练、个人画像、路径探索与「更多」。 |
+
+| 加载态 · 1440×900 | 失败态 · 1440×900 |
+| --- | --- |
+| ![工作台首屏加载态：实色面板、占位线与加载中提示](docs/screenshots/loading-1440.png) | ![对话失败态：API 未配置提示与本地可用模块说明](docs/screenshots/failure-1440.png) |
+| 生产构建预渲染的首屏等待状态；占位线不伪造数据。 | `/api/chat` 返回 503 时，对话停止并明确列出仍可用的本地模块。 |
+
+---
+
 ## 为什么要做这个
 
 上大学的时候，很多人到大三才开始想"我到底要干嘛"。考研？工作？考公？出国？每条路都有人说好有人说坑，不知道谁说的是真的。
@@ -91,6 +112,7 @@ npm run test       # Vitest 单元测试
 | [TypeScript](https://www.typescriptlang.org/) | 类型安全 |
 | [shadcn/ui](https://ui.shadcn.com/) | UI 组件库 |
 | [Tailwind CSS](https://tailwindcss.com/) | 样式系统 |
+| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI 语法、token、材质与运动；固定版本 vendored 到 `public/vendor/dndl` |
 | [Claude API](https://docs.anthropic.com/) | 可选的 AI 对话与规划辅助 |
 | [lucide-react](https://lucide.dev/) | 图标库 |
 | 浏览器 localStorage + 静态 JSON | 对话（最近 50 条）、画像、决策日志、成就等本地状态；内容数据来自 `public/data/*.json`，无服务端数据库 |
@@ -102,31 +124,34 @@ npm run test       # Vitest 单元测试
 ```
 career-compass/
 ├── src/
-│   ├── app/                  # Next.js App Router
-│   │   ├── api/chat/         # AI 对话 API
-│   │   ├── layout.tsx        # 根布局
-│   │   ├── page.tsx          # 首页（顶栏切换）
-│   │   └── globals.css       # 全局样式 + shadcn 主题
+│   ├── app/
+│   │   ├── api/{chat,plan,competency}/  # 服务端路由（鉴权 + 限流）
+│   │   ├── main/page.tsx                # 工作台外壳：DNDL rail + 内容路由
+│   │   ├── layout.tsx                   # 根布局：加载 DNDL、data-product=lab
+│   │   ├── page.tsx                     # 首页
+│   │   └── globals.css                  # shadcn → --sys-* 映射、.cc-* 产品层
 │   ├── components/
-│   │   ├── chat/             # 聊天组件
-│   │   │   ├── ChatInterface.tsx    # 聊天主界面
-│   │   │   ├── MessageBubble.tsx    # 消息气泡
-│   │   │   ├── ProfileCard.tsx      # 角色卡
-│   │   │   └── ResourceBrowser.tsx  # 资源浏览器
-│   │   └── ui/               # shadcn UI 组件
+│   │   ├── landing/                     # HeroSection、FeatureGrid
+│   │   ├── layout/                      # AppSidebar、ContentRouter
+│   │   ├── chat/                        # ChatInterface、MessageBubble、ProfileCard、CoachWorkspace
+│   │   ├── onboarding/                  # WelcomeGuide
+│   │   ├── explore/ · profile/ · routes/ · decisions/ · history/
+│   │   └── ui/                          # 通用构件与 DNDL 适配
 │   ├── data/
-│   │   ├── resources.ts      # 资源索引（310+ 策展链接）
-│   │   └── knowledge/        # 原子知识库（7 维度）
-│   ├── lib/
-│   │   ├── ai.ts             # AI 客户端
-│   │   ├── rag.ts            # RAG 检索引擎
-│   │   └── profile-extractor.ts  # 用户画像提取
+│   │   ├── resources.ts                 # 资源索引（310+ 策展链接）
+│   │   └── knowledge/                    # 原子知识库（7 维度）
+│   ├── lib/                              # ai、rag、planner、data-store、achievement…
 │   └── types/
-│       └── index.ts          # TypeScript 类型定义
-├── knowledge-crawler/        # 知识库爬虫（Python）
-├── docs/                     # 设计文档
-├── .github/                  # GitHub Issue/PR 模板
-├── README.md
+├── public/
+│   ├── vendor/dndl/                      # DNDL 2.0：css、js、tokens.json、fonts、VERSION
+│   └── data/*.json                       # 薪资、城市、行业等静态数据
+├── docs/
+│   ├── screenshots/                      # README 截图（生产构建）
+│   ├── design-process/                   # DNDL 接入与信息架构
+│   └── superpowers/                      # 产品设计、知识库设计、MVP 计划
+├── knowledge-crawler/                    # 知识库爬虫（Python）
+├── .github/                              # CI、Issue/PR 模板
+├── README.md / README.en.md / README.zh-Hant.md / README.ja.md
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
@@ -179,6 +204,8 @@ python main.py
 
 ## 设计文档
 
+- [DNDL 2.0 接入与信息架构](docs/design-process/dndl-adoption.md)
+- [设计推导：从 CIP CASVE 到四段路](docs/design-process/design-derivation.md)
 - [产品设计文档](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
 - [知识库设计文档](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)
 - [MVP 实现计划](docs/superpowers/plans/2026-07-16-college-career-maze-mvp.md)

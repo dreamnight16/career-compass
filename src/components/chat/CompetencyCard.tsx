@@ -116,7 +116,7 @@ export function CompetencyCard({
     return (
       <div className="border border-border bg-card p-6" role="status">
         <div className="flex items-center gap-3">
-          <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-primary border-t-transparent" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 shrink-0 bg-primary" aria-hidden="true" />
           <span className="text-sm text-muted-foreground">正在整理这份能力画像…</span>
         </div>
       </div>

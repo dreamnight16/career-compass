@@ -1,18 +1,14 @@
 import type { Config } from 'tailwindcss';
 
-/**
- * Tailwind 主题层。
- *
- * 数值不在本文件硬编码：全部指向 DNDL（public/vendor/dndl/tokens.css）的
- * `--dn-*` 变量。组件请优先使用 `bg-dn-*` / `text-dn-*` 或语义类
- * （`bg-background`、`text-foreground`、`border-border`），不要写死颜色。
+/*
+ * 数值来自 public/vendor/dndl/css/dndl.css 的 --sys-* / --ref-* 角色。
+ * 这里只建立别名，不复制色值；旧 dn-* 类名保留给尚未重写的模块。
  */
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        // 语义层 → shadcn 变量 → globals.css 中映射到 DNDL 语义 Token
         background: 'var(--background)',
         foreground: 'var(--foreground)',
         card: { DEFAULT: 'var(--card)', foreground: 'var(--card-foreground)' },
@@ -35,66 +31,65 @@ const config: Config = {
           border: 'var(--sidebar-border)',
           ring: 'var(--sidebar-ring)',
         },
-        // DNDL 原始色与语义色。八个品牌色与六个基础色即为品牌基准，
-        // 不得为调对比度而改动取值。
         dn: {
-          teal: 'var(--dn-teal)',
-          cyan: 'var(--dn-cyan)',
-          emerald: 'var(--dn-emerald)',
-          violet: 'var(--dn-violet)',
-          amber: 'var(--dn-amber)',
-          orange: 'var(--dn-orange)',
-          steel: 'var(--dn-steel)',
-          crimson: 'var(--dn-crimson)',
-          canvas: 'var(--dn-canvas)',
-          surface: 'var(--dn-surface)',
-          ink: 'var(--dn-ink-primary)',
-          'ink-secondary': 'var(--dn-ink-secondary)',
-          'ink-muted': 'var(--dn-ink-muted)',
-          divider: 'var(--dn-divider)',
-          'text-primary': 'var(--dn-text-primary)',
-          'text-secondary': 'var(--dn-text-secondary)',
-          'on-color': 'var(--dn-text-on-color)',
-          'on-ink': 'var(--dn-text-on-ink)',
-          focus: 'var(--dn-focus)',
+          teal: 'var(--ref-mint)',
+          cyan: 'var(--ref-moe-sky)',
+          emerald: 'var(--ref-mint)',
+          violet: 'var(--ref-lilac)',
+          amber: 'var(--ref-acid)',
+          orange: 'var(--ref-coral)',
+          steel: 'var(--ref-moe-cream)',
+          crimson: 'var(--ref-coral-deep)',
+          canvas: 'var(--sys-bg)',
+          surface: 'var(--sys-surface)',
+          'surface-2': 'var(--sys-surface-2)',
+          ink: 'var(--cc-ink)',
+          'ink-secondary': 'var(--sys-muted)',
+          'ink-muted': 'var(--sys-muted)',
+          divider: 'var(--sys-line)',
+          'text-primary': 'var(--sys-ink)',
+          'text-secondary': 'var(--sys-muted)',
+          'on-color': 'var(--ref-ink)',
+          'on-ink': 'var(--cc-on-ink)',
+          focus: 'var(--sys-focus)',
         },
       },
       fontFamily: {
-        sans: ['var(--dn-font)'],
-        display: ['var(--dn-font-display)'],
+        sans: ['var(--type-body)'],
+        display: ['var(--type-display)'],
+        ui: ['var(--type-ui)'],
+        mono: ['var(--type-mono)'],
       },
-      // 默认直角。圆形只允许用于确有功能需要的元素（头像、状态点、图标）。
       borderRadius: {
-        sm: 'var(--dn-radius)',
-        DEFAULT: 'var(--dn-radius)',
-        md: 'var(--dn-radius)',
-        lg: 'var(--dn-radius)',
-        xl: 'var(--dn-radius)',
-        '2xl': 'var(--dn-radius)',
-        '3xl': 'var(--dn-radius)',
-        card: 'var(--dn-radius)',
-        control: 'var(--dn-radius)',
-        panel: 'var(--dn-radius)',
-        dialog: 'var(--dn-radius)',
+        sm: 'var(--shape-1)',
+        DEFAULT: 'var(--shape-2)',
+        md: 'var(--shape-2)',
+        lg: 'var(--shape-3)',
+        xl: 'var(--shape-4)',
+        '2xl': 'var(--shape-4)',
+        '3xl': 'var(--shape-5)',
+        card: 'var(--shape-4)',
+        control: 'var(--shape-2)',
+        panel: 'var(--shape-4)',
+        dialog: 'var(--shape-4)',
       },
       boxShadow: {
-        // 与 DNDL 层级一致：Level 0/1 无阴影，阴影只解释层级。
-        panel: 'var(--dn-shadow-0)',
-        card: 'var(--dn-shadow-1)',
-        'card-hover': 'var(--dn-shadow-2)',
-        popover: 'var(--dn-shadow-3)',
-        dialog: 'var(--dn-shadow-4)',
+        panel: 'none',
+        card: 'var(--elev-1)',
+        'card-hover': 'var(--elev-2)',
+        popover: 'var(--elev-2)',
+        dialog: 'var(--shadow-far)',
       },
       transitionDuration: {
-        hover: 'var(--dn-duration-hover)',
-        press: 'var(--dn-duration-press)',
-        expand: 'var(--dn-duration-expand)',
-        page: 'var(--dn-duration-page)',
+        hover: 'var(--dur-effects-default)',
+        press: 'var(--dur-spatial-fast)',
+        expand: 'var(--dur-spatial-default)',
+        page: 'var(--dur-spatial-slow)',
       },
       transitionTimingFunction: {
-        'dn-in': 'var(--dn-ease-in)',
-        'dn-out': 'var(--dn-ease-out)',
-        'dn-snap': 'var(--dn-ease-snap)',
+        'dn-in': 'var(--spring-expressive-default-effects)',
+        'dn-out': 'var(--ease-out)',
+        'dn-snap': 'var(--spring-expressive-fast-spatial)',
       },
     },
   },

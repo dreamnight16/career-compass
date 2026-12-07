@@ -11,6 +11,27 @@
 
 ---
 
+## Screenshots
+
+Captured from the current production build (`npm run build` + `npm start`), not from design files or an older release.
+
+| Home · 1440×900 | Coaching workbench · 1440×900 |
+| --- | --- |
+| ![Home: display title, two entry points and an ink field with 181 salary samples](docs/screenshots/home-1440.png) | ![Workbench: coaching chat, role card and optional-helper panel](docs/screenshots/main-1440.png) |
+| The display title and the 181-major starting-salary sample; the field is labelled static, not live. | Chat on the left, the 8-dimension role card on the right. Before 6/8 is filled the coach only lays out information. |
+
+| Home · 390×844 | Workbench · 390×844 |
+| --- | --- |
+| ![Mobile home: single-column title, entry points and the ink data field](docs/screenshots/home-390.png) | ![Mobile workbench: single-column chat, composer and bottom navigation](docs/screenshots/main-390.png) |
+| A single column on mobile: the data field follows the actions, with no horizontal scroll. | The role card collapses into a top entry; the bottom bar keeps coach, profile, path exploration and More. |
+
+| Loading · 1440×900 | Failure · 1440×900 |
+| --- | --- |
+| ![Workbench loading: solid panel, placeholder lines and a loading label](docs/screenshots/loading-1440.png) | ![Chat failure: API-not-configured message and the list of local modules that still work](docs/screenshots/failure-1440.png) |
+| The production first-paint fallback. Placeholder lines do not stand in for data. | When `/api/chat` returns 503, chat stops and the message names the local modules that still work. |
+
+---
+
 ## Why This Exists
 
 Many college students don't start thinking about their career until junior year. Grad school? Job hunting? Civil service? Study abroad? Every path has advocates and critics — it's hard to know who to trust.
@@ -49,7 +70,7 @@ cd career-compass
 npm install
 
 cp .env.example .env
-# AI is optional; the local profile, resources, comparisons, tests, and path simulation work without a key
+# AI is optional; profile, resources, comparisons, assessments and path simulation work without a key
 
 npm run dev
 ```
@@ -87,9 +108,52 @@ Rate limiting is an in-process sliding window (30 requests per minute per source
 | [TypeScript](https://www.typescriptlang.org/) | Type safety |
 | [shadcn/ui](https://ui.shadcn.com/) | UI component library |
 | [Tailwind CSS](https://tailwindcss.com/) | Styling system |
+| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI syntax, tokens, material and motion; pinned under `public/vendor/dndl` |
 | [Claude API](https://docs.anthropic.com/) | Optional chat and planning assistance |
 | [lucide-react](https://lucide.dev/) | Icon library |
 | Browser localStorage + static JSON | Chat (last 50 messages), profile, decision log, achievements and other local state; content data comes from `public/data/*.json`; no server-side database |
+
+---
+
+## Project Structure
+
+```
+career-compass/
+├── src/
+│   ├── app/
+│   │   ├── api/{chat,plan,competency}/  # route handlers (auth + rate limit)
+│   │   ├── main/page.tsx                # workbench shell: DNDL rail + content router
+│   │   ├── layout.tsx                   # root layout: loads DNDL, data-product=lab
+│   │   ├── page.tsx                     # landing page
+│   │   └── globals.css                  # shadcn -> --sys-* mapping and .cc-* product layer
+│   ├── components/
+│   │   ├── landing/                     # HeroSection, FeatureGrid
+│   │   ├── layout/                      # AppSidebar, ContentRouter
+│   │   ├── chat/                        # ChatInterface, MessageBubble, ProfileCard, CoachWorkspace
+│   │   ├── onboarding/                  # WelcomeGuide
+│   │   ├── explore/ · profile/ · routes/ · decisions/ · history/
+│   │   └── ui/                          # shared primitives and DNDL adapters
+│   ├── data/
+│   │   ├── resources.ts                 # 310+ curated links
+│   │   └── knowledge/                    # atomic knowledge facts (7 dimensions)
+│   ├── lib/                              # ai, rag, planner, data-store, achievement…
+│   └── types/
+├── public/
+│   ├── vendor/dndl/                      # DNDL 2.0: css, js, tokens.json, fonts, VERSION
+│   └── data/*.json                       # static salary, city and industry data
+├── docs/
+│   ├── screenshots/                      # README captures (production build)
+│   ├── design-process/                   # DNDL adoption and information architecture
+│   └── superpowers/                      # product, knowledge-base and MVP design docs
+├── knowledge-crawler/                    # Python knowledge crawler
+├── .github/                              # CI, issue and PR templates
+├── README.md / README.en.md / README.zh-Hant.md / README.ja.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+├── CHANGELOG.md
+└── LICENSE
+```
 
 ---
 
@@ -131,6 +195,16 @@ Ways to contribute:
 - Improve knowledge base atomic data
 - Refine AI prompts
 - Report bugs or request features
+
+---
+
+## Design Documents
+
+- [DNDL 2.0 adoption and information architecture](docs/design-process/dndl-adoption.md)
+- [Design derivation: CIP CASVE to the four-stage board](docs/design-process/design-derivation.md)
+- [Product design document](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
+- [Knowledge-base design document](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)
+- [MVP implementation plan](docs/superpowers/plans/2026-07-16-college-career-maze-mvp.md)
 
 ---
 

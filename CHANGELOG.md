@@ -3,32 +3,36 @@
 ## [Unreleased]
 
 ### Changed
-- 视觉语言整体迁移到 DNDL（DreamNight Design Language）v1.0 / 实现 1.1.0：
-  品牌色板、直角几何、层级与阴影、动效曲线、Acrylic 材质规范
-- DNDL 以确定版本引入到 `public/vendor/dndl/`（来源 `dreamnight16/dreamnight-design @ 3d0658e`），
-  五个文件与上游逐字节一致，并在 `src/app/layout.tsx` 通过 `<link>` 加载
-- 信息架构改为四段推进（看清自己 / 看清路 / 做决定 / 走下去）+ 可选辅助（决策教练）；
-  8 个模块与 `?tab=` 取值、路由、数据流完全保留
-- 首页改为不对称构图：排版 + 一块 Ink 实色场承载真实起薪分布与数据来源，
-  第二屏为四块品牌实色场的「四段路」歧路板
-- 导航改为 Ink 实色场上的阶段化导航轨，选中态使用整块品牌实色场
-- Acrylic 只保留在覆盖层（移动端「更多」面板、抽屉、模态），并新增
-  「覆盖层不透明」手动开关（写入 `[data-dn-transparency="off"]`）
+- 视觉语言迁移到 DNDL 2.0（实现 2.0.0，来源 `dreamnight16/dreamnight-design @ 72b8eb4`）：
+  以 `tokens.json` 为单一事实源，使用 2.0 的 shape / type / colour / material / motion / space
+  token 与 `data-product="lab"` 浅色语义场
+- DNDL 以确定版本引入到 `public/vendor/dndl/`，包含 `css/dndl.css`、`js/dndl.js`、
+  `tokens.json`、字体与 `VERSION`；文件与上游逐字节一致，layout 通过 `<link>` 加载 CSS，
+  客户端 `DndlRuntime` 只负责 reveal / stagger / 空间运动
+- 信息架构保留四段推进（看清自己 / 看清路 / 做决定 / 走下去）+ 可选辅助（决策教练）；
+  8 个模块、`?tab=` 取值、路由与数据流不改
+- 首页保留不对称构图：排版 + 一块 Ink 实色场承载真实起薪分布与数据来源；第二屏为
+  四块 2.0 色场的「四段路」歧路板
+- 工作台改为 `d-shell`：84px 收起 / 248px 展开的侧栏、`d-top` 顶栏、`d-page` 内容列；
+  教练页拆成非对称两栏，左对话、右角色卡与下一步提示，移动端角色卡收为顶部入口
+- 全局变量从 1.0 的 `--dn-*` 改为 `--sys-*` / `--ref-*` / `--cc-*` 三层；
+  旧 `tokens.css`、`materials.css`、`motion.css` 与 Acrylic 样式移除
+
+### Removed
+- 移除了 1.0 的半透明覆盖层与「覆盖层不透明」手动开关（`data-dn-transparency`）：
+  2.0 浮层改为实色 `--sys-surface` 面板，用边线和位移表达层级，不再需要该开关
 
 ### Fixed
-- Tailwind v3 无法给 `var(--x)` 颜色应用透明度修饰符，全站 224 处
-  `bg-primary/10`、`text-muted-foreground/40`、`border-border/30` 等类
-  **从未生成过 CSS**，样式静默失效；已全部改为等价的实色 Token 或 `.cc-tint-*`
-- 次要文字改用可读的 `--dn-text-secondary`（`#5B716B`），
-  不再使用 `--dn-ink-muted` 或降低透明度的小字
-- 移除无意义的持续运动（循环脉冲、流光、骨架微光、金色粒子），
-  入场统一为一次性交错升入，不随数据刷新重播
-- 修正文档与实现不一致：`AGENTS.md` / `CLAUDE.md` 描述的 terracotta 暖调、
-  `tailwind.config.ts` 中 0 处使用的 `espresso/cream/terracotta/sage` 旧色，
-  以及残留的 `#C96442` 焦点环已全部统一为 DNDL
+- Tailwind v3 无法给 `var(--x)` 颜色应用透明度修饰符，旧版 `bg-primary/10` 等类
+  从未生成 CSS；已全部改为实色 token 或 `.cc-tint-*`
+- 次要文字改用 `--sys-muted`，不再用降低透明度的小字
+- 移除循环脉冲、流光、骨架微光等持续运动；入场只播放一次，并尊重 reduced-motion
+- 修正 `AGENTS.md` / `CLAUDE.md` 与实现不一致的 1.0 设计系统说明
 
 ### Added
-- `docs/design-process/dndl-adoption.md` — DNDL 接入方式、信息架构推导与已知边界
+- `docs/design-process/dndl-adoption.md` — DNDL 2.0 接入方式、信息架构推导与已知边界
+- `docs/screenshots/` — 生产构建的首页、工作台、加载态与失败态截图
+- 工作台首屏加载态改为 DNDL 面板，不再只显示一行文字
 
 ## [0.1.0] - 2026-07-16
 

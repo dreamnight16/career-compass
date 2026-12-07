@@ -2,102 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================================================
-   歧点 · DNDL 适配层
-
-   DNDL（DreamNight Design Language）以确定版本引入：
-     public/vendor/dndl/{tokens.css, materials.css, motion.css, LICENSE, VERSION}
-   在 src/app/layout.tsx 通过 <link> 加载，文件本身不改动。
-
-   本文件是产品侧的适配层：
-   - 只把 `--dn-*` 品牌 Token 映射成 shadcn / Tailwind 语义变量；
-   - 不重新定义任何品牌原始色，不改动 DNDL 数值；
-   - 新增的 `.cc-*` 是产品局部类，全部由 DNDL Token 派生。
-   ============================================================================ */
-
+/*
+ * 产品适配层：只映射 DNDL 2.0 的角色变量，不复制上游 token 数值。
+ * vendor/css/dndl.css 由 tokens.json 生成；本文件只做语义别名与局部表面。
+ */
 @layer base {
   :root {
-    /* --- shadcn 语义层 → DNDL 语义层 -------------------------------------- */
-    --background: var(--dn-canvas);
-    --foreground: var(--dn-text-primary);
+    --background: var(--sys-bg);
+    --foreground: var(--sys-ink);
 
-    --card: var(--dn-surface);
-    --card-foreground: var(--dn-text-primary);
-    --popover: var(--dn-surface);
-    --popover-foreground: var(--dn-text-primary);
+    --card: var(--sys-surface);
+    --card-foreground: var(--sys-ink);
+    --popover: var(--sys-surface);
+    --popover-foreground: var(--sys-ink);
 
-    --primary: var(--dn-teal);
-    --primary-foreground: var(--dn-text-on-color);
+    --primary: var(--sys-primary);
+    --primary-foreground: var(--sys-on-primary);
+    --secondary: var(--sys-surface-2);
+    --secondary-foreground: var(--sys-ink);
+    --muted: var(--sys-surface-2);
+    --muted-foreground: var(--sys-muted);
+    --accent: var(--sys-surface-2);
+    --accent-foreground: var(--sys-ink);
+    --destructive: var(--sys-danger);
+    --destructive-foreground: var(--ref-cream);
+    --border: var(--sys-line);
+    --input: var(--sys-line-strong);
+    --ring: var(--sys-focus);
+    --radius: var(--shape-2);
 
-    --secondary: var(--dn-canvas);
-    --secondary-foreground: var(--dn-text-primary);
+    --cc-ink: var(--ref-ink);
+    --cc-on-ink: var(--ref-cream);
+    --cc-on-ink-dim: rgba(246, 238, 219, 0.82);
+    --cc-on-ink-rule: rgba(246, 238, 219, 0.24);
+    --cc-on-color-rule: rgba(18, 16, 31, 0.22);
 
-    /* chips / 轨道等中性面用 Divider；小字一律用可读的次要正文语义色 */
-    --muted: var(--dn-divider);
-    --muted-foreground: var(--dn-text-secondary);
-
-    --accent: var(--dn-canvas);
-    --accent-foreground: var(--dn-text-primary);
-
-    --destructive: var(--dn-crimson);
-    --destructive-foreground: var(--dn-text-on-color);
-
-    --border: var(--dn-divider);
-    --input: var(--dn-control-border);
-    --ring: var(--dn-focus);
-    --radius: var(--dn-radius);
-
-    /* --- 产品局部派生值（有明确语义，不复制既有 Token） -------------------- */
-    /* Ink 场上的次要文字：实测对 --dn-ink-primary 约 7.9:1，正文与 11px 小字均达标 */
-    --cc-on-ink-dim: rgba(255, 255, 255, 0.82);
-    --cc-on-ink-rule: rgba(255, 255, 255, 0.18);
-    /* 品牌实色场上的分隔线：由 on-color 语义色派生，不引入新色相 */
-    --cc-on-color-rule: rgba(16, 42, 39, 0.22);
-
-    /* 侧栏是一块 Ink 实色场，而不是浅色卡片列表 */
-    --sidebar-background: var(--dn-ink-primary);
-    --sidebar-foreground: var(--dn-text-on-ink);
-    --sidebar-primary: var(--dn-teal);
-    --sidebar-primary-foreground: var(--dn-text-on-color);
-    --sidebar-accent: var(--dn-teal);
-    --sidebar-accent-foreground: var(--dn-text-on-color);
-    --sidebar-border: var(--cc-on-ink-rule);
-    --sidebar-ring: var(--dn-surface);
+    --sidebar-background: var(--sys-surface);
+    --sidebar-foreground: var(--sys-ink);
+    --sidebar-primary: var(--sys-primary);
+    --sidebar-primary-foreground: var(--sys-on-primary);
+    --sidebar-accent: var(--sys-surface-2);
+    --sidebar-accent-foreground: var(--sys-ink);
+    --sidebar-border: var(--sys-line);
+    --sidebar-ring: var(--sys-focus);
   }
 
   html {
-    background-color: var(--dn-canvas);
+    background-color: var(--sys-bg);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--dn-canvas);
-    color: var(--dn-text-primary);
-    font-family: var(--dn-font);
-    font-weight: var(--dn-weight-body);
-    line-height: var(--dn-leading-body);
+    background-color: var(--sys-bg);
+    color: var(--sys-ink);
+    font-family: var(--type-body);
+    font-weight: 400;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   * { @apply border-border; }
 
-  /* 焦点环使用 DNDL 语义焦点色，在 Canvas / Surface / 品牌实色色块上均可辨识 */
   :focus-visible {
-    outline: var(--dn-focus-width) solid var(--dn-focus);
-    outline-offset: var(--dn-focus-offset);
+    outline: 2px solid var(--sys-focus);
+    outline-offset: 3px;
   }
-  /* Ink 场上的焦点环改用 Surface */
-  .cc-on-ink :focus-visible { outline-color: var(--dn-surface); }
-  /* Ink 场内部的浅色覆盖层（Acrylic 面板等）回到默认焦点环色，
-     否则 Surface 描边会落在浅色面板上而不可辨识 */
-  .cc-focus-on-surface :focus-visible { outline-color: var(--dn-focus); }
+
+  .cc-ink :focus-visible { outline-color: var(--cc-on-ink); }
 
   @media (forced-colors: active) {
     :focus-visible { outline-color: Highlight; }
   }
 
-  /* 减少动态效果时不依赖任何动画完成事件，信息与操作照常可用 */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -111,81 +88,111 @@
 }
 
 @layer components {
-  /* --- 排版：字体本身作为界面 -------------------------------------------- */
   .cc-display {
-    font-family: var(--dn-font-display);
-    font-weight: var(--dn-weight-display);
-    font-size: var(--dn-size-display);
-    line-height: var(--dn-leading-display);
-    letter-spacing: -0.02em;
-  }
-  .cc-h1 {
-    font-family: var(--dn-font-display);
-    font-weight: var(--dn-weight-display);
-    font-size: var(--dn-size-h1);
-    line-height: 1.14;
-    letter-spacing: -0.01em;
-  }
-  .cc-h2 {
-    font-family: var(--dn-font-display);
-    font-weight: var(--dn-weight-body);
-    font-size: var(--dn-size-h2);
-    line-height: 1.22;
-  }
-  .cc-body {
-    font-family: var(--dn-font);
-    font-weight: var(--dn-weight-body);
-    font-size: var(--dn-size-body);
-    line-height: var(--dn-leading-body);
-  }
-  .cc-kicker {
-    font-family: var(--dn-font);
-    font-weight: var(--dn-weight-kicker);
-    font-size: var(--dn-size-kicker);
-    line-height: 1.4;
-    letter-spacing: var(--dn-tracking-kicker);
+    font-family: var(--type-display);
+    font-weight: 400;
+    font-size: var(--text-display);
+    line-height: 0.82;
+    letter-spacing: -0.055em;
     text-transform: uppercase;
   }
-  /* 数字、日期、状态本身可以成为主要视觉元素 */
-  .cc-num {
-    font-family: var(--dn-font-display);
-    font-weight: var(--dn-weight-display);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
+
+  .cc-h1 {
+    font-family: var(--type-body);
+    font-weight: 900;
+    font-size: var(--text-title);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
 
-  /* --- 实色场 ------------------------------------------------------------- */
-  .cc-field { border-radius: var(--dn-radius); }
-  .cc-on-color { color: var(--dn-text-on-color); }
-  .cc-on-ink { color: var(--dn-text-on-ink); }
+  .cc-h2 {
+    font-family: var(--type-body);
+    font-weight: 900;
+    font-size: var(--text-section);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  .cc-body {
+    font-family: var(--type-body);
+    font-size: var(--text-body);
+    line-height: 1.7;
+  }
+
+  .cc-kicker {
+    font-family: var(--type-mono);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .cc-num {
+    font-family: var(--type-ui);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .cc-field { border-radius: var(--shape-4); }
+  .cc-on-color { color: var(--ref-ink); }
+  .cc-on-ink { color: var(--cc-on-ink); }
   .cc-on-ink-dim { color: var(--cc-on-ink-dim); }
 
-  /* 产品局部派生面：仅用于轻量选中/悬停状态，不替代品牌实色色块。
-     不支持 color-mix 的浏览器退回中性 Canvas 平面，内容仍可读。 */
-  .cc-tint-teal, .cc-tint-cyan, .cc-tint-emerald, .cc-tint-violet,
-  .cc-tint-amber, .cc-tint-orange, .cc-tint-steel, .cc-tint-crimson {
-    background-color: var(--dn-canvas);
+  /* 一块局部 Ink 表面：复用 DNDL 角色，只反转当前上下文，不引入新色板。 */
+  .cc-ink {
+    background-color: var(--cc-ink);
+    color: var(--cc-on-ink);
+    --sys-bg: var(--ref-ink);
+    --sys-surface: #171327;
+    --sys-surface-2: #211A37;
+    --sys-ink: var(--ref-cream);
+    --sys-muted: rgba(246, 238, 219, 0.7);
+    --sys-line: rgba(246, 238, 219, 0.22);
+    --sys-line-strong: rgba(246, 238, 219, 0.42);
+    --sys-primary: var(--ref-cream);
+    --sys-on-primary: var(--ref-ink);
   }
-  .cc-tint-teal { background-color: color-mix(in srgb, var(--dn-teal) 12%, var(--dn-surface)); }
-  .cc-tint-cyan { background-color: color-mix(in srgb, var(--dn-cyan) 12%, var(--dn-surface)); }
-  .cc-tint-emerald { background-color: color-mix(in srgb, var(--dn-emerald) 12%, var(--dn-surface)); }
-  .cc-tint-violet { background-color: color-mix(in srgb, var(--dn-violet) 12%, var(--dn-surface)); }
-  .cc-tint-amber { background-color: color-mix(in srgb, var(--dn-amber) 12%, var(--dn-surface)); }
-  .cc-tint-orange { background-color: color-mix(in srgb, var(--dn-orange) 12%, var(--dn-surface)); }
-  .cc-tint-steel { background-color: color-mix(in srgb, var(--dn-steel) 12%, var(--dn-surface)); }
-  .cc-tint-crimson { background-color: color-mix(in srgb, var(--dn-crimson) 12%, var(--dn-surface)); }
 
-  /* --- 状态标记：颜色之外必须有形状/文字，不能只靠颜色表达状态 ------------ */
-  /* 实色场上的行：悬停只做轻微加深，不用阴影与位移制造层级 */
+  .cc-tint-teal,
+  .cc-tint-cyan,
+  .cc-tint-emerald,
+  .cc-tint-violet,
+  .cc-tint-amber,
+  .cc-tint-orange,
+  .cc-tint-steel,
+  .cc-tint-crimson {
+    background-color: var(--sys-surface);
+  }
+  .cc-tint-teal { background-color: color-mix(in srgb, var(--ref-mint) 12%, var(--sys-surface)); }
+  .cc-tint-cyan { background-color: color-mix(in srgb, var(--ref-moe-sky) 12%, var(--sys-surface)); }
+  .cc-tint-emerald { background-color: color-mix(in srgb, var(--ref-mint) 12%, var(--sys-surface)); }
+  .cc-tint-violet { background-color: color-mix(in srgb, var(--ref-lilac) 12%, var(--sys-surface)); }
+  .cc-tint-amber { background-color: color-mix(in srgb, var(--ref-acid) 12%, var(--sys-surface)); }
+  .cc-tint-orange { background-color: color-mix(in srgb, var(--ref-coral) 12%, var(--sys-surface)); }
+  .cc-tint-steel { background-color: color-mix(in srgb, var(--ref-moe-cream) 18%, var(--sys-surface)); }
+  .cc-tint-crimson { background-color: color-mix(in srgb, var(--ref-coral-deep) 12%, var(--sys-surface)); }
+
   .cc-row {
-    transition: background-color var(--dn-duration-hover) var(--dn-ease-in);
+    transition: background-color var(--dur-effects-default) var(--spring-expressive-default-effects);
   }
   .cc-row .cc-row-arrow {
-    transition: transform var(--dn-duration-hover) var(--dn-ease-snap);
+    transition: transform var(--dur-effects-default) var(--spring-expressive-fast-spatial);
   }
   @media (hover: hover) and (pointer: fine) {
-    .cc-row:hover { background-color: rgba(16, 42, 39, 0.08); }
+    .cc-row:hover { background-color: rgba(18, 16, 31, 0.08); }
     .cc-row:hover .cc-row-arrow { transform: translateX(4px); }
+  }
+
+  .cc-stage-row {
+    border-top: 1px solid var(--cc-on-color-rule);
+    transition: background-color var(--dur-effects-default) var(--spring-expressive-default-effects);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cc-stage-row:hover { background-color: rgba(18, 16, 31, 0.08); }
+    .cc-stage-row:hover .cc-row-arrow { transform: translateX(4px); }
   }
 
   .cc-status { display: inline-flex; align-items: center; gap: 0.375rem; }
@@ -194,125 +201,137 @@
   .cc-status-open::before { content: "◇"; width: auto; height: auto; background: none; }
   .cc-status-blocked::before { content: "■"; width: auto; height: auto; background: none; }
 
-
-  /* --- 品牌实色场上的行式导航（首页四段路板） ---------------------------- */
-  /* 悬停高亮由 `--dn-text-on-color` 派生：任意品牌实色场上都是轻微的加深，
-     不改变文字与其底色之间的对比关系。 */
   .cc-rule-on-color { border-top: 1px solid var(--cc-on-color-rule); }
   .cc-rule-on-ink { border-top: 1px solid var(--cc-on-ink-rule); }
+  .cc-rule { border-top: 1px solid var(--sys-line); }
+  .cc-ink .d-kicker { color: var(--cc-on-ink-dim); }
+  .cc-ink .d-kicker::before { background: var(--cc-on-ink); }
+  .cc-ink .d-note { color: var(--cc-on-ink-dim); }
 
-  /* 滚动容器 */
   .chat-scroll { scroll-behavior: smooth; }
-  .cc-rule { border-top: 1px solid var(--dn-divider); }
+  .font-serif-hero { font-family: var(--type-display); font-weight: 400; }
 
-  /* 显示字体别名：`--dn-font-display` 为品牌显示字体，回退链由 DNDL 提供 */
-  .font-serif-hero {
-    font-family: var(--dn-font-display);
-    font-weight: var(--dn-weight-display);
+  /* 工作台外壳保留 DNDL 84px rail，并在展开时改用 248px 导航列。 */
+  .cc-shell { --cc-rail-w: 84px; }
+  .d-shell.cc-shell { grid-template-columns: var(--cc-rail-w) minmax(0, 1fr); }
+  @media (min-width: 1024px) {
+    .d-shell.cc-shell:has(.cc-rail[data-expanded="true"]) { --cc-rail-w: 248px; }
+  }
+  @media (max-width: 640px) {
+    .d-shell.cc-shell { display: block; }
+  }
+
+  .cc-rail-label {
+    writing-mode: vertical-rl;
+    font-family: var(--type-mono);
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--sys-muted);
+  }
+
+  .cc-rail { width: 100%; }
+  @media (min-width: 1024px) {
+    .cc-rail { width: 84px; }
+    .cc-rail[data-expanded="true"] { width: 248px; }
   }
 }
 
 @layer utilities {
-  /* 直角工具：与 Tailwind borderRadius 配置一致，保留以覆盖第三方默认值 */
-  .cc-square { border-radius: var(--dn-radius); }
+  .cc-square { border-radius: 0; }
 }
 
-/* ============================================================================
-   兼容层：既有类名保留，但实现改用 DNDL Token 与 DNDL 动效语义。
-   - 入场动画只在加载时播放一次，不随数据刷新重播；
-   - 持续运动（glow / shimmer / flow）已移除，改为静态表达；
-   - 全部受 prefers-reduced-motion 与 motion.css 的规则约束。
-   ============================================================================ */
-
-.card-hover {
-  border-radius: var(--dn-radius);
-  transition: transform var(--dn-duration-expand) var(--dn-ease-snap),
-    box-shadow var(--dn-duration-expand) var(--dn-ease-in);
+/*
+ * 兼容层：未重写模块仍引用旧类名，但类名只映射到 2.0 角色。
+ * 不再提供 1.0 的亚克力、发光或持续动画。
+ */
+.dn-interactive {
+  transition: transform var(--motion-press), box-shadow var(--motion-press), background-color var(--motion-fast);
 }
 @media (hover: hover) and (pointer: fine) {
-  .card-hover:hover {
-    transform: translateY(var(--dn-hover-lift));
-    box-shadow: var(--dn-shadow-2);
-  }
+  .dn-interactive:hover { transform: translate(-1px, -2px); }
 }
-.card-hover:active { transform: scale(var(--dn-press-scale)); transition-duration: var(--dn-duration-press); }
+.dn-focus:focus-visible { outline: 2px solid var(--sys-focus); outline-offset: 3px; }
+.cc-ink .dn-focus:focus-visible { outline-color: var(--cc-on-ink); }
 
-.btn-press {
-  transition: transform var(--dn-duration-press) var(--dn-ease-snap),
-    box-shadow var(--dn-duration-hover) var(--dn-ease-in);
+.dn-elevation-1 { box-shadow: var(--elev-1); }
+.dn-elevation-2 { box-shadow: var(--elev-2); }
+.dn-elevation-3 { box-shadow: var(--shadow-far); }
+.dn-elevation-4 { box-shadow: var(--shadow-far); }
+
+.card-hover,
+.badge-hover {
+  border-radius: var(--shape-4);
+  transition: transform var(--motion-pop), box-shadow var(--motion-pop);
 }
-.btn-press:active { transform: scale(var(--dn-press-scale)); }
+@media (hover: hover) and (pointer: fine) {
+  .card-hover:hover,
+  .badge-hover:hover { transform: translate(-2px, -3px); box-shadow: var(--elev-2); }
+}
+.card-hover:active { transform: translate(2px, 2px); }
 
-/* 入场：一次性交错升入（--dn-enter-index 由组件提供） */
+.btn-press { transition: transform var(--motion-press), box-shadow var(--motion-press); }
+.btn-press:active { transform: translate(2px, 2px); }
+
 .card-enter,
 .badge-enter,
 .float-up,
 .count-flip,
 .heat-in,
 .spring-in,
-.module-fade-in {
-  animation: dn-rise var(--dn-duration-page) var(--dn-ease-in) backwards;
-  animation-delay: calc(var(--dn-enter-index, 0) * var(--dn-stagger));
+.module-fade-in,
+.dn-rise {
+  animation: d-rise var(--motion-enter) both;
+  animation-delay: calc(var(--cc-enter-index, 0) * 55ms);
 }
-.module-fade-in { animation-duration: var(--dn-duration-hover); }
-.spring-in { animation-name: dn-rise; }
+.module-fade-in { animation-duration: var(--dur-effects-slow); }
 
-.card-enter-1 { --dn-enter-index: 1; }
-.card-enter-2 { --dn-enter-index: 2; }
-.card-enter-3 { --dn-enter-index: 3; }
-.card-enter-4 { --dn-enter-index: 4; }
-.card-enter-5 { --dn-enter-index: 5; }
-.card-enter-6 { --dn-enter-index: 6; }
+.card-enter-1 { --cc-enter-index: 1; }
+.card-enter-2 { --cc-enter-index: 2; }
+.card-enter-3 { --cc-enter-index: 3; }
+.card-enter-4 { --cc-enter-index: 4; }
+.card-enter-5 { --cc-enter-index: 5; }
+.card-enter-6 { --cc-enter-index: 6; }
 
-.badge-enter-1 { --dn-enter-index: 1; }
-.badge-enter-2 { --dn-enter-index: 2; }
-.badge-enter-3 { --dn-enter-index: 3; }
-.badge-enter-4 { --dn-enter-index: 4; }
-.badge-enter-5 { --dn-enter-index: 5; }
-.badge-enter-6 { --dn-enter-index: 6; }
-.badge-enter-7 { --dn-enter-index: 7; }
-.badge-enter-8 { --dn-enter-index: 8; }
-.badge-enter-9 { --dn-enter-index: 9; }
-.badge-enter-10 { --dn-enter-index: 10; }
-.badge-enter-11 { --dn-enter-index: 11; }
-.badge-enter-12 { --dn-enter-index: 12; }
-.badge-enter-13 { --dn-enter-index: 13; }
-.badge-enter-14 { --dn-enter-index: 14; }
-.badge-enter-15 { --dn-enter-index: 15; }
-.badge-enter-16 { --dn-enter-index: 16; }
-.badge-enter-17 { --dn-enter-index: 17; }
-.badge-enter-18 { --dn-enter-index: 18; }
-.badge-enter-19 { --dn-enter-index: 19; }
-.badge-enter-20 { --dn-enter-index: 20; }
+.badge-enter-1 { --cc-enter-index: 1; }
+.badge-enter-2 { --cc-enter-index: 2; }
+.badge-enter-3 { --cc-enter-index: 3; }
+.badge-enter-4 { --cc-enter-index: 4; }
+.badge-enter-5 { --cc-enter-index: 5; }
+.badge-enter-6 { --cc-enter-index: 6; }
+.badge-enter-7 { --cc-enter-index: 7; }
+.badge-enter-8 { --cc-enter-index: 8; }
+.badge-enter-9 { --cc-enter-index: 9; }
+.badge-enter-10 { --cc-enter-index: 10; }
+.badge-enter-11 { --cc-enter-index: 11; }
+.badge-enter-12 { --cc-enter-index: 12; }
+.badge-enter-13 { --cc-enter-index: 13; }
+.badge-enter-14 { --cc-enter-index: 14; }
+.badge-enter-15 { --cc-enter-index: 15; }
+.badge-enter-16 { --cc-enter-index: 16; }
+.badge-enter-17 { --cc-enter-index: 17; }
+.badge-enter-18 { --cc-enter-index: 18; }
+.badge-enter-19 { --cc-enter-index: 19; }
+.badge-enter-20 { --cc-enter-index: 20; }
 
-/* 解锁确认：一次性播放，不循环 */
-.badge-unlocking { animation: dn-rise var(--dn-duration-page) var(--dn-ease-in) backwards; }
-.ripple-out { animation: cc-ripple var(--dn-duration-expand) var(--dn-ease-in) 1; }
+.badge-unlocking { animation: d-rise var(--motion-enter) both; }
+.ripple-out { animation: cc-ripple var(--dur-spatial-default) var(--spring-expressive-default-spatial) 1; }
 @keyframes cc-ripple {
   from { box-shadow: 0 0 0 0 currentColor; }
   to { box-shadow: 0 0 0 10px transparent; }
 }
-/* 静态替代：原先的循环脉冲/流光/骨架微光已移除 */
-.glow-pulse { box-shadow: var(--dn-shadow-2); }
-.progress-shimmer { background: var(--dn-teal); }
+.glow-pulse { box-shadow: var(--elev-2); }
+.progress-shimmer { background: var(--sys-primary); }
 .flow-dot { opacity: 1; }
-.skeleton { background-color: var(--dn-divider); border-radius: var(--dn-radius); }
-.badge-hover {
-  transition: transform var(--dn-duration-expand) var(--dn-ease-snap),
-    box-shadow var(--dn-duration-expand) var(--dn-ease-in);
-}
-@media (hover: hover) and (pointer: fine) {
-  .badge-hover:hover { transform: translateY(var(--dn-hover-lift)); box-shadow: var(--dn-shadow-2); }
-}
-.share-card-3d { border-radius: var(--dn-radius); }
+.skeleton { background-color: var(--sys-line); border-radius: var(--shape-2); }
+.share-card-3d { border-radius: var(--shape-4); }
 
 @media (prefers-reduced-motion: reduce) {
   .card-hover:hover,
-  .badge-hover:hover { transform: none; }
+  .badge-hover:hover,
+  .dn-interactive:hover { transform: none; }
   .card-hover:active,
   .btn-press:active { transform: none; }
   .ripple-out { animation: none; }
-  .skeleton { animation: none; }
 }
 @media (forced-colors: active) {
   .glow-pulse { box-shadow: none; }
