@@ -67,11 +67,15 @@ npm run lint       # 與 typecheck 相同（tsc --noEmit）
 npm run test       # Vitest 單元測試
 ```
 
-### API 身分驗證（選用）
+### API 身分驗證
 
 設定 `API_AUTH_TOKEN` 後，`/api/chat`、`/api/plan`、`/api/competency` 要求 `Authorization: Bearer <token>`，缺少或錯誤時回傳 401。瀏覽器端不會把權杖打包進建置產物：首次收到 401 時，頁面會要求輸入部署時設定的權杖，權杖只寫入目前分頁的 `sessionStorage`，關閉分頁即失效；所有請求由 `src/lib/api-client.ts` 統一附加標頭。權杖比對區分大小寫，`Bearer` 方案名不區分大小寫。
 
-未設定 `API_AUTH_TOKEN`（本機預設）時關閉驗證，不會要求輸入權杖。不要把權杖寫進 `NEXT_PUBLIC_*`、`.env.example` 或任何提交檔案；請在 Vercel 等平台以伺服器端環境變數設定。此機制只保護 API 路由，不取代平台存取控制或 HTTPS；能讀取該分頁的指令碼即可讀到權杖，適合低敏感度的個人部署。限流仍為每個來源 IP 每分鐘 30 次。
+**生產環境（`NODE_ENV=production`）必須設定此變數。** 未設定時 `/api/chat`、`/api/plan`、`/api/competency` 回傳 503（服務未設定驗證），伺服器只記錄一次錯誤日誌，避免付費 AI 路由在公網裸奔。本機開發（`NODE_ENV` 非 `production`）未設定時仍可免驗證使用，但會輸出一次明確警告。
+
+不要把權杖寫進 `NEXT_PUBLIC_*`、`.env.example` 或任何提交檔案；請在 Vercel 等平台以伺服器端環境變數設定。此機制只保護 API 路由，不取代平台存取控制或 HTTPS；能讀取該分頁的指令碼即可讀到權杖，適合低敏感度的個人部署。
+
+限流是行程內滑動視窗（每個來源 IP 每分鐘 30 次），只在單一執行個體內有效：多執行個體或 Serverless 部署各自計數、冷啟動會重置；需要全域限流時請在平台或閘道層實作。`X-Forwarded-For` 僅在可信反向代理後可信，直連時用戶端可偽造，不可信網路應在閘道層限流。
 
 ---
 
@@ -85,7 +89,7 @@ npm run test       # Vitest 單元測試
 | [Tailwind CSS](https://tailwindcss.com/) | 樣式系統 |
 | [Claude API](https://docs.anthropic.com/) | 選用的 AI 對話與規劃輔助 |
 | [lucide-react](https://lucide.dev/) | 圖標庫 |
-| [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) | 會話存儲 |
+| 瀏覽器 localStorage + 靜態 JSON | 對話（最近 50 條）、畫像、決策日誌、成就等本機狀態；內容資料來自 `public/data/*.json`，無伺服器端資料庫 |
 
 ---
 

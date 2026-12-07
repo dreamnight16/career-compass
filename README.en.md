@@ -67,11 +67,15 @@ npm run lint       # Same as typecheck (tsc --noEmit)
 npm run test       # Vitest unit tests
 ```
 
-### API authentication (optional)
+### API authentication
 
 When `API_AUTH_TOKEN` is set, `/api/chat`, `/api/plan` and `/api/competency` require `Authorization: Bearer <token>`; a missing or wrong token returns 401. The browser token is never embedded in the build: on the first 401 the page asks for the deployment token and stores it only in the current tab's `sessionStorage`, which is cleared when the tab closes. `src/lib/api-client.ts` attaches the header to every request. Token matching is case-sensitive; the `Bearer` scheme name is not.
 
-With `API_AUTH_TOKEN` unset (the local default), authentication is disabled and no prompt appears. Never put the token in `NEXT_PUBLIC_*`, `.env.example` or any committed file; set it as a server-side environment variable on Vercel or another platform. This protects API routes only — it does not replace platform access control or HTTPS. Any script that can read the tab can read the token, so this fits low-sensitivity personal deployments. Rate limiting remains 30 requests per minute per source IP.
+**Production (`NODE_ENV=production`) must set this variable.** When it is absent, `/api/chat`, `/api/plan` and `/api/competency` return 503 (server misconfigured) and the server logs one error, so paid AI routes are not exposed. Local development (`NODE_ENV` other than `production`) still works without a token but logs one explicit warning.
+
+Never put the token in `NEXT_PUBLIC_*`, `.env.example` or any committed file; set it as a server-side environment variable on Vercel or another platform. This protects API routes only — it does not replace platform access control or HTTPS. Any script that can read the tab can read the token, so this fits low-sensitivity personal deployments.
+
+Rate limiting is an in-process sliding window (30 requests per minute per source IP) and only applies within one instance: multiple instances or serverless deployments count separately and reset on cold start; implement a global limit at the platform or gateway layer. `X-Forwarded-For` is trustworthy only behind a trusted reverse proxy; clients can forge it on direct connections, so untrusted networks should rate-limit at the gateway.
 
 ---
 
@@ -85,7 +89,7 @@ With `API_AUTH_TOKEN` unset (the local default), authentication is disabled and 
 | [Tailwind CSS](https://tailwindcss.com/) | Styling system |
 | [Claude API](https://docs.anthropic.com/) | Optional chat and planning assistance |
 | [lucide-react](https://lucide.dev/) | Icon library |
-| [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) | Session storage |
+| Browser localStorage + static JSON | Chat (last 50 messages), profile, decision log, achievements and other local state; content data comes from `public/data/*.json`; no server-side database |
 
 ---
 

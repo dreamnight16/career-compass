@@ -71,11 +71,15 @@ npm run lint       # 与 typecheck 相同（tsc --noEmit）
 npm run test       # Vitest 单元测试
 ```
 
-### API 鉴权（可选）
+### API 鉴权
 
 设置 `API_AUTH_TOKEN` 后，`/api/chat`、`/api/plan`、`/api/competency` 要求 `Authorization: Bearer <token>`，缺失或错误返回 401。浏览器端不会把令牌打包进构建产物：首次收到 401 时，页面会要求输入部署时设置的令牌，令牌只写入当前标签页的 `sessionStorage`，关闭标签页即失效；所有请求由 `src/lib/api-client.ts` 统一附加请求头。令牌比对区分大小写，`Bearer` 方案名不区分大小写。
 
-不设置 `API_AUTH_TOKEN`（本地默认）时鉴权关闭，不需要输入令牌。不要把令牌写进 `NEXT_PUBLIC_*`、`.env.example` 或任何提交文件；在 Vercel 等平台通过服务端环境变量配置。该机制只保护 API 路由，不替代平台级访问控制或 HTTPS；能读取该标签页的脚本即可读到令牌，适合低敏感度的个人部署。限流仍为每个来源 IP 每分钟 30 次。
+**生产环境（`NODE_ENV=production`）必须设置该变量。** 未设置时 `/api/chat`、`/api/plan`、`/api/competency` 返回 503（服务未配置鉴权），服务端只记录一次错误日志，避免付费 AI 路由在公网裸奔。本地开发（`NODE_ENV` 非 `production`）未设置时仍可免鉴权使用，但会输出一次明确警告。
+
+不要把令牌写进 `NEXT_PUBLIC_*`、`.env.example` 或任何提交文件；在 Vercel 等平台通过服务端环境变量配置。该机制只保护 API 路由，不替代平台级访问控制或 HTTPS；能读取该标签页的脚本即可读到令牌，适合低敏感度的个人部署。
+
+限流是进程内滑动窗口（每个来源 IP 每分钟 30 次），只在单实例内有效：多实例或 Serverless 部署各自计数、冷启动会重置；需要全局限流时请在平台或网关层实现。`X-Forwarded-For` 仅在可信反向代理后可信，直连时客户端可伪造该头，不可信网络应在网关层限流。
 
 ---
 
@@ -89,7 +93,7 @@ npm run test       # Vitest 单元测试
 | [Tailwind CSS](https://tailwindcss.com/) | 样式系统 |
 | [Claude API](https://docs.anthropic.com/) | 可选的 AI 对话与规划辅助 |
 | [lucide-react](https://lucide.dev/) | 图标库 |
-| [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) | 会话存储 |
+| 浏览器 localStorage + 静态 JSON | 对话（最近 50 条）、画像、决策日志、成就等本地状态；内容数据来自 `public/data/*.json`，无服务端数据库 |
 
 ---
 
