@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { Search, ChevronDown, TrendingUp, Minus, TrendingDown } from "lucide-react";
 import type { Career } from "@/types";
 
-// ── Career Data ──────────────────────────────────────────────
+// Career Data
 //
 // 96+ careers sourced from existing salary explorer data.
 // Priority careers (first block) include full skills + positions;
@@ -12,11 +12,9 @@ import type { Career } from "@/types";
 // with placeholder summary/skills/positions/salaryNote.
 
 const CAREERS: Career[] = [
-  // ================================================================
   //  FULLY FILLED (skills + positions) — 32 priority careers
-  // ================================================================
 
-  // ── 互联网/科技 (13) ──────────────────────────────────────────
+  // 互联网/科技 (13)
 
   {
     id: "algorithm-engineer",
@@ -354,7 +352,7 @@ const CAREERS: Career[] = [
     tags: ["硬件", "IoT", "嵌入式"],
   },
 
-  // ── 金融/商业 (4) ───────────────────────────────────────────
+  // 金融/商业 (4)
 
   {
     id: "quant-researcher",
@@ -468,7 +466,7 @@ const CAREERS: Career[] = [
     tags: ["财务", "证书", "稳定"],
   },
 
-  // ── 医疗健康 (4) ────────────────────────────────────────────
+  // 医疗健康 (4)
 
   {
     id: "clinical-doctor",
@@ -582,7 +580,7 @@ const CAREERS: Career[] = [
     tags: ["医疗", "刚需", "护理"],
   },
 
-  // ── 能源/制造 (1) ───────────────────────────────────────────
+  // 能源/制造 (1)
 
   {
     id: "electrical-engineer",
@@ -612,7 +610,7 @@ const CAREERS: Career[] = [
     tags: ["能源", "绿牌", "基础设施"],
   },
 
-  // ── 教育/学术 (2) ───────────────────────────────────────────
+  // 教育/学术 (2)
 
   {
     id: "university-teacher",
@@ -670,7 +668,7 @@ const CAREERS: Career[] = [
     tags: ["教育", "稳定", "编制"],
   },
 
-  // ── 政府/公共 (1) ───────────────────────────────────────────
+  // 政府/公共 (1)
 
   {
     id: "civil-service",
@@ -700,7 +698,7 @@ const CAREERS: Career[] = [
     tags: ["体制", "稳定", "编制"],
   },
 
-  // ── 法律 (2) ─────────────────────────────────────────────────
+  // 法律 (2)
 
   {
     id: "lawyer-litigation",
@@ -758,7 +756,7 @@ const CAREERS: Career[] = [
     tags: ["法律", "企业", "合规"],
   },
 
-  // ── 媒体/艺术/设计 (2) ──────────────────────────────────────
+  // 媒体/艺术/设计 (2)
 
   {
     id: "new-media-ops",
@@ -816,7 +814,7 @@ const CAREERS: Career[] = [
     tags: ["动画", "创意", "影视"],
   },
 
-  // ── 交通/航空 (1) ───────────────────────────────────────────
+  // 交通/航空 (1)
 
   {
     id: "pilot",
@@ -846,7 +844,7 @@ const CAREERS: Career[] = [
     tags: ["航空", "高薪", "高门槛"],
   },
 
-  // ── 环保 (1) ────────────────────────────────────────────────
+  // 环保 (1)
 
   {
     id: "environmental-engineer",
@@ -876,7 +874,7 @@ const CAREERS: Career[] = [
     tags: ["环保", "绿色", "ESG"],
   },
 
-  // ── 健康/心理 (1) ───────────────────────────────────────────
+  // 健康/心理 (1)
 
   {
     id: "psychologist",
@@ -906,7 +904,7 @@ const CAREERS: Career[] = [
     tags: ["健康", "成长", "心理"],
   },
 
-  // ── 影视 (1) ─────────────────────────────────────────────────
+  // 影视 (1)
 
   {
     id: "photographer-director",
@@ -936,13 +934,11 @@ const CAREERS: Career[] = [
     tags: ["影视", "创意", "视觉"],
   },
 
-  // ================================================================
   //  PLACEHOLDER — remaining 65 careers
   //  Existing data preserved: salaryRange, requirements, tags, outlook, industry, title
   //  New fields with minimal data: summary = old desc, skills = [], positions = [], salaryNote = ""
-  // ================================================================
 
-  // ── 半导体/硬件 (remaining) ────────────────────────────────
+  // 半导体/硬件 (remaining)
 
   {
     id: "hardware-test-engineer",
@@ -1000,7 +996,7 @@ const CAREERS: Career[] = [
     tags: ["电力", "新能源"],
   },
 
-  // ── 能源/制造 (remaining) ──────────────────────────────────
+  // 能源/制造 (remaining)
 
   {
     id: "mechanical-engineer",
@@ -1100,7 +1096,7 @@ const CAREERS: Career[] = [
     tags: ["核能", "高端"],
   },
 
-  // ── 医疗健康 (remaining) ──────────────────────────────────
+  // 医疗健康 (remaining)
 
   {
     id: "anesthesiologist",
@@ -1172,7 +1168,7 @@ const CAREERS: Career[] = [
     tags: ["宠物", "医疗"],
   },
 
-  // ── 金融/商业 (remaining) ──────────────────────────────────
+  // 金融/商业 (remaining)
 
   {
     id: "actuary",
@@ -1230,7 +1226,7 @@ const CAREERS: Career[] = [
     tags: ["保险", "稳定"],
   },
 
-  // ── 教育/学术 (remaining) ──────────────────────────────────
+  // 教育/学术 (remaining)
 
   {
     id: "special-education-teacher",
@@ -1274,7 +1270,7 @@ const CAREERS: Career[] = [
     tags: ["教育", "国际"],
   },
 
-  // ── 政府/公共 (remaining) ──────────────────────────────────
+  // 政府/公共 (remaining)
 
   {
     id: "fire-commander",
@@ -1318,7 +1314,7 @@ const CAREERS: Career[] = [
     tags: ["规划", "城市"],
   },
 
-  // ── 媒体/艺术/设计 (remaining) ─────────────────────────────
+  // 媒体/艺术/设计 (remaining)
 
   {
     id: "industrial-designer",
@@ -1362,7 +1358,7 @@ const CAREERS: Career[] = [
     tags: ["音乐", "创意"],
   },
 
-  // ── 法律/社会 (remaining) ──────────────────────────────────
+  // 法律/社会 (remaining)
 
   {
     id: "social-worker",
@@ -1392,7 +1388,7 @@ const CAREERS: Career[] = [
     tags: ["法律", "IP"],
   },
 
-  // ── 农业/食品/环境 (remaining) ─────────────────────────────
+  // 农业/食品/环境 (remaining)
 
   {
     id: "food-rd-engineer",
@@ -1450,7 +1446,7 @@ const CAREERS: Career[] = [
     tags: ["林业", "生态"],
   },
 
-  // ── 交通/物流/旅游 (remaining) ─────────────────────────────
+  // 交通/物流/旅游 (remaining)
 
   {
     id: "marine-engineer",
@@ -1494,7 +1490,7 @@ const CAREERS: Career[] = [
     tags: ["物流", "电商"],
   },
 
-  // ── 特殊/小众 (all remaining) ───────────────────────────────
+  // 特殊/小众 (all remaining)
 
   {
     id: "jewelry-appraiser",
@@ -1580,9 +1576,7 @@ const CAREERS: Career[] = [
     tags: ["电竞", "新职业"],
   },
 
-  // ================================================================
   //  NEW careers not in original 96 — 3 careers from the brief
-  // ================================================================
 
   {
     id: "software-test-engineer",
@@ -1669,7 +1663,7 @@ const CAREERS: Career[] = [
   },
 ];
 
-// ── Helpers ──────────────────────────────────────────────────
+// Helpers
 
 // DNDL 语义映射：上升 → Emerald，稳定 → Steel，下滑 → Crimson。
 // 色条只做辅助，卡片上始终同时给出图标与「上升期 / 稳定期 / 下滑期」文字，状态不单靠颜色。
@@ -1696,7 +1690,7 @@ const LEVEL_COLORS: Record<string, string> = {
   expert: "bg-dn-amber text-dn-on-color",
 };
 
-// ── Component ────────────────────────────────────────────────
+// Component
 
 export function CareerExplorer() {
   const [search, setSearch] = useState("");

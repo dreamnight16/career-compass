@@ -3,9 +3,7 @@ export interface ResourceLink { name: string; url: string; description: string; 
 export interface ResourceCategory { id: string; icon: string; title: string; description: string; links: ResourceLink[] }
 
 export const RESOURCE_INDEX: ResourceCategory[] = [
-  // ================================================================
   // 通用求职
-  // ================================================================
   { id: 'uni-job', icon: '🏛️', title: '通用求职', description: '不分专业的官方平台', links: [
     { name: '24365 国家大学生就业服务平台', url: 'https://job.ncss.cn', description: '教育部主管，60万+企业' },
     { name: '国聘网', url: 'https://www.iguopin.com', description: '央企/国企校招主阵地' },
@@ -19,9 +17,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'LinkedIn', url: 'https://www.linkedin.com', description: '全球职业社交' },
   ]},
 
-  // ================================================================
   // 各行业垂直招聘
-  // ================================================================
   { id: 'industry-jobs', icon: '🏭', title: '行业垂直招聘', description: '电力/航空/医药/影视/出版/NGO...别只在通用平台投', links: [
     { name: '北极星电力招聘', url: 'https://hr.bjx.com.cn', description: '电力/风电/光伏/核电' },
     { name: '中国航天人才网', url: 'https://www.spacetalent.com.cn', description: '航天科技集团官方' },
@@ -43,9 +39,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '中国农业人才网', url: 'https://www.agrijob.com', description: '种植/畜牧/兽医' },
   ]},
 
-  // ================================================================
   // 自由职业/兼职/远程
-  // ================================================================
   { id: 'freelance', icon: '🏠', title: '自由职业/远程', description: '接单/远程/家教平台', links: [
     { name: '程序员客栈', url: 'https://www.proginn.com', description: '国内程序员远程工作首选' },
     { name: '电鸭社区', url: 'https://www.eleduck.com', description: '最早的远程工作社区' },
@@ -59,9 +53,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '特赞', url: 'https://www.tezign.com', description: '设计/创意接单(需审核)' },
   ]},
 
-  // ================================================================
   // 文史哲
-  // ================================================================
   { id: 'humanities', icon: '📜', title: '文史哲', description: '中文/历史/哲学/外语', links: [
     { name: '文博招聘网', url: 'https://www.wenbozhaopin.com', description: '博物馆/考古垂直招聘' },
     { name: 'CATTI 翻译资格证', url: 'https://www.catticenter.com', description: '外语专业核心证书' },
@@ -73,9 +65,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '全历史', url: 'https://www.allhistory.com', description: '时间轴+关系图谱学历史' },
   ]},
 
-  // ================================================================
   // 新闻传播
-  // ================================================================
   { id: 'media', icon: '📡', title: '新闻传播', description: '新闻/广告/新媒体/出版', links: [
     { name: '大广赛(学院奖)', url: 'https://www.5iidea.com', description: '广告/设计A类赛事' },
     { name: 'One Show 青年创意奖', url: 'https://www.oneshow.cn', description: '国际创意标准' },
@@ -87,9 +77,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '网易数读', url: 'https://data.163.com', description: '数据新闻标杆' },
   ]},
 
-  // ================================================================
   // 经管
-  // ================================================================
   { id: 'business', icon: '💼', title: '经管', description: '金融/会计/管理/经济', links: [
     { name: '高顿 CFA/CPA/ACCA', url: 'https://www.gaodun.com', description: '财经证书培训龙头' },
     { name: 'CFA Research Challenge', url: 'https://www.cfainstitute.org/societies/challenge', description: '金融方向顶级学生赛事' },
@@ -104,9 +92,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'CFPS 中国家庭追踪调查', url: 'https://www.isss.pku.edu.cn/cfps', description: '北大家庭经济数据' },
   ]},
 
-  // ================================================================
   // 法学
-  // ================================================================
   { id: 'law', icon: '⚖️', title: '法学', description: '法考/考研/律所/法务', links: [
     { name: '北大法宝', url: 'https://www.pkulaw.com', description: '法规/判例/期刊检索' },
     { name: '无讼', url: 'https://www.itslaw.com', description: '案例检索+法律人社区' },
@@ -117,9 +103,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'GitHub: awesome-chinese-legal', url: 'https://github.com/pengxiao-song/awesome-chinese-legal-resources', description: '法律数据源合集' },
   ]},
 
-  // ================================================================
   // 教育/师范
-  // ================================================================
   { id: 'edu', icon: '🍎', title: '教育/师范', description: '教资/教师编/教育技术', links: [
     { name: 'NTCE 教师资格考试', url: 'https://ntce.neea.edu.cn', description: '教资报名唯一入口' },
     { name: '粉笔教师 App', url: 'https://www.fenbi.com', description: '近10年真题+AI评分' },
@@ -130,9 +114,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'MIT OCW', url: 'https://ocw.mit.edu', description: 'MIT全部课程免费' },
   ]},
 
-  // ================================================================
   // 理工科（非CS）
-  // ================================================================
   { id: 'stem', icon: '🔬', title: '理工科', description: '机械/土木/电气/化工/生物/物理/数学', links: [
     { name: '一览英才网 800hr', url: 'https://www.800hr.com', description: '15个行业子站' },
     { name: 'OFweek 人才网', url: 'https://talent.ofweek.com', description: '光电/电子/智能制造' },
@@ -149,9 +131,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '实验空间 ilab-x', url: 'https://www.ilab-x.com', description: '虚拟仿真实验' },
   ]},
 
-  // ================================================================
   // 计算机就业
-  // ================================================================
   { id: 'cs-career', icon: '💻', title: '计算机就业', description: '薪资/刷题/面经/公司评价', links: [
     { name: '牛客网', url: 'https://www.nowcoder.com', description: '校招笔试+面经+内推' },
     { name: '力扣 LeetCode CN', url: 'https://www.leetcode.cn', description: '算法刷题+周赛' },
@@ -164,9 +144,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'SalaryFly', url: 'https://www.salaryfly.com', description: '互联网薪酬数据库' },
   ]},
 
-  // ================================================================
   // 在线学习 / 教程
-  // ================================================================
   { id: 'learn-code', icon: '🖥️', title: '编程学习', description: '免费教程/自学路线/刷题', links: [
     { name: 'CSDIY.wiki', url: 'https://www.csdiy.wiki', description: 'PKU学长整理，名校CS公开课导航 68k★' },
     { name: 'TeachYourselfCS-CN', url: 'https://github.com/izackwu/TeachYourselfCS-CN', description: 'CS九门核心课中文版 22k★' },
@@ -188,9 +166,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'Datawhale', url: 'https://www.datawhale.cn', description: 'AI与数据科学开源学习社区' },
   ]},
 
-  // ================================================================
   // 在线学习 — 通识/设计
-  // ================================================================
   { id: 'learn-general', icon: '📚', title: '通识学习', description: '设计/数学/语言/综合', links: [
     { name: '优设网 uisdc', url: 'https://www.uisdc.com', description: '设计师综合学习平台' },
     { name: '优优教程网 uiiiuiii', url: 'https://www.uiiiuiii.com', description: '设计软件教程' },
@@ -208,9 +184,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '经管之家', url: 'https://www.bbs.pinggu.org', description: '国内最大经管学术社区' },
   ]},
 
-  // ================================================================
   // 医学
-  // ================================================================
   { id: 'medicine', icon: '🩺', title: '医学', description: '执医/规培/考研/医院招聘', links: [
     { name: '维普医学考试', url: 'https://yikao.cqvip.com', description: 'DeepSeek AI备考' },
     { name: '医考帮 App', url: 'https://www.yikaobang.com', description: '执医/考研/护理全覆盖' },
@@ -221,9 +195,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'GitHub: awesome-Chinese-medical-NLP', url: 'https://github.com/GanjinZero/awesome_Chinese_medical_NLP', description: '中文医学AI资源' },
   ]},
 
-  // ================================================================
   // 农学
-  // ================================================================
   { id: 'agri', icon: '🌾', title: '农学', description: '农学/林学/水产/兽医', links: [
     { name: '中国农业科学院', url: 'https://www.caas.cn', description: '国家级农业科研机构' },
     { name: '农业农村部', url: 'https://www.moa.gov.cn', description: '各省厅链接/公务员招考' },
@@ -233,9 +205,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '智能农业装备创新大赛', url: 'https://www.nwsuaf.edu.cn', description: '白名单内农业工程赛' },
   ]},
 
-  // ================================================================
   // 艺术/设计
-  // ================================================================
   { id: 'art', icon: '🎨', title: '艺术/设计', description: '作品集/竞赛/社区/招聘', links: [
     { name: '站酷 ZCOOL', url: 'https://www.zcool.com.cn', description: '中国设计师大本营' },
     { name: 'Behance', url: 'https://www.behance.net', description: 'Adobe全球创意展示' },
@@ -249,9 +219,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'GitHub: awesome-design-cn', url: 'https://github.com/briskemen/awesome-design-cn', description: '340+中文设计资源' },
   ]},
 
-  // ================================================================
   // 考研 / 保研
-  // ================================================================
   { id: 'postgrad', icon: '🎓', title: '考研/保研', description: '从择校到复试', links: [
     { name: '研招网 yz.chsi.com.cn', url: 'https://yz.chsi.com.cn', description: '考研唯一官方平台' },
     { name: '中国教育在线考研', url: 'https://kaoyan.eol.cn', description: '报录比/分数线对比' },
@@ -263,9 +231,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '学信网', url: 'https://www.chsi.com.cn', description: '学历认证' },
   ]},
 
-  // ================================================================
   // 留学
-  // ================================================================
   { id: 'study-abroad', icon: '✈️', title: '留学', description: '选校/文书/签证/校友', links: [
     { name: '一亩三分地', url: 'https://www.1point3acres.com/bbs', description: '北美留学核心社区' },
     { name: '寄托天下', url: 'https://bbs.gter.net', description: '美英加澳港新全覆盖' },
@@ -279,9 +245,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'GitHub: DIY留学指北', url: 'https://github.com/Ryleeing/GlobalApplication_Co-createdStudyAbroadTutorials', description: '开源共创留学教程' },
   ]},
 
-  // ================================================================
   // 考公/选调
-  // ================================================================
   { id: 'civil', icon: '🏛️', title: '考公/选调', description: '国考/省考/选调/事业编', links: [
     { name: '国家公务员局', url: 'https://www.scs.gov.cn', description: '国考唯一入口' },
     { name: '粉笔公考', url: 'https://www.fenbi.com', description: '行测+申论刷题' },
@@ -291,9 +255,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '上岸鸭公考 App', url: 'https://www.shanganya.com', description: 'AI申论批改' },
   ]},
 
-  // ================================================================
   // 竞赛 — 全学科
-  // ================================================================
   { id: 'competitions', icon: '🏆', title: '竞赛', description: '84项白名单+企业商赛 全学科', links: [
     { name: '中国国际大学生创新大赛', url: 'https://www.cy.ncss.cn', description: '原互联网+，规格最高' },
     { name: '挑战杯(大挑+小挑)', url: 'https://www.tiaozhanbei.net', description: '科技创新"奥林匹克"' },
@@ -317,9 +279,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '全国大学生化工设计竞赛', url: 'https://che.ecust.edu.cn', description: '化工学科核心赛事' },
   ]},
 
-  // ================================================================
   // 科研资源
-  // ================================================================
   { id: 'research', icon: '🔬', title: '科研资源', description: '暑研/大创/学术会议/论文发表/预印本', links: [
     { name: '大创平台', url: 'https://gjcxcy.bjtu.edu.cn', description: '国家级大学生创新创业训练' },
     { name: 'NSFC 本科生项目', url: 'https://www.nsfc.gov.cn', description: '每项资助约5万(8校试点)' },
@@ -341,9 +301,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'Semantic Scholar', url: 'https://www.semanticscholar.org', description: 'AI学术搜索' },
   ]},
 
-  // ================================================================
   // 实用工具
-  // ================================================================
   { id: 'tools', icon: '🛠️', title: '实用工具', description: '简历/AI/笔记/效率', links: [
     { name: 'GitHub Student Pack', url: 'https://education.github.com/pack', description: '学生免费100+工具' },
     { name: '超级简历 wondercv', url: 'https://www.wondercv.com', description: 'AI写简历' },
@@ -367,9 +325,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'Photopea', url: 'https://www.photopea.com', description: '免费在线PS' },
   ]},
 
-  // ================================================================
   // GitHub Awesome 列表
-  // ================================================================
   { id: 'awesome', icon: '⭐', title: 'GitHub 资源合集', description: '各学科精选资源索引', links: [
     { name: 'CSDIY.wiki (68k★)', url: 'https://www.csdiy.wiki', description: '全球名校CS公开课导航' },
     { name: 'TeachYourselfCS-CN (22k★)', url: 'https://github.com/izackwu/TeachYourselfCS-CN', description: 'CS九门核心课中文版' },
@@ -385,9 +341,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'sindresorhus/awesome (482k★)', url: 'https://github.com/sindresorhus/awesome', description: '元清单：700+子列表入口' },
   ]},
 
-  // ================================================================
   // 薪资/数据
-  // ================================================================
   { id: 'salary', icon: '💰', title: '查薪资', description: '各城市/行业/公司真实薪资', links: [
     { name: 'OfferShow (微信小程序)', url: 'https://www.offershow.cn', description: '校招薪资共享' },
     { name: '牛客薪资爆料', url: 'https://www.nowcoder.com', description: 'IT类薪资最多' },
@@ -399,9 +353,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '智联薪酬报告', url: 'https://www.zhaopin.com', description: '季度/年度趋势' },
   ]},
 
-  // ================================================================
   // 行业报告
-  // ================================================================
   { id: 'reports', icon: '📊', title: '行业报告', description: '趋势/白皮书/开发者调查', links: [
     { name: 'Stack Overflow Survey', url: 'https://survey.stackoverflow.co', description: '全球开发者调查' },
     { name: 'GitHub Octoverse', url: 'https://octoverse.github.com', description: '开源生态年度报告' },
@@ -415,9 +367,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '麦肯锡未来工作', url: 'https://www.mckinsey.com/featured-insights/future-of-work', description: 'AI对就业影响' },
   ]},
 
-  // ================================================================
   // 社区
-  // ================================================================
   { id: 'community', icon: '👥', title: '社区', description: '信息差最大的地方在社区', links: [
     { name: 'GitHub', url: 'https://www.github.com', description: '代码托管+开源协作' },
     { name: '掘金', url: 'https://www.juejin.cn', description: '中文开发者社区第一' },
@@ -431,9 +381,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '科学网', url: 'https://www.sciencenet.cn', description: '中科院学术社区' },
   ]},
 
-  // ================================================================
   // 播客/音频
-  // ================================================================
   { id: 'podcast', icon: '🎧', title: '播客', description: '通勤/碎片时间知识输入', links: [
     { name: '小宇宙App', url: 'https://www.xiaoyuzhoufm.com', description: '中文播客首选平台' },
     { name: '《钱婧老师的会客厅》', url: 'https://www.xiaoyuzhoufm.com', description: '北师大博导，本硕博学术规划（在小宇宙App内搜索）' },
@@ -445,9 +393,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: '《放学以后》', url: 'https://www.xiaoyuzhoufm.com', description: '学习/工作/女性议题（在小宇宙App内搜索）' },
   ]},
 
-  // ================================================================
   // 语言学习
-  // ================================================================
   { id: 'lang', icon: '🌐', title: '语言学习', description: '英语+二外考试与学习', links: [
     { name: '雅思中国官网', url: 'https://www.chinaielts.org', description: '报名+免费样题' },
     { name: '托福中国官网', url: 'https://www.toefl.cn', description: '报名+官方备考' },
@@ -460,9 +406,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'JLPT 中国官网', url: 'https://www.jlpt.neea.cn', description: '日语能力考报名' },
   ]},
 
-  // ================================================================
   // 证书认证
-  // ================================================================
   { id: 'certs', icon: '📜', title: '证书认证', description: '行业认可的核心证书', links: [
     { name: '软考 ruankao', url: 'https://www.ruankao.org.cn', description: '人社部+工信部，职称/积分落户' },
     { name: 'CET-4/6 四六级', url: 'https://www.cet.neea.edu.cn', description: '国内求职基本门槛' },
@@ -477,9 +421,7 @@ export const RESOURCE_INDEX: ResourceCategory[] = [
     { name: 'AWS 认证', url: 'https://www.aws.amazon.com/certification', description: '云计算行业标准' },
   ]},
 
-  // ================================================================
   // 志愿者
-  // ================================================================
   { id: 'volunteer', icon: '🤝', title: '志愿者', description: '志愿服务/社会实践', links: [
     { name: '志愿汇', url: 'https://www.zyh.org.cn', description: '8800万注册志愿者' },
     { name: '中国志愿服务网', url: 'https://www.chinavolunteer.mca.gov.cn', description: '民政部官方' },

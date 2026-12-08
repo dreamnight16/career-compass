@@ -12,7 +12,7 @@ interface SalaryEntry { name: string; salary: number; field: string }
 interface CareerEntry { title: string; industry: string; salaryRange: [number,number]; education: string; outlook: string; cities: string[]; tags: string[]; desc: string }
 interface CityCost { name: string; monthly: number; housingPct: number; income: number }
 
-// ============ 薪资数据（300+ 专业）============
+// 薪资数据（300+ 专业）
 const SALARIES: SalaryEntry[] = [
   // 哲学
   {name:'哲学',salary:5350,field:'哲学'},{name:'逻辑学',salary:5480,field:'哲学'},{name:'宗教学',salary:5250,field:'哲学'},{name:'伦理学',salary:5300,field:'哲学'},
@@ -79,7 +79,7 @@ const CITIES: CityCost[] = [
   {name:'桂林',monthly:1529,housingPct:24.2,income:26000},
 ];
 
-// ============ 主流程 ============
+// 主流程
 function main() {
   if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
 

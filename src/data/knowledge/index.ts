@@ -1,19 +1,19 @@
 import type { KnowledgeAtom } from '@/types';
 
 const atomModules: Record<string, () => Promise<{ default: KnowledgeAtom }>> = {
-  // === SALARY (2025 official) ===
+  // SALARY (2025 official)
   'salary-overview-2024': () => import('./salary/salary-overview-2024'),
   'salary-overview-2025': () => import('./salary/salary-overview-2025'),
   'complete-majors-db-2025': () => import('./salary/complete-majors-database'),
   'nbs-industry-salary-2025': () => import('./salary/nbs-industry-salary-2025'),
-  // === COST ===
+  // COST
   'complete-city-costs-2024': () => import('./cost/complete-city-costs-2024'),
   'city-living-cost-2024': () => import('./cost/city-living-cost-2024'),
-  // === EDUCATION ===
+  // EDUCATION
   'education-roi-2025': () => import('./education/education-roi-2025'),
-  // === EMPLOYMENT ===
+  // EMPLOYMENT
   'job-market-trends-2025': () => import('./employment/job-market-trends-2025'),
-  // === LEGACY (kept for backward compat) ===
+  // LEGACY (kept for backward compat)
   'shanghai-cs-bachelor-foreign-2024': () => import('./salary/shanghai-cs-bachelor-foreign-2024'),
   'shanghai-cs-master-bigtech-2024': () => import('./salary/shanghai-cs-master-bigtech-2024'),
   'shanghai-cs-bachelor-3y-2024': () => import('./salary/shanghai-cs-bachelor-3y-2024'),

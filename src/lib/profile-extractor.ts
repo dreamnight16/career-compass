@@ -16,7 +16,7 @@ export function extractProfile(
 
   const profile: Partial<UserProfile> = {};
 
-  // === 年级 ===
+  // 年级
   const gradePatterns: RegExp[] = [
     /大[一二三四][上下]期?/g,
     /大一[上下]?/g, /大二[上下]?/g,
@@ -30,7 +30,7 @@ export function extractProfile(
     }
   }
 
-  // === 专业 ===
+  // 专业
   const majorPatterns: [RegExp, string][] = [
     [/计算机科学|计算机科学与技术|软件工程|CS|计科/, '计算机科学与技术'],
     [/人工智能|AI/, '人工智能'],
@@ -48,14 +48,14 @@ export function extractProfile(
     }
   }
 
-  // === 学校层次 ===
+  // 学校层次
   if (/985/.test(fullText) && !/非985|不是985|没有985/.test(fullText)) profile.universityTier = '985';
   else if (/211/.test(fullText) && !/非211|不是211|没有211/.test(fullText)) profile.universityTier = '211';
   else if (/双非|普通一本|一本/.test(fullText)) profile.universityTier = '双非一本';
   else if (/二本/.test(fullText)) profile.universityTier = '二本';
   else if (/专科|大专/.test(fullText)) profile.universityTier = '专科';
 
-  // === 目标城市 ===
+  // 目标城市
   const cityPatterns: [RegExp, string][] = [
     [/上海/, '上海'], [/北京/, '北京'], [/深圳/, '深圳'],
     [/广州/, '广州'], [/杭州/, '杭州'], [/成都/, '成都'],
@@ -70,7 +70,7 @@ export function extractProfile(
     }
   }
 
-  // === 经济预算 ===
+  // 经济预算
   // 前缀模式: "预算30万" / "家里能支持30万"
   const budgetPrefix = fullText.match(
     /(?:预算|资金|支持|家里能|家里可以|家庭|准备)[^\d]{0,6}(\d+)\s*(?:万|w|W)/
@@ -91,7 +91,7 @@ export function extractProfile(
     profile.householdBudget = Math.max(profile.householdBudget || 0, 300000);
   }
 
-  // === 兴趣偏好 ===
+  // 兴趣偏好
   const interests: string[] = [];
   const interestPatterns: [RegExp, string][] = [
     [/二次元|动漫|漫展|cosplay|Cos/, '二次元'],
@@ -108,7 +108,7 @@ export function extractProfile(
   }
   if (interests.length > 0) profile.interests = interests;
 
-  // === 生活方式偏好 ===
+  // 生活方式偏好
   const lifestyle: string[] = [];
   if (/自由|弹性|不加班|朝九晚五|wlb/i.test(fullText)) lifestyle.push('时间自由');
   if (/远程|居家|在家工作/i.test(fullText)) lifestyle.push('远程办公');
@@ -119,7 +119,7 @@ export function extractProfile(
   if (/挑战|刺激|竞争/.test(fullText)) lifestyle.push('追求挑战');
   if (lifestyle.length > 0) profile.lifestyle = lifestyle;
 
-  // === 底线红线 ===
+  // 底线红线
   const redLines: string[] = [];
   if (/不能接受.?996|坚决.?996|绝不.?996|讨厌.?加班/.test(fullText)) redLines.push('不接受996');
   if (/不能离开|必须留在|一定要在/.test(fullText)) redLines.push('地域锁定');

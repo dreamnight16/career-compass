@@ -8,7 +8,7 @@ import {
 import { loadAllData, getSalaryRanking, getCityCosts, getNationalAvg, getIndustries, hasLoadError } from '@/lib/data-store';
 import { estimateNetSalary, ASSUMPTIONS_NOTE } from '@/lib/salary-calc';
 
-// ── Types ───────────────────────────────────────────────────
+// Types
 
 type SubTab = 'majors' | 'cities' | 'industries';
 
@@ -16,7 +16,7 @@ interface MajorRow { name: string; salary: number; field: string; id: string }
 interface CityRow { name: string; monthly: number }
 interface IndustryRow { name: string; nonPrivate: number; private: number }
 
-// ── Constants ────────────────────────────────────────────────
+// Constants
 
 /* 图表系列色使用固定层 --d3-accent-1..8（REF-03 允许的品牌与图表例外）。
    同一索引在同一图表里表达同一序列，不用于按钮、状态或焦点。
@@ -42,7 +42,7 @@ const TARGET_HIT = 'min-h-10';
 const CHIP_IDLE = 'border border-border bg-secondary text-muted-foreground hover:bg-muted hover:text-foreground';
 const CHIP_ACTIVE = 'bg-dn-teal text-dn-on-color';
 
-// ── Helpers ──────────────────────────────────────────────────
+// Helpers
 
 function formatSalary(value: number): string {
   if (value >= 10000) return `${(value / 10000).toFixed(1)}万`;
@@ -53,16 +53,16 @@ function fmtSigned(v: number): string {
   return `${v < 0 ? '-' : ''}¥${Math.abs(v).toLocaleString()}`;
 }
 
-// ── MajorSalaryView ──────────────────────────────────────────
+// MajorSalaryView
 
 function MajorSalaryView() {
-  // ── Chart state
+  // Chart state
   const [majors, setMajors] = useState<MajorRow[]>([]);
   const [cities, setCities] = useState<CityRow[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [selCity, setSelCity] = useState(DEFAULT_CITY);
 
-  // ── Table state
+  // Table state
   const [search, setSearch] = useState('');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [page, setPage] = useState(0);
@@ -72,7 +72,7 @@ function MajorSalaryView() {
   });
   const [showNet, setShowNet] = useState(false);
 
-  // ── Shared state
+  // Shared state
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [avg, setAvg] = useState(6435);
@@ -95,7 +95,7 @@ function MajorSalaryView() {
 
   useEffect(() => { load(); }, []);
 
-  // ── Chart helpers
+  // Chart helpers
   const toggle = (name: string) => {
     const next = new Set(selected);
     if (next.has(name)) { if (next.size > 1) next.delete(name); }
@@ -111,7 +111,7 @@ function MajorSalaryView() {
   const cityData = cities.find(c => c.name === selCity) || cities[0];
   const cityMonthlyIncome = cityData?.monthly || 6000;
 
-  // ── Table helpers
+  // Table helpers
   const toggleBm = (id: string) => {
     const next = new Set(bookmarks);
     next.has(id) ? next.delete(id) : next.add(id);
@@ -132,7 +132,7 @@ function MajorSalaryView() {
   const pages = Math.ceil(filtered.length / PAGE_SIZE);
   const pageRows = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
-  // ── Render
+  // Render
   if (loading) return (
     <div role="status" aria-live="polite" className="flex h-64 items-center justify-center">
       <p className="cc-kicker text-muted-foreground">正在加载专业薪资数据</p>
@@ -375,7 +375,7 @@ function MajorSalaryView() {
   );
 }
 
-// ── CityPurchasingView ───────────────────────────────────────
+// CityPurchasingView
 
 function CityPurchasingView() {
   const [majors, setMajors] = useState<MajorRow[]>([]);
@@ -523,7 +523,7 @@ function CityPurchasingView() {
   );
 }
 
-// ── IndustryCompareView ──────────────────────────────────────
+// IndustryCompareView
 
 function IndustryCompareView() {
   const [industries, setIndustries] = useState<IndustryRow[]>([]);
@@ -630,7 +630,7 @@ function IndustryCompareView() {
   );
 }
 
-// ── DataCenter ────────────────────────────────────────────────
+// DataCenter
 
 const TABS: { id: SubTab; label: string }[] = [
   { id: 'majors', label: '专业薪资' },

@@ -99,7 +99,7 @@ export function collectContext(
 }
 
 export const ACHIEVEMENTS: AchievementDef[] = [
-  // === 路线里程碑 ===
+  // 路线里程碑
   {
     id: 'first-route', title: '初出茅庐', icon: '🗺', category: 'route',
     description: '你完成了第一条职业路线整理', condition: '生成第一条路线',
@@ -121,7 +121,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     check: (ctx) => ctx.routes.length >= 5,
     progress: (ctx) => ({ current: Math.min(ctx.routes.length, 5), target: 5 }),
   },
-  // === 连续打卡 ===
+  // 连续打卡
   {
     id: 'streak-3', title: '三日之约', icon: '🔥', category: 'streak',
     description: '连续 3 天使用歧点', condition: '连续 3 天',
@@ -152,7 +152,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     check: (ctx) => ctx.streakDays >= 90,
     progress: (ctx) => ({ current: Math.min(ctx.streakDays, 90), target: 90 }),
   },
-  // === 探索发现 ===
+  // 探索发现
   {
     id: 'first-explore', title: '初次探索', icon: '🔍', category: 'explore',
     description: '首次使用职业探索器', condition: '使用职业探索器',
@@ -175,7 +175,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     description: '完成一次决策树路径模拟', condition: '完成决策树模拟',
     check: (ctx) => ctx.simDone,
   },
-  // === 成长印记 ===
+  // 成长印记
   {
     id: 'self-awareness', title: '自我认知', icon: '🧬', category: 'growth',
     description: '完成大五人格测评', condition: '完成大五人格测评',
@@ -224,7 +224,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
       target: 5,
     }),
   },
-  // === 特殊成就 ===
+  // 特殊成就
   {
     id: 'all-rounder', title: '全能选手', icon: '🌟', category: 'special',
     description: '解锁 8 枚以上成就徽章', condition: '解锁 8 枚徽章',
