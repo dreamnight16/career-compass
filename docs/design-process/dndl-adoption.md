@@ -1,6 +1,6 @@
 # DNDL 接入与信息架构重设计
 
-> 记录本次品牌重设计（DNDL 2.0 / 实现 2.0.0，上游 `72b8eb4`）的接入方式、
+> 记录本次品牌重设计（DNDL 2.0 / 当前实现 2.0.1，首次接入为 2.0.0）的接入方式、
 > 信息架构推导与取舍。产品设计推导见 `design-derivation.md`，本文不修改其中任何产品原则。
 
 ## 一、为什么重做
@@ -23,7 +23,8 @@
 ## 二、DNDL 2.0 接入方式
 
 - 以确定版本引入：`public/vendor/dndl/{css,js,tokens.json,assets,LICENSE,VERSION}`，
-  来源仓库 `dreamnight16/dreamnight-design @ 72b8eb4`，实现版本 2.0.0。
+  来源仓库 `dreamnight16/dreamnight-design @ e5327c9`，实现版本 2.0.1
+  （首次接入为 2.0.0 @ 72b8eb4）。
   文件逐字节与上游一致；`tokens.json` 是 CSS 自定义属性的唯一事实源，
   生成块以外的数值也不得就地改动。
 - 在 `src/app/layout.tsx` 通过 `<link>` 加载 `css/dndl.css`，并在客户端挂载

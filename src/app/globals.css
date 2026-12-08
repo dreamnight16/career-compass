@@ -65,11 +65,12 @@
   * { @apply border-border; }
 
   :focus-visible {
-    outline: 2px solid var(--sys-focus);
+    outline: 2px solid var(--sys-focus-ring);
     outline-offset: 3px;
   }
 
   .cc-ink :focus-visible { outline-color: var(--cc-on-ink); }
+  .cc-focus-light :focus-visible { outline-color: var(--sys-on-primary); }
 
   @media (forced-colors: active) {
     :focus-visible { outline-color: Highlight; }
@@ -250,8 +251,11 @@
 @media (hover: hover) and (pointer: fine) {
   .dn-interactive:hover { transform: translate(-1px, -2px); }
 }
-.dn-focus:focus-visible { outline: 2px solid var(--sys-focus); outline-offset: 3px; }
+.dn-focus:focus-visible { outline: 2px solid var(--sys-focus-ring); outline-offset: 3px; }
 .cc-ink .dn-focus:focus-visible { outline-color: var(--cc-on-ink); }
+.cc-focus-light a:focus-visible,
+.cc-focus-light button:focus-visible,
+.cc-focus-light .d-btn:focus-visible { outline-color: var(--sys-on-primary); }
 
 .dn-elevation-1 { box-shadow: var(--elev-1); }
 .dn-elevation-2 { box-shadow: var(--elev-2); }

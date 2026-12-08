@@ -40,7 +40,7 @@ npm run test       # vitest
 
 ## Design System — DNDL 2.0 (DreamNight Design Language)
 
-The product uses DNDL 2.0 (implementation 2.0.0, upstream `72b8eb4`). Read
+The product uses DNDL 2.0 (implementation 2.0.1, upstream `e5327c9`). Read
 `docs/design-process/dndl-adoption.md` for how it is wired in, and
 `public/vendor/dndl/VERSION` for the pinned source.
 

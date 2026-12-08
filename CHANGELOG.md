@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- 更新 DNDL 到 2.0.1（`e5327c9`）：随上游引入 `--sys-focus-ring` 与 10px 字号下限；
+  焦点环改用 2.0.1 token，主色场上的焦点环使用 `--sys-on-primary`
+
 ## [0.3.0] - 2026-12-07
 
 ### Changed

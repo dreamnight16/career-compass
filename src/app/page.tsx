@@ -88,7 +88,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section aria-labelledby="closing-heading" className="bg-[var(--sys-primary)] text-[var(--sys-on-primary)]">
+      <section aria-labelledby="closing-heading" className="cc-focus-light bg-[var(--sys-primary)] text-[var(--sys-on-primary)]">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-5 py-14 sm:px-6 lg:grid-cols-12 lg:items-end lg:px-14 lg:py-16">
           <div className="lg:col-span-8">
             <p className="cc-kicker opacity-80">从角色卡的第一格开始</p>
