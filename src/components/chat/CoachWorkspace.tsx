@@ -82,7 +82,7 @@ export function CoachWorkspace() {
         </div>
 
         <div className="shrink-0 border-t border-[var(--sys-line)] p-4">
-          <Link href="/main?tab=profile" className="dn-focus inline-flex items-center gap-2 text-xs text-foreground">
+          <Link href="/main?tab=profile" className="dn-focus inline-flex min-h-6 items-center gap-2 text-xs text-foreground">
             打开完整画像与能力诊断
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>

@@ -28,7 +28,7 @@ export function HeroSection() {
         </Link>
         <div className="flex items-center gap-5">
           <p className="cc-kicker hidden text-muted-foreground sm:block">DNDL 2.0 · LAB</p>
-          <Link href="/main" className="dn-focus cc-kicker flex items-center gap-1 text-foreground">
+          <Link href="/main" className="dn-focus cc-kicker flex min-h-6 items-center gap-1 text-foreground">
             进入工作台
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
