@@ -224,7 +224,7 @@
   .cc-rail-label {
     writing-mode: vertical-rl;
     font-family: var(--type-mono);
-    font-size: 9px;
+    font-size: var(--text-label);
     letter-spacing: 0.22em;
     color: var(--sys-muted);
   }
@@ -337,4 +337,21 @@
   .glow-pulse { box-shadow: none; }
   .card-hover:hover,
   .badge-hover:hover { box-shadow: none; }
+}
+
+/*
+ * The vendored DNDL stylesheet still sets 8-9px on its microtype classes.
+ * Raise those classes from the product layer instead of editing the vendored
+ * file, so the 10px type floor holds on every rendered surface.
+ */
+html body .d-rail .d-rbtn {
+  font-size: var(--text-meta);
+}
+
+html body .d-crumb,
+html body .d-mini,
+html body .d-stat span,
+html body .d-wordrail,
+html body .d-label {
+  font-size: var(--text-label);
 }

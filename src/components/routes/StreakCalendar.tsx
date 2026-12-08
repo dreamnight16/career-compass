@@ -120,7 +120,7 @@ export function StreakCalendar(_props: StreakCalendarProps) {
         {/* Day labels */}
         <div className="flex flex-col gap-0.5 mr-1">
           {DAY_NAMES.map((d, i) => (
-            <span key={i} className="text-[9px] text-muted-foreground h-3 w-4 flex items-center">{d}</span>
+            <span key={i} className="text-[length:var(--text-label)] text-muted-foreground h-3 w-4 flex items-center">{d}</span>
           ))}
         </div>
 

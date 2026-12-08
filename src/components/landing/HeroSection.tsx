@@ -23,7 +23,7 @@ export function HeroSection() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-sm font-black tracking-[0.18em] text-foreground">歧点</span>
-            <span className="cc-kicker mt-1 text-[9px] text-muted-foreground">Career / Fork</span>
+            <span className="cc-kicker mt-1 text-[length:var(--text-label)] text-muted-foreground">Career / Fork</span>
           </span>
         </Link>
         <div className="flex items-center gap-5">
@@ -103,7 +103,7 @@ export function HeroSection() {
                 {TOP_MAJORS.map((m, i) => (
                   <li key={m.name} className="flex items-baseline justify-between gap-4 border-t border-[var(--cc-on-ink-rule)] py-2 first:border-t-0">
                     <span className="flex min-w-0 items-baseline gap-2">
-                      <span className="cc-kicker text-[9px]">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="cc-kicker text-[length:var(--text-label)]">{String(i + 1).padStart(2, '0')}</span>
                       <span className="truncate text-sm">{m.name}</span>
                     </span>
                     <span className="cc-num shrink-0 text-sm">{yuan(m.salary)}</span>
@@ -117,7 +117,7 @@ export function HeroSection() {
                 {BOTTOM_MAJORS.map((m, i) => (
                   <li key={m.name} className="flex items-baseline justify-between gap-4 border-t border-[var(--cc-on-ink-rule)] py-2 first:border-t-0">
                     <span className="flex min-w-0 items-baseline gap-2">
-                      <span className="cc-kicker text-[9px]">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="cc-kicker text-[length:var(--text-label)]">{String(i + 1).padStart(2, '0')}</span>
                       <span className="truncate text-sm">{m.name}</span>
                     </span>
                     <span className="cc-num shrink-0 text-sm">{yuan(m.salary)}</span>

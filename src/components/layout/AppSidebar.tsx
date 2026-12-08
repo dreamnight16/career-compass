@@ -200,7 +200,7 @@ export function AppSidebar({ onOpenHistory }: { onOpenHistory: () => void }) {
             <div key={stage.key} className="flex flex-col">
               <p
                 className={cn(
-                  'flex items-center gap-2 px-2 pb-1 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground',
+                  'flex items-center gap-2 px-2 pb-1 font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground',
                   collapsed && 'justify-center px-0',
                 )}
               >
@@ -281,7 +281,7 @@ export function AppSidebar({ onOpenHistory }: { onOpenHistory: () => void }) {
           <p className="cc-kicker text-muted-foreground">四段路 / 全部模块</p>
           {STAGES.map((stage) => (
             <div key={stage.key} className="mt-4">
-              <p className="flex items-center gap-2 pb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="flex items-center gap-2 pb-2 font-mono text-[length:var(--text-label)] uppercase tracking-[0.18em] text-muted-foreground">
                 <span className={cn('h-2 w-2 shrink-0', stage.marker)} aria-hidden="true" />
                 {stage.index} / {stage.title}
               </p>
