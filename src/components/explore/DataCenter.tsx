@@ -615,7 +615,7 @@ function IndustryCompareView() {
         })}
       </div>
 
-      {/* 决策提示是一块真正的 Teal 实色场，而不是浅色描边盒子 */}
+      {/* 决策提示使用 Teal 实色场 */}
       <div className="mb-4 bg-dn-teal p-4">
         <p className="cc-kicker mb-1 text-dn-on-color">决策提示</p>
         <p className="text-xs leading-relaxed text-dn-on-color">

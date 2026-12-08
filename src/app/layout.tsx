@@ -7,7 +7,7 @@ import { Toaster } from '@/components/ui/toast';
 
 export const metadata: Metadata = {
   title: '歧点 — 看清每条岔路',
-  description: '不是告诉你该选哪条路，而是让你看清每条路的样子，然后自己决定。',
+  description: '帮你看清每条路的样子，然后自己决定。',
 };
 
 export const viewport: Viewport = {
