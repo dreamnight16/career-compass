@@ -2,7 +2,7 @@
 
 # 歧點 — 看清每條岔路的樣子
 
-> 不是告訴你該選哪條路，而是讓你看清楚每條路的樣子，然後自己決定。
+> 讓你看清每條路的樣子，然後自己決定。
 
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
