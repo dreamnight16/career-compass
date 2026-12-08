@@ -199,7 +199,7 @@ python main.py
 
 ## 贡献
 
-欢迎贡献！详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+贡献流程见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 贡献方式：
 - 新增/修正资源链接
