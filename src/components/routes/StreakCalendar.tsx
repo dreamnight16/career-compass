@@ -92,14 +92,14 @@ export function StreakCalendar(_props: StreakCalendarProps) {
       <div className="flex items-center gap-2 mb-3">
         <button
           onClick={() => setOffset(o => o - 1)}
-          className="flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
+          className="flex min-h-10 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
           aria-label="查看更早的 30 天"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
         <button
           onClick={() => setOffset(o => o < 0 ? o + 1 : 0)}
-          className="flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
+          className="flex min-h-10 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
           aria-label="查看更近的 30 天"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function StreakCalendar(_props: StreakCalendarProps) {
         {/* Day labels */}
         <div className="flex flex-col gap-0.5 mr-1">
           {DAY_NAMES.map((d, i) => (
-            <span key={i} className="text-[length:var(--text-label)] text-muted-foreground h-3 w-4 flex items-center">{d}</span>
+            <span key={i} className="text-[length:var(--d3-fs-2xs)] text-muted-foreground h-3 w-4 flex items-center">{d}</span>
           ))}
         </div>
 

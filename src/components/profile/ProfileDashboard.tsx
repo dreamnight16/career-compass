@@ -129,7 +129,7 @@ export function ProfileDashboard() {
       <div className="mb-6 flex items-center justify-between gap-4">
         <h2 className="cc-h2 text-foreground">个人画像</h2>
         <button onClick={exportAllData}
-          className="dn-focus inline-flex min-h-11 shrink-0 items-center gap-2 border border-input px-3 text-xs text-foreground transition-colors duration-hover hover:bg-secondary"
+          className="dn-focus inline-flex min-h-10 shrink-0 items-center gap-2 border border-input px-3 text-xs text-foreground transition-colors duration-hover hover:bg-secondary"
           title="导出画像、对话、路线、决策日志等全部本地数据">
           <Download className="h-4 w-4" aria-hidden="true" /> 导出我的数据
         </button>
@@ -220,14 +220,14 @@ export function ProfileDashboard() {
                     if (e.key === 'Enter') handleGenerate();
                   }}
                   placeholder="输入目标职业，如：律师..."
-                  className="min-h-11 flex-1 border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground"
+                  className="min-h-10 flex-1 border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground"
                   disabled={competencyLoading}
                   aria-label="目标职业"
                 />
                 <button
                   onClick={handleGenerate}
                   disabled={competencyLoading || !competencyOccupation.trim()}
-                  className="dn-interactive dn-focus min-h-11 shrink-0 bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
+                  className="dn-interactive dn-focus min-h-10 shrink-0 bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
                 >
                   {competencyLoading ? '生成中...' : '查看能力需求'}
                 </button>
@@ -281,7 +281,7 @@ export function ProfileDashboard() {
               finally { setPlanLoading(false); }
             }}
             disabled={planLoading}
-            className="dn-interactive dn-focus min-h-11 shrink-0 bg-primary px-5 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
+            className="dn-interactive dn-focus min-h-10 shrink-0 bg-primary px-5 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
           >
             {planLoading ? '生成中...' : '生成路线图'}
           </button>

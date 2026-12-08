@@ -70,10 +70,10 @@ export function ResourceBrowser() {
               type="text" value={search} onChange={e => setSearch(e.target.value)}
               placeholder="搜索 310+ 资源..."
               aria-label="搜索资源库"
-              className="min-h-11 w-full border border-input bg-background py-2 pl-9 pr-14 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary"
+              className="min-h-10 w-full border border-input bg-background py-2 pl-9 pr-14 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-primary"
             />
             {search && (
-              <button onClick={() => setSearch('')} aria-label="清除搜索" className="dn-focus btn-press absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors hover:text-foreground">
+              <button onClick={() => setSearch('')} aria-label="清除搜索" className="dn-focus btn-press absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center text-muted-foreground transition-colors hover:text-foreground">
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
@@ -93,7 +93,7 @@ export function ResourceBrowser() {
               key={cat.id}
               onClick={() => toggleCat(cat.id)}
               aria-pressed={selectedCats.has(cat.id)}
-              className={`btn-press dn-focus flex min-h-11 items-center gap-1.5 border px-2.5 py-1.5 text-xs transition-colors ${
+              className={`btn-press dn-focus flex min-h-10 items-center gap-1.5 border px-2.5 py-1.5 text-xs transition-colors ${
                 selectedCats.has(cat.id)
                   ? 'border-primary bg-primary text-primary-foreground'
                   : selectedCats.size > 0
@@ -109,7 +109,7 @@ export function ResourceBrowser() {
             </button>
           ))}
           {selectedCats.size > 0 && (
-            <button onClick={() => setSelectedCats(new Set())} className="dn-focus btn-press min-h-11 px-2.5 py-1.5 text-xs text-muted-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-foreground hover:decoration-2">
+            <button onClick={() => setSelectedCats(new Set())} className="dn-focus btn-press min-h-10 px-2.5 py-1.5 text-xs text-muted-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-foreground hover:decoration-2">
               清除筛选
             </button>
           )}
@@ -172,7 +172,7 @@ function ResourceCard({ link, saved, onToggle }: { link: ResourceLink; saved: bo
       <div className="mt-2 flex items-center gap-2">
         <button onClick={(e) => { e.preventDefault(); onToggle(); }}
           aria-pressed={saved}
-          className={`btn-press dn-focus inline-flex min-h-11 items-center gap-1.5 border px-2.5 text-[11px] transition-colors ${
+          className={`btn-press dn-focus inline-flex min-h-10 items-center gap-1.5 border px-2.5 text-[11px] transition-colors ${
             saved
               ? 'border-transparent bg-dn-amber text-dn-on-color'
               : 'border-border text-muted-foreground hover:border-primary hover:text-foreground'
@@ -186,7 +186,7 @@ function ResourceCard({ link, saved, onToggle }: { link: ResourceLink; saved: bo
               toast('success', '链接已复制');
             }).catch(() => {});
           }}
-          className="btn-press dn-focus ml-auto inline-flex min-h-11 min-w-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+          className="btn-press dn-focus ml-auto inline-flex min-h-10 min-w-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
           aria-label="复制链接"
         >
           <Share2 className="h-4 w-4" aria-hidden="true" />

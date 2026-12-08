@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-// DNDL 2.0 以固定上游提交引入；版本与文件清单见 public/vendor/dndl/VERSION。
-// vendor 目录与上游逐字节一致，token 数值只能由上游 tokens.json 生成。
+// DNDL 3.0 固定层：tokens.css / dndl.css / js/dndl.js 与 dreamnight-design main 逐字节一致。
+// 版本与哈希见 public/vendor/dndl3 与 docs/DNDL-DECISIONS.md。
 import './globals.css';
 import { DndlRuntime } from '@/components/dndl-runtime';
 import { Toaster } from '@/components/ui/toast';
@@ -11,17 +11,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#EFEADC',
+  themeColor: '#ecece6',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN" data-product="lab">
+    <html lang="zh-CN" data-theme="paper">
       <head>
-        <link rel="stylesheet" href="/vendor/dndl/css/dndl.css" />
+        <link rel="stylesheet" href="/vendor/dndl3/tokens.css" />
+        <link rel="stylesheet" href="/vendor/dndl3/dndl.css" />
       </head>
       <body className="min-h-screen antialiased">
-        <a href="#cc-main" className="skip">
+        <a href="#main" className="d3-skip-link">
           跳到主要内容
         </a>
         {children}

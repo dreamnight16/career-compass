@@ -104,7 +104,7 @@ function EditableCell({ field, profile }: { field: ProfileField; profile: Partia
 
   if (editing) {
     return (
-      <div className="bg-[var(--sys-surface-2)] px-2.5 py-2 ring-1 ring-[var(--sys-primary)]">
+      <div className="bg-[var(--d3-surface-sunken)] px-2.5 py-2 ring-1 ring-[var(--d3-signal)]">
         <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{field.label}</span>
@@ -131,7 +131,7 @@ function EditableCell({ field, profile }: { field: ProfileField; profile: Partia
     <button
       type="button"
       onClick={startEdit}
-      className="group min-h-14 bg-[var(--sys-surface)] px-2.5 py-2 text-left transition-colors hover:bg-[var(--sys-surface-2)]"
+      className="group h-12 bg-[var(--d3-surface)] px-2.5 py-0 text-left transition-colors hover:bg-[var(--d3-surface-sunken)]"
       aria-label={`${field.label}：${filled ? field.format(v) : '未填写'}，点击编辑`}
     >
       <div className="flex items-center justify-between gap-1.5 text-[11px] text-muted-foreground">
@@ -159,7 +159,7 @@ export function ProfileCard({ profile }: ProfileCardProps) {
       <button
         type="button"
         onClick={() => setCollapsed(false)}
-        className="dn-focus flex min-h-11 w-full items-center gap-2.5 border border-[var(--sys-line-strong)] bg-[var(--sys-surface)] px-3 py-2.5 text-left text-sm transition-colors hover:bg-[var(--sys-surface-2)]"
+        className="dn-focus flex min-h-10 w-full items-center gap-2.5 border border-[var(--d3-line-strong)] bg-[var(--d3-surface)] px-3 py-2.5 text-left text-sm transition-colors hover:bg-[var(--d3-surface-sunken)]"
       >
         <UserCircle className="h-4 w-4" aria-hidden="true" />
         <span className="text-foreground">角色卡</span>
@@ -170,8 +170,8 @@ export function ProfileCard({ profile }: ProfileCardProps) {
   }
 
   return (
-    <div className="border border-[var(--sys-line-strong)] bg-[var(--sys-surface)]">
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--sys-line)] px-3 py-2.5">
+    <div className="border border-[var(--d3-line-strong)] bg-[var(--d3-surface)]">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--d3-line)] px-3 py-2.5">
         <div className="flex items-center gap-2">
           <UserCircle className="h-4 w-4" aria-hidden="true" />
           <span className="cc-h2 text-foreground">角色卡</span>
@@ -181,7 +181,7 @@ export function ProfileCard({ profile }: ProfileCardProps) {
           <button
             type="button"
             onClick={() => setCollapsed(true)}
-            className="dn-focus inline-flex min-h-9 min-w-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
+            className="dn-focus inline-flex min-h-10 min-w-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
             aria-label="收起角色卡"
           >
             <ChevronUp className="h-4 w-4" aria-hidden="true" />
@@ -189,17 +189,17 @@ export function ProfileCard({ profile }: ProfileCardProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-px bg-[var(--sys-line)]">
+      <div className="grid grid-cols-2 gap-px bg-[var(--d3-line)]">
         {PROFILE_FIELDS.map(f => <EditableCell key={f.key} field={f} profile={profile} />)}
       </div>
 
-      <div className="border-t border-[var(--sys-line)] px-3 py-3">
+      <div className="border-t border-[var(--d3-line)] px-3 py-3">
         <div className="flex items-baseline justify-between gap-3">
           <span className="cc-kicker text-muted-foreground">了解程度</span>
           <span className="cc-num text-lg text-foreground">{pct}%</span>
         </div>
         <div
-          className="mt-2 h-1.5 w-full bg-[var(--sys-surface-2)]"
+          className="mt-2 h-1.5 w-full bg-[var(--d3-surface-sunken)]"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={100}
@@ -207,7 +207,7 @@ export function ProfileCard({ profile }: ProfileCardProps) {
           aria-label="角色卡填写进度"
         >
           <div
-            className={`h-full transition-all duration-500 ${filled >= 6 ? 'bg-[var(--ref-mint)]' : filled >= 4 ? 'bg-[var(--ref-acid)]' : 'bg-[var(--ref-moe-sky)]'}`}
+            className={`h-full transition-all duration-500 ${filled >= 6 ? 'bg-[var(--d3-accent-1)]' : filled >= 4 ? 'bg-[var(--d3-accent-5)]' : 'bg-[var(--d3-accent-2)]'}`}
             style={{ width: `${pct}%` }}
           />
         </div>

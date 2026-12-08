@@ -89,14 +89,14 @@ export function Toaster() {
             {t.action && (
               <button
                 onClick={() => { t.action!.onClick(); manualClose(t.id); }}
-                className="dn-focus min-h-11 shrink-0 px-2 text-xs underline underline-offset-2"
+                className="dn-focus min-h-10 shrink-0 px-2 text-xs underline underline-offset-2"
               >
                 {t.action.label}
               </button>
             )}
             <button onClick={() => manualClose(t.id)}
               aria-label="关闭通知"
-              className="dn-interactive dn-focus -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center">
+              className="dn-interactive dn-focus -mr-2 inline-flex min-h-10 min-w-11 shrink-0 items-center justify-center">
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>

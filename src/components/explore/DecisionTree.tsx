@@ -51,12 +51,12 @@ const TREE: Node[] = [
    结果图标块直接使用同一实色场（原先把 `color + '15'` 拼接成带 alpha 的十六进制，
    既不是 DNDL 颜色，也依赖字符串拼接，已删除）。 */
 const DIR_FIELDS: Record<string, string> = {
-  '就业路径': 'var(--ref-moe-sky)',
-  '升学路径': 'var(--ref-lilac)',
-  '留学路径': 'var(--ref-mint)',
-  '体制路径': 'var(--ref-moe-cream)',
+  '就业路径': 'var(--d3-accent-2)',
+  '升学路径': 'var(--d3-accent-4)',
+  '留学路径': 'var(--d3-accent-1)',
+  '体制路径': 'var(--d3-surface)',
 };
-const DIR_FALLBACK_FIELD = 'var(--ref-mint)';
+const DIR_FALLBACK_FIELD = 'var(--d3-accent-1)';
 
 /* 选择按钮的实色场：第一步的四个方向按上面的语义取色，
    后续步骤按位置轮换 reference 实色。文字使用 dn-on-color 角色，不使用 text-white。 */
@@ -145,7 +145,7 @@ export function DecisionTree() {
           </ol>
           <p className="mb-4 text-[11px] text-muted-foreground">本模拟仅为路线框架参考，不构成职业建议</p>
           <button onClick={reset}
-            className="dn-interactive inline-flex min-h-11 items-center gap-2 bg-dn-teal px-5 text-sm font-medium text-dn-on-color">
+            className="dn-interactive inline-flex min-h-10 items-center gap-2 bg-dn-teal px-5 text-sm font-medium text-dn-on-color">
             <RefreshCw aria-hidden className="h-4 w-4" /> 重新选择
           </button>
         </div>

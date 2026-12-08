@@ -1,0 +1,2 @@
+# DNDL fixed layer must stay byte-identical: no EOL conversion on checkout.
+public/vendor/dndl3/** -text

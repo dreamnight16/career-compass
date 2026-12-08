@@ -23,18 +23,18 @@ const DELETE_CONFIRM_TEXT = '删除这个决策记录？所有想法快照会一
 // DNDL：默认直角、控件轮廓用 border-input，次要文字只用满强度的 text-muted-foreground。
 // 透明度修饰符在 var() 颜色上不生成 CSS，因此这里不再出现任何 `/10`、`/30` 之类写法。
 const FIELD_CLS =
-  'dn-focus w-full min-h-11 border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground placeholder:opacity-60';
+  'dn-focus w-full min-h-10 border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground placeholder:opacity-60';
 const LABEL_CLS = 'mb-1 block text-xs font-medium text-muted-foreground';
 const PRIMARY_BTN_CLS =
-  'dn-focus btn-press inline-flex min-h-11 items-center justify-center gap-1.5 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground';
+  'dn-focus btn-press inline-flex min-h-10 items-center justify-center gap-1.5 bg-primary px-4 py-2 text-sm font-medium text-primary-foreground';
 const GHOST_BTN_CLS =
-  'dn-focus btn-press inline-flex min-h-11 items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground';
+  'dn-focus btn-press inline-flex min-h-10 items-center justify-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground';
 // 纯图标按钮：必须带 aria-label，并保证 44×44 的可点击目标
 const ICON_BTN_CLS =
-  'dn-focus inline-flex min-h-11 min-w-11 items-center justify-center text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground';
+  'dn-focus inline-flex min-h-10 min-w-11 items-center justify-center text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground';
 // 删除按钮：悬停时换成 Crimson 实色场，危险操作有明确的形状与颜色反馈
 const DANGER_BTN_CLS =
-  'dn-focus inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-dn-crimson hover:text-dn-on-color';
+  'dn-focus inline-flex min-h-10 min-w-11 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-dn-crimson hover:text-dn-on-color';
 
 interface SnapshotDraft {
   leaning: string;
@@ -108,7 +108,7 @@ function SnapshotFields({
             step={5}
             value={draft.confidence}
             onChange={(e) => onChange({ ...draft, confidence: Number(e.target.value) })}
-            className="dn-focus mt-2 w-full min-h-11 accent-primary"
+            className="dn-focus mt-2 w-full min-h-10 accent-primary"
           />
         </div>
       </div>
@@ -508,7 +508,7 @@ function DecisionCard({ decision, onChanged }: { decision: DecisionEntry; onChan
             type="button"
             onClick={openSettle}
             ref={settleTriggerRef}
-            className="dn-focus btn-press inline-flex min-h-11 items-center justify-center gap-1.5 border border-input px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            className="dn-focus btn-press inline-flex min-h-10 items-center justify-center gap-1.5 border border-input px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
           >
             <Check aria-hidden="true" className="h-4 w-4" /> 已想清楚
           </button>
@@ -575,7 +575,7 @@ function EmptyState({ onCreate }: { onCreate: () => void }) {
       <button
         type="button"
         onClick={onCreate}
-        className="dn-focus btn-press inline-flex min-h-11 items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-medium text-primary-foreground"
+        className="dn-focus btn-press inline-flex h-10 items-center justify-center gap-2 bg-primary px-6 py-0 text-sm font-medium text-primary-foreground"
       >
         <Plus aria-hidden="true" className="h-4 w-4" /> 记一个新决策
       </button>
@@ -609,7 +609,7 @@ export function DecisionJournal() {
             <button
               type="button"
               onClick={() => setShowForm(true)}
-              className="dn-focus btn-press inline-flex min-h-11 items-center justify-center gap-2 bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
+              className="dn-focus btn-press inline-flex h-10 items-center justify-center gap-2 bg-primary px-5 py-0 text-sm font-medium text-primary-foreground"
             >
               <Plus aria-hidden="true" className="h-4 w-4" /> 记一个新决策
             </button>

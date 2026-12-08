@@ -146,7 +146,7 @@ export function CompetencyCard({
           </div>
           <button
             onClick={onRefresh}
-            className="dn-focus btn-press inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+            className="dn-focus btn-press inline-flex min-h-10 min-w-11 shrink-0 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
             aria-label="换一个职业"
           >
             <span aria-hidden="true">{'↻'}</span> 换职业
@@ -194,7 +194,7 @@ export function CompetencyCard({
                     aria-expanded={expanded === gap.competency.id}
                     aria-controls={`gap-detail-${gap.competency.id}`}
                   >
-                    <div className="flex min-h-11 items-center justify-between gap-2">
+                    <div className="flex min-h-10 items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-1.5">
                         <span className="text-sm truncate text-foreground">{gap.competency.name}</span>
                         {gap.competency.layer === 'cert' && (
@@ -252,7 +252,7 @@ export function CompetencyCard({
                               onAssess(gap.competency.id, lvl, '')
                             }
                             aria-pressed={gap.currentLevel === lvl}
-                            className={`btn-press dn-focus min-h-11 border px-3 py-1.5 text-[11px] transition-colors ${
+                            className={`btn-press dn-focus min-h-10 border px-3 py-1.5 text-[11px] transition-colors ${
                               gap.currentLevel === lvl
                                 ? 'border-primary bg-primary text-primary-foreground'
                                 : 'border-border bg-card text-muted-foreground hover:border-primary hover:text-foreground'
@@ -281,7 +281,7 @@ export function CompetencyCard({
                                   href={r.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="dn-focus flex min-h-11 items-center gap-1.5 border-b border-border py-1 text-[11px] text-foreground underline decoration-1 underline-offset-2 transition-colors hover:bg-card hover:decoration-2"
+                                  className="dn-focus flex min-h-10 items-center gap-1.5 border-b border-border py-1 text-[11px] text-foreground underline decoration-1 underline-offset-2 transition-colors hover:bg-card hover:decoration-2"
                                 >
                                   <span className="cc-num shrink-0 text-muted-foreground">{j + 1}.</span>
                                   <span className="truncate">{r.name}</span>

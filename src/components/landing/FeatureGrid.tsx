@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -43,7 +42,7 @@ const STAGES: Stage[] = [
     index: '一',
     title: '看清自己',
     premise: '先知道自己站在哪，才有比较的基准。',
-    fieldClass: 'bg-[var(--ref-moe-sky)]',
+    fieldClass: 'border-t-4 border-[var(--d3-accent-2)] bg-[var(--d3-surface)]',
     spanClass: 'lg:col-span-5',
     modules: [
       {
@@ -58,7 +57,7 @@ const STAGES: Stage[] = [
     index: '二',
     title: '看清路',
     premise: '每条路的门槛、代价和去向，都摆在同一张桌上。',
-    fieldClass: 'bg-[var(--ref-mint)]',
+    fieldClass: 'border-t-4 border-[var(--d3-accent-1)] bg-[var(--d3-surface)]',
     spanClass: 'lg:col-span-7',
     modules: [
       {
@@ -85,7 +84,7 @@ const STAGES: Stage[] = [
     index: '三',
     title: '做决定',
     premise: '把取舍写下来，回头才能看见自己是怎么变的。',
-    fieldClass: 'bg-[var(--ref-lilac)]',
+    fieldClass: 'border-t-4 border-[var(--d3-accent-4)] bg-[var(--d3-surface)]',
     spanClass: 'lg:col-span-7',
     modules: [
       {
@@ -106,7 +105,7 @@ const STAGES: Stage[] = [
     index: '四',
     title: '走下去',
     premise: '进度、连续天数和里程碑都在本地留下痕迹。',
-    fieldClass: 'bg-[var(--ref-acid)]',
+    fieldClass: 'border-t-4 border-[var(--d3-accent-5)] bg-[var(--d3-surface)]',
     spanClass: 'lg:col-span-5',
     modules: [
       {
@@ -124,17 +123,17 @@ const MODULE_COUNT = STAGES.reduce((n, stage) => n + stage.modules.length, 0);
 function ModuleRow({ module }: { module: ModuleLink }) {
   const Icon = module.icon;
   return (
-    <Link
+    <a
       href={`/main?tab=${module.tab}`}
       className="cc-stage-row dn-focus group flex min-h-12 items-start gap-3 py-4"
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-lg font-black leading-tight tracking-[-0.02em]">{module.label}</span>
-        <span className="mt-1 text-sm leading-relaxed opacity-80">{module.detail}</span>
+        <span className="mt-1 text-sm leading-relaxed text-muted-foreground">{module.detail}</span>
       </span>
       <ArrowRight className="cc-row-arrow mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
-    </Link>
+    </a>
   );
 }
 
@@ -170,8 +169,8 @@ export function FeatureGrid() {
       </header>
 
       <div className="mx-auto max-w-[1440px] px-0 lg:px-14">
-        <div className="grid grid-cols-1 gap-px bg-[var(--sys-line)] lg:grid-cols-12">
-          <Link
+        <div className="grid grid-cols-1 gap-px bg-[var(--d3-line)] lg:grid-cols-12">
+          <a
             href="/main?tab=coach"
             className="cc-ink dn-focus group grid grid-cols-1 gap-6 px-5 py-8 sm:px-8 lg:col-span-12 lg:grid-cols-12 lg:items-end lg:px-10 lg:py-9"
           >
@@ -189,28 +188,28 @@ export function FeatureGrid() {
               </p>
             </div>
             <div className="flex lg:col-span-1 lg:justify-end">
-              <span className="grid h-11 w-11 place-items-center border border-[var(--cc-on-ink-rule)]">
+              <span className="grid h-10 w-10 place-items-center border border-[var(--cc-on-ink-rule)]">
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
               </span>
             </div>
-          </Link>
+          </a>
 
           {STAGES.map((stage) => (
             <section
               key={stage.index}
               aria-labelledby={`stage-${stage.index}`}
-              className={`${stage.fieldClass} ${stage.spanClass} flex flex-col px-5 py-7 text-[var(--ref-ink)] sm:px-8 lg:px-8 lg:py-9`}
+              className={`${stage.fieldClass} ${stage.spanClass} flex flex-col px-5 py-7 text-foreground sm:px-8 lg:px-8 lg:py-9`}
             >
               <div className="flex items-baseline justify-between gap-4">
                 <p className="cc-kicker">第 {stage.index} 段</p>
-                <span className="cc-kicker opacity-60">{stage.modules.length.toString().padStart(2, '0')} 模块</span>
+                <span className="cc-kicker text-muted-foreground">{stage.modules.length.toString().padStart(2, '0')} 模块</span>
               </div>
               <h3 id={`stage-${stage.index}`} className="mt-3 text-[clamp(1.9rem,3vw,3rem)] font-black leading-none tracking-[-0.04em]">
                 {stage.title}
               </h3>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed opacity-80">{stage.premise}</p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground">{stage.premise}</p>
 
-              <div className="mt-7 flex flex-1 flex-col border-b border-[var(--cc-on-color-rule)]">
+              <div className="mt-7 flex flex-1 flex-col border-b border-border">
                 {stage.modules.map((m) => (
                   <ModuleRow key={m.tab} module={m} />
                 ))}

@@ -1758,14 +1758,14 @@ export function CareerExplorer() {
             placeholder="搜索职业、技能、标签..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="dn-focus min-h-11 w-full border border-input bg-card py-2 pl-10 pr-3 text-sm text-foreground placeholder:text-muted-foreground placeholder:opacity-60"
+            className="dn-focus min-h-10 w-full border border-input bg-card py-2 pl-10 pr-3 text-sm text-foreground placeholder:text-muted-foreground placeholder:opacity-60"
           />
         </div>
         <select
           aria-label="按行业筛选"
           value={industryFilter}
           onChange={(e) => setIndustryFilter(e.target.value)}
-          className="dn-focus min-h-11 border border-input bg-card px-3 py-2 text-sm text-foreground"
+          className="dn-focus min-h-10 border border-input bg-card px-3 py-2 text-sm text-foreground"
         >
           <option value="">全部行业</option>
           {industries.map((ind) => (
@@ -1778,7 +1778,7 @@ export function CareerExplorer() {
           aria-label="按趋势筛选"
           value={outlookFilter}
           onChange={(e) => setOutlookFilter(e.target.value)}
-          className="dn-focus min-h-11 border border-input bg-card px-3 py-2 text-sm text-foreground"
+          className="dn-focus min-h-10 border border-input bg-card px-3 py-2 text-sm text-foreground"
         >
           <option value="">全部趋势</option>
           <option value="rising">上升期</option>

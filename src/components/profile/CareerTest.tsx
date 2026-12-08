@@ -73,7 +73,7 @@ export function CareerTest({ onComplete, onClose }: CareerTestProps) {
           </div>
         </div>
         <button onClick={handleComplete}
-          className="dn-interactive dn-focus flex min-h-11 w-full items-center justify-center bg-primary px-6 text-sm font-medium text-primary-foreground">
+          className="dn-interactive dn-focus flex min-h-10 w-full items-center justify-center bg-primary px-6 text-sm font-medium text-primary-foreground">
           保存并更新画像
         </button>
       </div>
@@ -106,7 +106,7 @@ export function CareerTest({ onComplete, onClose }: CareerTestProps) {
               key={q.id}
               onClick={() => toggle(q.id)}
               aria-pressed={isSelected}
-              className={`dn-focus flex min-h-11 w-full items-center gap-4 border px-4 py-3 text-left transition-colors duration-hover ${
+              className={`dn-focus flex min-h-10 w-full items-center gap-4 border px-4 py-3 text-left transition-colors duration-hover ${
                 isSelected
                   ? 'border-dn-teal bg-dn-teal text-dn-on-color'
                   : 'border-border bg-dn-surface text-foreground hover:border-input'
@@ -127,7 +127,7 @@ export function CareerTest({ onComplete, onClose }: CareerTestProps) {
           <button
             onClick={() => setStep('value')}
             disabled={selected.size === 0}
-            className="dn-interactive dn-focus min-h-11 flex-1 bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
+            className="dn-interactive dn-focus min-h-10 flex-1 bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
           >
             下一步：价值观测评
           </button>
@@ -135,13 +135,13 @@ export function CareerTest({ onComplete, onClose }: CareerTestProps) {
           <button
             onClick={() => setStep('result')}
             disabled={selected.size === 0}
-            className="dn-interactive dn-focus min-h-11 flex-1 bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
+            className="dn-interactive dn-focus min-h-10 flex-1 bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
           >
             查看结果
           </button>
         )}
         <button onClick={onClose}
-          className="dn-focus min-h-11 shrink-0 border border-input px-4 text-sm text-foreground transition-colors duration-hover hover:bg-secondary">跳过</button>
+          className="dn-focus min-h-10 shrink-0 border border-input px-4 text-sm text-foreground transition-colors duration-hover hover:bg-secondary">跳过</button>
       </div>
     </div>
   );

@@ -13,22 +13,22 @@
 
 ## 介面
 
-四張核心頁截圖來自目前的生產構建（`npm run build` + `npm start`），不是設計稿或舊版截圖。
+六張截圖來自目前的生產構建（`npm run build` + `npm start`），涵蓋 paper / terminal 兩種主題與 390px 單欄版面；不是設計稿或舊版截圖。
 
-| 首頁 · 1440×900 | 決策教練工作台 · 1440×900 |
+| 首頁 · 1440×900 · paper | 決策教練工作台 · 1440×900 · paper |
 | --- | --- |
-| ![歧點首頁：巨字標題、雙入口與 181 個科系起薪樣本的 Ink 資料場](docs/screenshots/home-1440.png) | ![歧點工作台：決策教練對話、角色卡與可選輔助面板](docs/screenshots/main-1440.png) |
-| 巨字「歧點」與 181 個大學部科系的起薪樣本；資料場標示為靜態、非即時。 | 左側對話、右側 8 維角色卡；6/8 之前只攤開資訊，不給推薦。 |
+| ![歧點首頁：巨字標題、雙入口與 181 個科系起薪樣本的 Ink 資料場](docs/screenshots/home-1440.png) | ![歧點工作台：左側導覽軌、決策教練對話、角色卡與可選輔助面板](docs/screenshots/main-1440.png) |
+| 巨字「歧點」與 181 個大學部科系的起薪樣本；資料場標示為靜態、非即時。 | 56px 導覽軌保留 01–08 八個真實模組入口；8 維角色卡在 6/8 之前只攤開資訊，不給推薦。 |
+
+| 首頁 · 1440×900 · terminal | 工作台 · 1440×900 · terminal |
+| --- | --- |
+| ![歧點首頁終端主題：深色畫布、同一個切換按鈕與資料場](docs/screenshots/home-terminal-1440.png) | ![歧點工作台終端主題：深色畫布、rail 導覽與對話面板](docs/screenshots/main-terminal-1440.png) |
+| 頂欄 `data-theme-toggle` 切換 paper / terminal，選擇寫入 localStorage。 | 兩種主題共用同一套語意 Token，不維護第二份配色。 |
 
 | 首頁 · 390×844 | 工作台 · 390×844 |
 | --- | --- |
-| ![歧點首頁行動版：單欄標題、雙入口與 Ink 資料場](docs/screenshots/home-390.png) | ![歧點工作台行動版：單欄對話、輸入區與底部導覽](docs/screenshots/main-390.png) |
-| 行動版改為單欄，操作區之後接資料場，沒有橫向捲動。 | 角色卡收合為頂部入口，底部保留決策教練、個人畫像、路徑探索與「更多」。 |
-
-| 載入態 · 1440×900 | 失敗態 · 1440×900 |
-| --- | --- |
-| ![工作台首屏載入態：實色面板、佔位線與載入提示](docs/screenshots/loading-1440.png) | ![對話失敗態：API 未設定提示與仍可使用的本機模組說明](docs/screenshots/failure-1440.png) |
-| 生產構建預渲染的首屏等待狀態；佔位線不偽造資料。 | `/api/chat` 回傳 503 時，對話停止並明確列出仍可使用的本機模組。 |
+| ![歧點首頁行動版：單欄標題、雙入口與 Ink 資料場](docs/screenshots/home-390.png) | ![歧點工作台行動版：頂欄橫向導覽、單欄對話與輸入區](docs/screenshots/main-390.png) |
+| 行動版改為單欄，操作區之後接資料場，沒有橫向捲動。 | 導覽軌收合為頂欄橫向導覽（01–08），不寫漢堡選單；對話與輸入區維持單欄。 |
 
 ---
 
@@ -108,7 +108,7 @@ npm run test       # Vitest 單元測試
 | [TypeScript](https://www.typescriptlang.org/) | 類型安全 |
 | [shadcn/ui](https://ui.shadcn.com/) | UI 組件庫 |
 | [Tailwind CSS](https://tailwindcss.com/) | 樣式系統 |
-| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI 語法、token、材質與動態；固定版本 vendored 到 `public/vendor/dndl` |
+| [DNDL 3.0 · Precision Paper](https://github.com/dreamnight16/dreamnight-design) | UI 語法、語意 token、材質與動態；固定層逐位元組 vendored 到 `public/vendor/dndl3` |
 | [Claude API](https://docs.anthropic.com/) | 選用的 AI 對話與規劃輔助 |
 | [lucide-react](https://lucide.dev/) | 圖標庫 |
 | 瀏覽器 localStorage + 靜態 JSON | 對話（最近 50 條）、畫像、決策日誌、成就等本機狀態；內容資料來自 `public/data/*.json`，無伺服器端資料庫 |
@@ -122,10 +122,10 @@ career-compass/
 ├── src/
 │   ├── app/
 │   │   ├── api/{chat,plan,competency}/  # 伺服器路由（驗證 + 限流）
-│   │   ├── main/page.tsx                # 工作台外殼：DNDL rail + 內容路由
-│   │   ├── layout.tsx                   # 根佈局：載入 DNDL、data-product=lab
+│   │   ├── main/page.tsx                # 工作台外殼：d3-rail + d3-topbar + 內容路由
+│   │   ├── layout.tsx                   # 根佈局：載入 tokens.css / dndl.css，data-theme=paper
 │   │   ├── page.tsx                     # 首頁
-│   │   └── globals.css                  # shadcn -> --sys-* 映射、.cc-* 產品層
+│   │   └── globals.css                  # shadcn -> --d3-* 映射、.cc-* 產品層
 │   ├── components/
 │   │   ├── landing/                     # HeroSection、FeatureGrid
 │   │   ├── layout/                      # AppSidebar、ContentRouter
@@ -139,7 +139,7 @@ career-compass/
 │   ├── lib/                              # ai、rag、planner、data-store、achievement…
 │   └── types/
 ├── public/
-│   ├── vendor/dndl/                      # DNDL 2.0：css、js、tokens.json、fonts、VERSION
+│   ├── vendor/dndl3/                     # DNDL 3.0 固定層：tokens.css、dndl.css、js/dndl.js、assets/fonts
 │   └── data/*.json                       # 薪資、城市、行業等靜態資料
 ├── docs/
 │   ├── screenshots/                      # README 截圖（生產構建）
@@ -186,6 +186,13 @@ python main.py
 
 ---
 
+## 限制與已知邊界
+
+- **鍵盤與覆蓋層**：歡迎引導、歷史抽屜、徽章解鎖彈層都可用 Esc 關閉，關閉後焦點回到觸發按鈕，Tab 焦點圈定在彈層內；固定層選單同樣支援 Esc。頂部主題切換寫入 localStorage 的 `dndl-theme`。
+- **靜態資料**：首頁數字與「靜態資料 · 非即時」標註來自構建期常數（`src/data/catalog.ts`），不是線上狀態；產品沒有伺服器資料庫。
+- **驗證範圍**：構建、型別檢查、121 個單元測試與 Edge 審計（1440×900 / 390×844，paper / terminal，9 條路由）通過；未涵蓋 Safari、Firefox 與真機螢幕閱讀器。
+- **AI 可選**：生產環境未設定 `API_AUTH_TOKEN` 時，`/api/chat`、`/api/plan`、`/api/competency` 回傳 503；畫像、資源庫、資料對比、測評與路徑模擬不依賴 AI。
+
 ## 貢獻
 
 歡迎貢獻！詳見 [CONTRIBUTING.md](./CONTRIBUTING.md)。
@@ -200,7 +207,8 @@ python main.py
 
 ## 設計文件
 
-- [DNDL 2.0 接入與資訊架構](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 接入與資訊架構](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 偏移記錄](docs/DNDL-DECISIONS.md)
 - [設計推導：從 CIP CASVE 到四段路](docs/design-process/design-derivation.md)
 - [產品設計文件](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
 - [知識庫設計文件](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)

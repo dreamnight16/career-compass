@@ -104,14 +104,14 @@ export function RouteBoard() {
   return (
     <div className="flex flex-col h-full">
       {/* Sub-tab navigation */}
-      <nav className="flex shrink-0 gap-1 border-b border-border px-4 py-2 overflow-x-auto" aria-label="成就与路线子视图">
+      <nav className="cc-subnav flex shrink-0 gap-1 border-b border-border px-4 py-2 overflow-x-auto" aria-label="成就与路线子视图">
         {SUB_TABS.map(tab => (
           <button
             key={tab.key}
             onClick={() => setActiveView(tab.key)}
             aria-pressed={activeView === tab.key}
             className={cn(
-              'flex min-h-11 items-center gap-1.5 px-3 text-sm transition-colors duration-150',
+              'flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap px-3 text-sm transition-colors duration-150',
               activeView === tab.key
                 ? 'bg-primary text-primary-foreground'
                 : 'text-muted-foreground hover:bg-dn-divider hover:text-foreground'

@@ -13,22 +13,22 @@
 
 ## Screenshots
 
-Captured from the current production build (`npm run build` + `npm start`), not from design files or an older release.
+Six captures from the current production build (`npm run build` + `npm start`), covering both themes and the 390px single-column layout. No design mock-ups or older releases.
 
-| Home · 1440×900 | Coaching workbench · 1440×900 |
+| Home · 1440×900 · paper | Coaching workbench · 1440×900 · paper |
 | --- | --- |
-| ![Home: display title, two entry points and an ink field with 181 salary samples](docs/screenshots/home-1440.png) | ![Workbench: coaching chat, role card and optional-helper panel](docs/screenshots/main-1440.png) |
-| The display title and the 181-major starting-salary sample; the field is labelled static, not live. | Chat on the left, the 8-dimension role card on the right. Before 6/8 is filled the coach only lays out information. |
+| ![Home: display title, two entry points and an ink field with 181 salary samples](docs/screenshots/home-1440.png) | ![Workbench: navigation rail, coaching chat, role card and optional-helper panel](docs/screenshots/main-1440.png) |
+| The display title and the 181-major starting-salary sample; the field is labelled static, not live. | The 56px rail keeps the eight real modules (01–08); the 8-dimension role card only lays out information before 6/8 is filled. |
+
+| Home · 1440×900 · terminal | Workbench · 1440×900 · terminal |
+| --- | --- |
+| ![Home in the terminal theme: dark canvas, same toggle and data field](docs/screenshots/home-terminal-1440.png) | ![Workbench in the terminal theme: dark canvas, rail and chat panels](docs/screenshots/main-terminal-1440.png) |
+| The topbar `data-theme-toggle` switches paper / terminal and stores the choice in localStorage. | Both themes consume the same semantic tokens; there is no second palette. |
 
 | Home · 390×844 | Workbench · 390×844 |
 | --- | --- |
-| ![Mobile home: single-column title, entry points and the ink data field](docs/screenshots/home-390.png) | ![Mobile workbench: single-column chat, composer and bottom navigation](docs/screenshots/main-390.png) |
-| A single column on mobile: the data field follows the actions, with no horizontal scroll. | The role card collapses into a top entry; the bottom bar keeps coach, profile, path exploration and More. |
-
-| Loading · 1440×900 | Failure · 1440×900 |
-| --- | --- |
-| ![Workbench loading: solid panel, placeholder lines and a loading label](docs/screenshots/loading-1440.png) | ![Chat failure: API-not-configured message and the list of local modules that still work](docs/screenshots/failure-1440.png) |
-| The production first-paint fallback. Placeholder lines do not stand in for data. | When `/api/chat` returns 503, chat stops and the message names the local modules that still work. |
+| ![Mobile home: single-column title, entry points and the ink data field](docs/screenshots/home-390.png) | ![Mobile workbench: horizontal topbar navigation, single-column chat and composer](docs/screenshots/main-390.png) |
+| A single column on mobile: the data field follows the actions, with no horizontal scroll. | The rail becomes horizontal topbar navigation (01–08) with no hamburger; chat and composer stay single-column. |
 
 ---
 
@@ -108,7 +108,7 @@ Rate limiting is an in-process sliding window (30 requests per minute per source
 | [TypeScript](https://www.typescriptlang.org/) | Type safety |
 | [shadcn/ui](https://ui.shadcn.com/) | UI component library |
 | [Tailwind CSS](https://tailwindcss.com/) | Styling system |
-| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI syntax, tokens, material and motion; pinned under `public/vendor/dndl` |
+| [DNDL 3.0 · Precision Paper](https://github.com/dreamnight16/dreamnight-design) | UI syntax, semantic tokens, material and motion; fixed layer vendored byte-for-byte under `public/vendor/dndl3` |
 | [Claude API](https://docs.anthropic.com/) | Optional chat and planning assistance |
 | [lucide-react](https://lucide.dev/) | Icon library |
 | Browser localStorage + static JSON | Chat (last 50 messages), profile, decision log, achievements and other local state; content data comes from `public/data/*.json`; no server-side database |
@@ -122,10 +122,10 @@ career-compass/
 ├── src/
 │   ├── app/
 │   │   ├── api/{chat,plan,competency}/  # route handlers (auth + rate limit)
-│   │   ├── main/page.tsx                # workbench shell: DNDL rail + content router
-│   │   ├── layout.tsx                   # root layout: loads DNDL, data-product=lab
+│   │   ├── main/page.tsx                # workbench shell: d3-rail + d3-topbar + content router
+│   │   ├── layout.tsx                   # root layout: loads tokens.css / dndl.css, data-theme=paper
 │   │   ├── page.tsx                     # landing page
-│   │   └── globals.css                  # shadcn -> --sys-* mapping and .cc-* product layer
+│   │   └── globals.css                  # shadcn -> --d3-* mapping and .cc-* product layer
 │   ├── components/
 │   │   ├── landing/                     # HeroSection, FeatureGrid
 │   │   ├── layout/                      # AppSidebar, ContentRouter
@@ -139,7 +139,7 @@ career-compass/
 │   ├── lib/                              # ai, rag, planner, data-store, achievement…
 │   └── types/
 ├── public/
-│   ├── vendor/dndl/                      # DNDL 2.0: css, js, tokens.json, fonts, VERSION
+│   ├── vendor/dndl3/                     # DNDL 3.0 fixed layer: tokens.css, dndl.css, js/dndl.js, assets/fonts
 │   └── data/*.json                       # static salary, city and industry data
 ├── docs/
 │   ├── screenshots/                      # README captures (production build)
@@ -186,6 +186,13 @@ python main.py
 
 ---
 
+## Limits and Known Boundaries
+
+- **Keyboard and overlays**: the welcome guide, history drawer and badge dialog close on Esc and return focus to the trigger; Tab stays inside the dialog. Fixed-layer menus also handle Esc. The theme toggle stores `dndl-theme` in localStorage.
+- **Static data**: the home-page figures and the "static data · not live" label come from build-time constants (`src/data/catalog.ts`), not a live service; there is no server database.
+- **Verification scope**: build, typecheck, 121 unit tests and an Edge audit (1440×900 / 390×844, paper / terminal, 9 routes) pass; Safari, Firefox and physical screen readers are not covered.
+- **AI is optional**: without `API_AUTH_TOKEN` in production, `/api/chat`, `/api/plan` and `/api/competency` return 503; profile, resources, comparisons, tests and route simulation still work.
+
 ## Contributing
 
 Contributions welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md).
@@ -200,7 +207,8 @@ Ways to contribute:
 
 ## Design Documents
 
-- [DNDL 2.0 adoption and information architecture](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 adoption and information architecture](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 deviation record](docs/DNDL-DECISIONS.md)
 - [Design derivation: CIP CASVE to the four-stage board](docs/design-process/design-derivation.md)
 - [Product design document](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
 - [Knowledge-base design document](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)

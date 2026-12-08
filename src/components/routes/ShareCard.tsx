@@ -94,7 +94,7 @@ export function ShareCard(_props: ShareCardProps) {
             key={th.key}
             onClick={() => setTheme(th.key)}
             aria-pressed={theme === th.key}
-            className={`min-h-11 px-3 text-xs transition-colors ${
+            className={`min-h-10 px-3 text-xs transition-colors ${
               theme === th.key ? 'bg-primary text-primary-foreground' : 'bg-dn-divider text-foreground'
             }`}
           >
@@ -182,12 +182,12 @@ export function ShareCard(_props: ShareCardProps) {
       {/* Action buttons */}
       <div className="flex gap-2">
         <button onClick={copyImage}
-          className="inline-flex min-h-11 items-center gap-1.5 bg-primary px-4 text-sm text-primary-foreground btn-press">
+          className="inline-flex min-h-10 items-center gap-1.5 bg-primary px-4 text-sm text-primary-foreground btn-press">
           {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
           {copied ? '已复制' : '复制图片'}
         </button>
         <button onClick={saveImage}
-          className="inline-flex min-h-11 items-center gap-1.5 border border-input px-4 text-sm text-foreground hover:bg-dn-divider transition-colors">
+          className="inline-flex min-h-10 items-center gap-1.5 border border-input px-4 text-sm text-foreground hover:bg-dn-divider transition-colors">
           <Download className="h-4 w-4" aria-hidden="true" />
           保存到本地
         </button>

@@ -18,17 +18,13 @@ interface IndustryRow { name: string; nonPrivate: number; private: number }
 
 // ── Constants ────────────────────────────────────────────────
 
-/* 图表系列色直接引用 DNDL 2.0 reference token，不再使用 Tailwind 默认调色板。
-   语义固定，同一颜色在不同图表里表达同一件事：
-     mint      = 品牌主序列      moe-sky = 数据 / 常规通道
-     mint      = 达标 / 完成     lilac   = 探索 / 长期投入
-     acid      = 提醒 / 待关注   coral   = 活动 / 次级强调
-     moe-cream = 中性信息        coral   = 差距 / 风险
-   缺陷 1：Tailwind v3 无法给 var(--x) 应用透明度修饰符，所以这里一律按实色使用，
-   需要更淡的层级时改用 Canvas/Surface 平面或 Divider 分隔线，而不是降低 alpha。 */
+/* 图表系列色使用固定层 --d3-accent-1..8（REF-03 允许的品牌与图表例外）。
+   同一索引在同一图表里表达同一序列，不用于按钮、状态或焦点。
+   Tailwind v3 无法给 var(--x) 应用透明度修饰符，所以这里一律按实色使用；
+   需要更淡的层级时改用 Canvas/Surface 平面或分隔线，而不是降低 alpha。 */
 const DN_SERIES_COLORS = [
-  'var(--ref-mint)', 'var(--ref-moe-sky)', 'var(--ref-mint)', 'var(--ref-lilac)',
-  'var(--ref-acid)', 'var(--ref-coral)', 'var(--ref-moe-cream)', 'var(--ref-coral)',
+  'var(--d3-accent-1)', 'var(--d3-accent-2)', 'var(--d3-accent-1)', 'var(--d3-accent-4)',
+  'var(--d3-accent-5)', 'var(--d3-accent-6)', 'var(--d3-surface)', 'var(--d3-accent-6)',
 ];
 const MAJOR_COLORS = DN_SERIES_COLORS;
 const SERIES_COLORS = DN_SERIES_COLORS;
@@ -40,9 +36,9 @@ const CITY_CHIP_COUNT = 10;
 const DEFAULT_CITY = '上海';
 const PAGE_SIZE = 50;
 
-/* 交互词汇：可点击目标一律 ≥44×44 CSS px；选中态用 Teal 实色场 + On-Color 正文，
+/* 交互词汇：可点击目标按控件高 40px 档（导航命中区另按 ≥44px）；选中态用 Teal 实色场 + On-Color 正文，
    未选中态用 Canvas 平面 + Divider 轮廓，状态不靠颜色单独表达（均带 aria-pressed）。 */
-const TARGET_HIT = 'min-h-11';
+const TARGET_HIT = 'min-h-10';
 const CHIP_IDLE = 'border border-border bg-secondary text-muted-foreground hover:bg-muted hover:text-foreground';
 const CHIP_ACTIVE = 'bg-dn-teal text-dn-on-color';
 
@@ -246,13 +242,13 @@ function MajorSalaryView() {
 
         {/* Table toolbar */}
         <div className="mb-3 flex flex-wrap items-center gap-3">
-          <div className="flex min-h-11 items-center gap-1.5 border border-input bg-background px-3">
+          <div className="flex min-h-10 items-center gap-1.5 border border-input bg-background px-3">
             <Search aria-hidden className="h-3.5 w-3.5 text-muted-foreground" />
             <input
               value={search}
               onChange={e => { setSearch(e.target.value); setPage(0); }}
               placeholder="搜索专业" aria-label="搜索专业"
-              className="w-36 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
+              className="h-10 w-36 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
             />
           </div>
           <button
@@ -335,7 +331,7 @@ function MajorSalaryView() {
                       <button onClick={() => toggleBm(r.id)}
                         aria-pressed={bookmarks.has(r.id)}
                         aria-label={bookmarks.has(r.id) ? `取消收藏 ${r.name}` : `收藏 ${r.name}`}
-                        className={`inline-flex min-h-11 min-w-11 items-center justify-center transition-colors ${bookmarks.has(r.id) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
+                        className={`inline-flex min-h-10 min-w-11 items-center justify-center transition-colors ${bookmarks.has(r.id) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'}`}>
                         {/* 已收藏 = 实心书签，未收藏 = 线框书签：形状本身即可读，不依赖颜色 */}
                         <Bookmark aria-hidden className={`h-3.5 w-3.5 ${bookmarks.has(r.id) ? 'fill-foreground' : ''}`} />
                       </button>
@@ -352,13 +348,13 @@ function MajorSalaryView() {
           <div className="mt-4 flex items-center justify-center gap-2">
             <button onClick={() => setPage(p => Math.max(0, p - 1))} disabled={page === 0}
               aria-label="上一页"
-              className={`${CHIP_IDLE} inline-flex min-h-11 min-w-11 items-center justify-center transition-colors disabled:opacity-60`}>
+              className={`${CHIP_IDLE} inline-flex min-h-10 min-w-11 items-center justify-center transition-colors disabled:opacity-60`}>
               <ChevronLeft aria-hidden className="h-3.5 w-3.5" />
             </button>
             <span className="cc-num text-xs text-muted-foreground">{page + 1} / {pages}</span>
             <button onClick={() => setPage(p => Math.min(pages - 1, p + 1))} disabled={page >= pages - 1}
               aria-label="下一页"
-              className={`${CHIP_IDLE} inline-flex min-h-11 min-w-11 items-center justify-center transition-colors disabled:opacity-60`}>
+              className={`${CHIP_IDLE} inline-flex min-h-10 min-w-11 items-center justify-center transition-colors disabled:opacity-60`}>
               <ChevronRight aria-hidden className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -663,7 +659,7 @@ export function DataCenter() {
               key={tab.id}
               onClick={() => setSubTab(tab.id)}
               aria-pressed={subTab === tab.id}
-              className={`min-h-11 border-b-[3px] px-4 text-sm transition-colors ${
+              className={`min-h-10 border-b-[3px] px-4 text-sm transition-colors ${
                 subTab === tab.id
                   ? 'border-dn-teal text-foreground'
                   : 'border-transparent text-muted-foreground hover:border-border hover:text-foreground'

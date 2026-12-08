@@ -80,7 +80,7 @@ export function StatsPanel(_props: StatsPanelProps) {
         </h2>
         <button
           onClick={exportData}
-          className="inline-flex min-h-11 items-center gap-1.5 border border-input px-3 text-xs text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
+          className="inline-flex min-h-10 items-center gap-1.5 border border-input px-3 text-xs text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           导出数据
@@ -112,14 +112,14 @@ export function StatsPanel(_props: StatsPanelProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={{ stroke: 'var(--ref-mint)' }}
+            style={{ stroke: 'var(--d3-accent-1)' }}
           />
           {weekDays.map((d, i) => {
             const x = i * (200 / (weekDays.length - 1));
             const y = 60 - (d.count / maxCount) * 50;
             return (
               <g key={d.date}>
-                <circle cx={x} cy={y} r="3" style={{ fill: 'var(--ref-mint)' }} />
+                <circle cx={x} cy={y} r="3" style={{ fill: 'var(--d3-accent-1)' }} />
                 <title>{d.date}: {d.count} 次</title>
               </g>
             );

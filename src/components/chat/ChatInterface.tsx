@@ -195,7 +195,7 @@ export function ChatInterface() {
                     <button
                       type="button"
                       onClick={() => setInput('能再详细解释一下吗？')}
-                      className="dn-focus min-h-11 border-b border-border py-1 text-left text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                      className="dn-focus min-h-10 border-b border-border py-1 text-left text-xs text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                     >
                       还想继续的话，可以问：“能再详细解释一下吗？”
                     </button>
@@ -206,15 +206,15 @@ export function ChatInterface() {
           </div>
 
           {loading && messages[messages.length - 1]?.content === '' && (
-            <div className="mb-6 border-l-2 border-[var(--sys-primary)] pl-4" role="status" aria-live="polite">
+            <div className="mb-6 border-l-2 border-[var(--d3-signal)] pl-4" role="status" aria-live="polite">
               <div className="mb-3 flex items-center gap-2">
                 <span className="cc-kicker text-foreground">歧点</span>
                 <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground">正在整理</span>
               </div>
               <div className="max-w-[420px] space-y-2" aria-hidden="true">
-                <span className="block h-2 w-[78%] bg-[var(--sys-line)] motion-safe:animate-pulse" />
-                <span className="block h-2 w-[62%] bg-[var(--sys-line)] motion-safe:animate-pulse" />
-                <span className="block h-2 w-[45%] bg-[var(--sys-line)] motion-safe:animate-pulse" />
+                <span className="block h-2 w-[78%] bg-[var(--d3-line)] motion-safe:animate-pulse" />
+                <span className="block h-2 w-[62%] bg-[var(--d3-line)] motion-safe:animate-pulse" />
+                <span className="block h-2 w-[45%] bg-[var(--d3-line)] motion-safe:animate-pulse" />
               </div>
               <span className="sr-only">正在整理回复</span>
             </div>
@@ -223,9 +223,9 @@ export function ChatInterface() {
         </div>
       </div>
 
-      <div className="shrink-0 border-t border-[var(--sys-line-strong)] bg-[var(--sys-surface)]">
+      <div className="shrink-0 border-t border-[var(--d3-line-strong)] bg-[var(--d3-surface)]">
         <div className="mx-auto w-full max-w-[880px] px-4 py-3 sm:px-6">
-          <div className="flex items-end border-[1.5px] border-[var(--sys-line-strong)] bg-background focus-within:border-[var(--sys-primary)]">
+          <div className="flex items-end border-[1.5px] border-[var(--d3-line-strong)] bg-background focus-within:border-[var(--d3-signal)]">
             <textarea
               value={input}
               onChange={e => setInput(e.target.value)}
@@ -240,7 +240,7 @@ export function ChatInterface() {
               type="button"
               onClick={handleSend}
               disabled={loading || !input.trim()}
-              className="d-btn m-1.5 shrink-0 px-4"
+              className="d3-btn d3-btn--primary m-1.5 shrink-0 px-4"
             >
               发送
               <ArrowUp className="h-4 w-4" aria-hidden="true" />

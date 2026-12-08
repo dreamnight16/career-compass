@@ -61,7 +61,7 @@ export function BadgeUnlockOverlay({ badge, onClose }: BadgeUnlockOverlayProps) 
   if (phase === 'exiting') {
     return (
       <div className="fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-200 opacity-0">
-        <div className="absolute inset-0" style={{ background: 'color-mix(in srgb, var(--ref-night) 78%, transparent)' }} onClick={handleClose} />
+        <div className="absolute inset-0" style={{ background: 'color-mix(in srgb, var(--d3-ink) 78%, transparent)' }} onClick={handleClose} />
       </div>
     );
   }
@@ -74,7 +74,7 @@ export function BadgeUnlockOverlay({ badge, onClose }: BadgeUnlockOverlayProps) 
       {/* Backdrop：DNDL 覆盖层实色，不再用 bg-black 与 backdrop-blur */}
       <div
         className="absolute inset-0"
-        style={{ background: 'color-mix(in srgb, var(--ref-night) 78%, transparent)' }}
+        style={{ background: 'color-mix(in srgb, var(--d3-ink) 78%, transparent)' }}
         onClick={handleClose}
         aria-hidden="true"
       />
@@ -95,7 +95,7 @@ export function BadgeUnlockOverlay({ badge, onClose }: BadgeUnlockOverlayProps) 
         <button
           ref={closeButtonRef}
           onClick={handleClose}
-          className="absolute top-2 right-2 flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
+          className="absolute top-2 right-2 flex min-h-10 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
           aria-label="关闭成就弹窗"
         >
           <X className="h-4 w-4" aria-hidden="true" />

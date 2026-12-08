@@ -63,7 +63,7 @@ export function WelcomeGuide() {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ backgroundColor: 'color-mix(in srgb, var(--ref-night) 80%, transparent)' }}
+      style={{ backgroundColor: 'color-mix(in srgb, var(--d3-ink) 80%, transparent)' }}
     >
       <div
         ref={panelRef}
@@ -72,7 +72,7 @@ export function WelcomeGuide() {
         aria-labelledby="welcome-guide-title"
         tabIndex={-1}
         onKeyDown={trapFocus}
-        className="w-full max-w-[520px] border-[1.5px] border-[var(--sys-ink)] bg-[var(--sys-surface)] p-6 shadow-[var(--shadow-far)] outline-none sm:p-8"
+        className="w-full max-w-[520px] border-[1.5px] border-[var(--d3-ink)] bg-[var(--d3-surface)] p-6 shadow-[var(--d3-shadow-3)] outline-none sm:p-8"
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
@@ -83,7 +83,7 @@ export function WelcomeGuide() {
             type="button"
             onClick={dismiss}
             aria-label="关闭欢迎引导"
-            className="dn-focus -mr-2 -mt-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground"
+            className="dn-focus -mr-2 -mt-2 inline-flex min-h-10 min-w-11 shrink-0 items-center justify-center text-muted-foreground hover:text-foreground"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -104,20 +104,20 @@ export function WelcomeGuide() {
                 type="button"
                 onClick={() => setStep(i)}
                 aria-current={active ? 'step' : undefined}
-                className={`dn-focus flex min-h-14 w-full items-center gap-4 border px-4 py-3 text-left transition-colors ${
+                className={`dn-focus flex min-h-12 w-full items-center gap-4 border px-4 py-3 text-left transition-colors ${
                   active
-                    ? 'border-[var(--ref-moe-sky)] bg-[var(--ref-moe-sky)] text-[var(--ref-ink)]'
+                    ? 'border-[var(--d3-accent-2)] bg-[var(--d3-accent-2)] text-[var(--d3-ink)]'
                     : done
-                      ? 'border-[var(--ref-mint)] bg-[var(--ref-mint)] text-[var(--ref-ink)]'
-                      : 'border-[var(--sys-line-strong)] bg-[var(--sys-surface-2)] text-foreground'
+                      ? 'border-[var(--d3-accent-1)] bg-[var(--d3-accent-1)] text-[var(--d3-ink)]'
+                      : 'border-[var(--d3-line-strong)] bg-[var(--d3-surface-sunken)] text-foreground'
                 }`}
               >
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center ${onField ? 'bg-[var(--cc-ink)] text-[var(--cc-on-ink)]' : 'bg-[var(--sys-line)] text-muted-foreground'}`}>
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center ${onField ? 'bg-[var(--cc-ink)] text-[var(--cc-on-ink)]' : 'bg-[var(--d3-line)] text-muted-foreground'}`}>
                   <s.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-bold">{s.title}</span>
-                  <span className={`mt-0.5 block text-xs leading-relaxed ${onField ? 'text-[var(--ref-ink)] opacity-80' : 'text-muted-foreground'}`}>{s.desc}</span>
+                  <span className={`mt-0.5 block text-xs leading-relaxed ${onField ? 'text-[var(--d3-ink)] opacity-80' : 'text-muted-foreground'}`}>{s.desc}</span>
                 </span>
                 {done && <Check className="ml-auto h-4 w-4 shrink-0" aria-label="已完成" />}
                 {active && <span className="cc-kicker ml-auto shrink-0">当前</span>}
@@ -129,14 +129,14 @@ export function WelcomeGuide() {
         <button
           type="button"
           onClick={() => { dismiss(); router.push('/main?tab=coach'); }}
-          className="d-btn w-full"
+          className="d3-btn d3-btn--primary d3-btn--block"
         >
           开始探索 <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
         <button
           type="button"
           onClick={dismiss}
-          className="dn-focus mt-2 flex min-h-11 w-full items-center justify-center py-2 text-sm text-muted-foreground underline decoration-1 underline-offset-4 hover:text-foreground"
+          className="dn-focus mt-2 flex h-10 w-full items-center justify-center text-sm text-muted-foreground underline decoration-1 underline-offset-4 hover:text-foreground"
         >
           跳过，直接进入
         </button>

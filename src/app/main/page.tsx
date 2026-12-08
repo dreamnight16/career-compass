@@ -4,7 +4,7 @@ import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { History } from 'lucide-react';
-import { AppSidebar } from '@/components/layout/AppSidebar';
+import { APP_TABS, AppSidebar } from '@/components/layout/AppSidebar';
 import { ContentRouter } from '@/components/layout/ContentRouter';
 import { HistoryDrawer } from '@/components/history/HistoryDrawer';
 import { WelcomeGuide } from '@/components/onboarding/WelcomeGuide';
@@ -12,22 +12,15 @@ import { getActivities, addActivity } from '@/lib/activity-store';
 import { recordVisit, getStreak } from '@/lib/streak-store';
 import { checkAndUnlock, collectContext } from '@/lib/achievement-store';
 
-const TAB_LABELS: Record<string, string> = {
-  coach: '决策教练',
-  profile: '个人画像',
-  resources: '资源库',
-  routes: '成就图鉴',
-  journal: '决策日志',
-  explore: '数据对比',
-  sim: '路径模拟',
-  careers: '路径探索',
-};
+const TAB_LABELS: Record<string, string> = Object.fromEntries(
+  APP_TABS.map((tab) => [tab.key, tab.label]),
+);
 
 function MainContent() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const params = useSearchParams();
   const tab = params.get('tab') || 'coach';
-  const label = TAB_LABELS[tab] || TAB_LABELS.coach;
+  const current = APP_TABS.find((item) => item.key === tab) || APP_TABS[0];
 
   useEffect(() => {
     recordVisit();
@@ -59,31 +52,51 @@ function MainContent() {
   }, []);
 
   return (
-    <div className="d-shell cc-shell h-screen overflow-hidden bg-background">
-      <AppSidebar onOpenHistory={() => setHistoryOpen(true)} />
-      <div className="d-stage min-h-0 min-w-0">
-        <header className="d-top">
-          <div className="d-crumb min-w-0">
-            <span className="hidden sm:inline">工作台</span>
-            <span className="hidden sm:inline" aria-hidden="true">/</span>
-            <b className="truncate">{label}</b>
-            <span className="hidden md:inline text-muted-foreground">· DNDL 2.0</span>
-          </div>
-          <div className="d-topact">
-            <span className="d-mini hidden lg:inline-flex" aria-hidden="true">LAB</span>
-            <Link href="/" className="d-mini hidden sm:inline-flex">首页</Link>
-            <button
-              type="button"
-              onClick={() => setHistoryOpen(true)}
-              className="d-mini"
-              aria-label="打开历史记录"
-            >
-              <History className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">历史</span>
-            </button>
-          </div>
+    <div className="d3-app cc-app">
+      <AppSidebar />
+      <div className="d3-frame cc-frame">
+        <header className="d3-topbar">
+          <a className="d3-topbar__brand" href="/">
+            歧点 <span>CAREER / FORK</span>
+          </a>
+          <nav className="d3-topbar__nav cc-topbar__nav" aria-label="工作台模块">
+            {APP_TABS.map((item) => (
+              <Link
+                key={item.key}
+                href={`/main?tab=${item.key}`}
+                className="d3-topbar__link cc-topbar__link"
+                aria-current={tab === item.key ? 'page' : undefined}
+              >
+                {item.index} {item.short}
+              </Link>
+            ))}
+          </nav>
+          <span className="d3-topbar__spacer" />
+          <span className="d3-topbar__meta">
+            LAB · {current.index} / {current.label}
+          </span>
+          <button
+            type="button"
+            onClick={() => setHistoryOpen(true)}
+            className="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon"
+            aria-label="打开决策历史"
+          >
+            <History className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            data-theme-toggle
+            className="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon"
+            aria-label="切换主题"
+          >
+            ◐
+          </button>
         </header>
-        <ContentRouter />
+        <main id="main" tabIndex={-1} className="d3-page cc-workspace">
+          <div className="cc-workspace__body">
+            <ContentRouter />
+          </div>
+        </main>
       </div>
       <HistoryDrawer open={historyOpen} onClose={() => setHistoryOpen(false)} />
       <WelcomeGuide />
@@ -95,23 +108,15 @@ export default function MainPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-background px-4">
-          <div className="w-full max-w-[420px] border border-[var(--sys-line-strong)] bg-[var(--sys-surface)] p-6">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center bg-[var(--cc-ink)] text-sm font-black text-[var(--cc-on-ink)]" aria-hidden="true">
-                歧
-              </span>
-              <div>
-                <p className="cc-kicker">工作台</p>
-                <p className="mt-1 text-sm font-black">正在准备</p>
-              </div>
+        <div className="d3-app cc-app">
+          <div className="d3-frame cc-frame">
+            <div className="cc-loading">
+              <span className="d3-rail__mark" aria-hidden="true">歧</span>
+              <p className="d3-kicker">工作台 / 正在准备</p>
+              <span className="cc-loading__bar" aria-hidden="true" />
+              <span className="cc-loading__bar cc-loading__bar--short" aria-hidden="true" />
+              <p className="d3-caption">加载中…</p>
             </div>
-            <div className="space-y-2" aria-hidden="true">
-              <span className="block h-2 w-[78%] bg-[var(--sys-line)]" />
-              <span className="block h-2 w-[56%] bg-[var(--sys-line)]" />
-              <span className="block h-2 w-[35%] bg-[var(--sys-line)]" />
-            </div>
-            <p className="mt-5 font-mono text-[10px] tracking-[0.14em] text-muted-foreground">加载中…</p>
           </div>
         </div>
       }

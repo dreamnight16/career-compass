@@ -13,13 +13,13 @@ function getSourceInfo(s: ChatSource): { title: string; url: string; badge: stri
   if (isKnowledgeAtom(s)) {
     const badge = s.trustLevel === 'official' ? '官方' : s.trustLevel === 'ai-inferred' ? 'AI 推断' : '社区';
     const badgeClass = s.trustLevel === 'official'
-      ? 'bg-[var(--ref-mint)] text-[var(--ref-ink)]'
+      ? 'bg-[var(--d3-accent-1)] text-[var(--d3-ink)]'
       : s.trustLevel === 'ai-inferred'
-        ? 'bg-[var(--ref-acid)] text-[var(--ref-ink)]'
-        : 'bg-[var(--ref-moe-cream)] text-[var(--ref-ink)]';
+        ? 'bg-[var(--d3-accent-5)] text-[var(--d3-ink)]'
+        : 'bg-[var(--d3-surface)] text-[var(--d3-ink)]';
     return { title: s.title, url: s.sourceUrl, badge, badgeClass };
   }
-  return { title: s.title, url: s.url, badge: '搜索', badgeClass: 'bg-[var(--ref-moe-sky)] text-[var(--ref-ink)]' };
+  return { title: s.title, url: s.url, badge: '搜索', badgeClass: 'bg-[var(--d3-accent-2)] text-[var(--d3-ink)]' };
 }
 
 function SourceLink({ source }: { source: ChatSource }) {
@@ -31,7 +31,7 @@ function SourceLink({ source }: { source: ChatSource }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="dn-focus flex min-h-11 items-center gap-2 border-b border-border py-1.5 text-xs text-foreground transition-colors hover:bg-secondary"
+      className="dn-focus flex min-h-10 items-center gap-2 border-b border-border py-1.5 text-xs text-foreground transition-colors hover:bg-secondary"
     >
       <span className="truncate">{title}</span>
       <span className={`shrink-0 px-1.5 py-0.5 text-[10px] font-bold ${badgeClass}`}>{badge}</span>
@@ -59,7 +59,7 @@ function MessageBubbleInner({ message }: MessageBubbleProps) {
           <div className="whitespace-pre-wrap text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: html }} />
         </div>
       ) : (
-        <div className="max-w-[92%] border-l-2 border-[var(--sys-primary)] pl-4">
+        <div className="max-w-[92%] border-l-2 border-[var(--d3-signal)] pl-4">
           <div className="mb-2 flex items-center gap-2">
             <span className="cc-kicker text-foreground">歧点</span>
             <span className="h-px flex-1 bg-border" />
@@ -84,7 +84,7 @@ function MessageBubbleInner({ message }: MessageBubbleProps) {
                     addActivity({ type: 'chat', title: '有用', detail: message.content.slice(0, 50) });
                   });
                 }}
-                className="btn-press dn-focus inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="btn-press dn-focus inline-flex min-h-10 min-w-11 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 aria-label="这条回复有用"
               >
                 <ThumbsUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,7 +97,7 @@ function MessageBubbleInner({ message }: MessageBubbleProps) {
                     addActivity({ type: 'chat', title: '没用', detail: message.content.slice(0, 50) });
                   });
                 }}
-                className="btn-press dn-focus inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="btn-press dn-focus inline-flex min-h-10 min-w-11 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 aria-label="这条回复没用"
               >
                 <ThumbsDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -110,7 +110,7 @@ function MessageBubbleInner({ message }: MessageBubbleProps) {
                     import('@/components/ui/toast').then(({ toast }) => toast('success', '已复制到剪贴板'));
                   }).catch(() => {});
                 }}
-                className="btn-press dn-focus ml-auto inline-flex min-h-11 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                className="btn-press dn-focus ml-auto inline-flex min-h-10 items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 aria-label="复制回复"
               >
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />

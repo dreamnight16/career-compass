@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import {
   BOTTOM_MAJORS,
@@ -16,31 +15,12 @@ const yuan = (n: number) => `¥${n.toLocaleString('zh-CN')}`;
 export function HeroSection() {
   return (
     <section className="border-b border-border">
-      <header className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-4 lg:px-14">
-        <Link href="/" className="dn-focus flex items-center gap-3" aria-label="歧点首页">
-          <span className="grid h-9 w-9 place-items-center bg-[var(--cc-ink)] text-sm font-black text-[var(--cc-on-ink)]">
-            歧
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-sm font-black tracking-[0.18em] text-foreground">歧点</span>
-            <span className="cc-kicker mt-1 text-[length:var(--text-label)] text-muted-foreground">Career / Fork</span>
-          </span>
-        </Link>
-        <div className="flex items-center gap-5">
-          <p className="cc-kicker hidden text-muted-foreground sm:block">DNDL 2.0 · LAB</p>
-          <Link href="/main" className="dn-focus cc-kicker flex min-h-6 items-center gap-1 text-foreground">
-            进入工作台
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </header>
-
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
         <div className="flex flex-col justify-between px-5 pb-10 pt-10 sm:px-6 lg:col-span-7 lg:px-14 lg:pb-14 lg:pt-16">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <p className="cc-kicker text-muted-foreground">DreamNight</p>
-              <span className="h-px w-8 bg-[var(--sys-primary)]" aria-hidden="true" />
+              <span className="h-px w-8 bg-[var(--d3-signal)]" aria-hidden="true" />
               <p className="cc-kicker text-muted-foreground">决策辅助 / 非推荐</p>
             </div>
 
@@ -59,11 +39,11 @@ export function HeroSection() {
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/main" className="d-btn">
+              <a href="/main" className="d3-btn d3-btn--primary">
                 开始探索
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a href="#board" className="d-btn soft">
+              </a>
+              <a href="#board" className="d3-btn d3-btn--outline">
                 先看四段路
               </a>
             </div>
@@ -103,7 +83,7 @@ export function HeroSection() {
                 {TOP_MAJORS.map((m, i) => (
                   <li key={m.name} className="flex items-baseline justify-between gap-4 border-t border-[var(--cc-on-ink-rule)] py-2 first:border-t-0">
                     <span className="flex min-w-0 items-baseline gap-2">
-                      <span className="cc-kicker text-[length:var(--text-label)]">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="cc-kicker text-[length:var(--d3-fs-2xs)]">{String(i + 1).padStart(2, '0')}</span>
                       <span className="truncate text-sm">{m.name}</span>
                     </span>
                     <span className="cc-num shrink-0 text-sm">{yuan(m.salary)}</span>
@@ -117,7 +97,7 @@ export function HeroSection() {
                 {BOTTOM_MAJORS.map((m, i) => (
                   <li key={m.name} className="flex items-baseline justify-between gap-4 border-t border-[var(--cc-on-ink-rule)] py-2 first:border-t-0">
                     <span className="flex min-w-0 items-baseline gap-2">
-                      <span className="cc-kicker text-[length:var(--text-label)]">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="cc-kicker text-[length:var(--d3-fs-2xs)]">{String(i + 1).padStart(2, '0')}</span>
                       <span className="truncate text-sm">{m.name}</span>
                     </span>
                     <span className="cc-num shrink-0 text-sm">{yuan(m.salary)}</span>

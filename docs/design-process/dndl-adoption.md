@@ -1,7 +1,8 @@
 # DNDL 接入与信息架构重设计
 
-> 记录本次品牌重设计（DNDL 2.0 / 当前实现 2.0.1，首次接入为 2.0.0）的接入方式、
-> 信息架构推导与取舍。产品设计推导见 `design-derivation.md`，本文不修改其中任何产品原则。
+> 记录 DNDL 接入方式、信息架构推导与取舍。**§二–§六 是 DNDL 2.0 阶段的历史记录**
+> （2.0.1，首次接入 2.0.0），不再作为当前实现依据；**§七 是本产品当前 DNDL 3.0
+> （Precision Paper）的实现说明**。产品设计推导见 `design-derivation.md`，本文不修改其中任何产品原则。
 
 ## 一、为什么重做
 
@@ -20,7 +21,7 @@
    界面却是等分的白色圆角卡片网格 + emoji 图标，信息密度低，
    真实数据（181 个专业起薪、48 个城市成本、310 条资源）在首页完全不可见。
 
-## 二、DNDL 2.0 接入方式
+## 二、DNDL 2.0 接入方式（历史）
 
 - 以确定版本引入：`public/vendor/dndl/{css,js,tokens.json,assets,LICENSE,VERSION}`，
   来源仓库 `dreamnight16/dreamnight-design @ e5327c9`，实现版本 2.0.1
@@ -100,3 +101,33 @@
   图片内文字与浏览器扩展不在检查范围内。
 - `src/data/catalog.ts` 中的 `ACHIEVEMENT_COUNT` / `CAREER_ENTRY_COUNT`
   是两个无法在构建期从源文件读取的常量，已注明对应源文件，修改源文件时需同步。
+
+
+## 七、DNDL 3.0（Precision Paper）迁移
+
+3.0 用同一套信息架构替换视觉与外壳，业务逻辑、数据、API 与测试断言不变。
+
+- **固定层**：`public/vendor/dndl3/` 逐字节复制上游 `dndl-3.0.0-rc.1` 的
+  `tokens.css`、`dndl.css`、`js/dndl.js` 与 `assets/fonts`（四套可变字体子集），
+  三文件 SHA256 固定在 `docs/DNDL-DECISIONS.md`。旧 `public/vendor/dndl/`（2.0）
+  整目录删除，源码内不再有 `--sys-*` / `--ref-*` / `--type-*` / `--shape-*` /
+  `--elev-*` 引用。
+- **接入**：`src/app/layout.tsx` 依次加载 `tokens.css` 与 `dndl.css`，根节点
+  `data-theme="paper"`；`DndlRuntime` 在客户端加载 `js/dndl.js`，由它接管
+  `[data-theme-toggle]` 与 `localStorage` 的 `dndl-theme`。产品不再自写主题切换。
+- **外壳**：复制参考页 `d3-app / d3-rail / d3-frame / d3-topbar / #main.d3-page`
+  结构；工作台 8 个 `?tab=` 路由保留，rail 索引 01–08 与 topbar 共用一份
+  `APP_TABS`。导航命中区由 `.cc-rail__index a` 的 44px 保证；≤900px 时固定层
+  隐藏 rail，topbar 横向滚动，不自写汉堡。
+- **组件**：按钮、字段、标签页、表格、菜单、状态、对话框全部从
+  `pages/components.html` 复制结构；页面只写 `.cc-*` 布局类。控件高度收敛到
+  28/32/40/48，圆角全部为 0。
+- **语义 Token**：`globals.css` 把 shadcn 变量映射到 `--d3-*`；
+  `tailwind.config.ts` 的 `dn-*` 别名指向 `--d3-accent-1..8`，颜色仍来自 Token。
+  页面 CSS 无十六进制色值（图表分类色来自 Token）。
+- **合规修正**：落地页收尾从「signal 铺底」改为 Ink field + 4px 信号边，
+  避免单屏 signal 面积超过 10%（COL-02/COL-03）；标题在 base 层映射到宋体角色。
+- **验证**：`npm run typecheck` / `npm run build` / `npm run test` 与
+  `node F:\dev\audit\dndl3_audit.mjs`（Edge headless + CDP）覆盖 1440 paper、
+  1440 terminal、390 paper 三档；截图在 `docs/screenshots/`，结果记入
+  `docs/DNDL-DECISIONS.md` 与 README 的限制段。

@@ -13,22 +13,22 @@
 
 ## 界面
 
-四张核心页截图来自当前生产构建（`npm run build` + `npm start`），未使用设计稿或旧版本截图。
+六张截图来自当前生产构建（`npm run build` + `npm start`），覆盖 paper / terminal 两种主题与 390px 单列布局；未使用设计稿或旧版本截图。
 
-| 首页 · 1440×900 | 决策教练工作台 · 1440×900 |
+| 首页 · 1440×900 · paper | 决策教练工作台 · 1440×900 · paper |
 | --- | --- |
-| ![歧点首页：巨字标题、双入口与 181 个专业起薪样本的 Ink 数据场](docs/screenshots/home-1440.png) | ![歧点工作台：决策教练对话、角色卡与可选辅助面板](docs/screenshots/main-1440.png) |
-| 巨字「歧点」与 181 个本科专业的起薪样本，数据场标为静态、非实时。 | 左侧对话、右侧 8 维角色卡；6/8 前只摊开信息，不给推荐。 |
+| ![歧点首页：巨字标题、双入口与 181 个专业起薪样本的 Ink 数据场](docs/screenshots/home-1440.png) | ![歧点工作台：左侧导航轨、决策教练对话、角色卡与可选辅助面板](docs/screenshots/main-1440.png) |
+| 巨字「歧点」与 181 个本科专业的起薪样本，数据场标为静态、非实时。 | 56px 导航轨保留 01–08 真实模块入口；右侧 8 维角色卡在 6/8 前只摊开信息，不给推荐。 |
+
+| 首页 · 1440×900 · terminal | 工作台 · 1440×900 · terminal |
+| --- | --- |
+| ![歧点首页终端主题：深色画布、同一切换按钮与数据场](docs/screenshots/home-terminal-1440.png) | ![歧点工作台终端主题：深色画布、rail 导航与对话面板](docs/screenshots/main-terminal-1440.png) |
+| 顶栏 `data-theme-toggle` 切换 paper / terminal，选择写入 localStorage。 | 两种主题共用同一套语义 Token，不维护第二份配色。 |
 
 | 首页 · 390×844 | 工作台 · 390×844 |
 | --- | --- |
-| ![歧点首页移动端：单列标题、双入口与 Ink 数据场](docs/screenshots/home-390.png) | ![歧点工作台移动端：单列对话、输入区与底部导航](docs/screenshots/main-390.png) |
-| 移动端改为单列，操作区之后接数据场，没有横向滚动。 | 角色卡收起为顶部入口，底部保留决策教练、个人画像、路径探索与「更多」。 |
-
-| 加载态 · 1440×900 | 失败态 · 1440×900 |
-| --- | --- |
-| ![工作台首屏加载态：实色面板、占位线与加载中提示](docs/screenshots/loading-1440.png) | ![对话失败态：API 未配置提示与本地可用模块说明](docs/screenshots/failure-1440.png) |
-| 生产构建预渲染的首屏等待状态；占位线不伪造数据。 | `/api/chat` 返回 503 时，对话停止并明确列出仍可用的本地模块。 |
+| ![歧点首页移动端：单列标题、双入口与 Ink 数据场](docs/screenshots/home-390.png) | ![歧点工作台移动端：顶栏横向导航、单列对话与输入区](docs/screenshots/main-390.png) |
+| 移动端改为单列，操作区之后接数据场，没有横向滚动。 | 导航轨收起为顶栏横向导航（01–08），不写汉堡菜单；输入区与对话保持单列。 |
 
 ---
 
@@ -112,7 +112,7 @@ npm run test       # Vitest 单元测试
 | [TypeScript](https://www.typescriptlang.org/) | 类型安全 |
 | [shadcn/ui](https://ui.shadcn.com/) | UI 组件库 |
 | [Tailwind CSS](https://tailwindcss.com/) | 样式系统 |
-| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI 语法、token、材质与运动；固定版本 vendored 到 `public/vendor/dndl` |
+| [DNDL 3.0 · Precision Paper](https://github.com/dreamnight16/dreamnight-design) | UI 语法、语义 Token、材质与运动；固定层逐字节 vendored 到 `public/vendor/dndl3` |
 | [Claude API](https://docs.anthropic.com/) | 可选的 AI 对话与规划辅助 |
 | [lucide-react](https://lucide.dev/) | 图标库 |
 | 浏览器 localStorage + 静态 JSON | 对话（最近 50 条）、画像、决策日志、成就等本地状态；内容数据来自 `public/data/*.json`，无服务端数据库 |
@@ -126,10 +126,10 @@ career-compass/
 ├── src/
 │   ├── app/
 │   │   ├── api/{chat,plan,competency}/  # 服务端路由（鉴权 + 限流）
-│   │   ├── main/page.tsx                # 工作台外壳：DNDL rail + 内容路由
-│   │   ├── layout.tsx                   # 根布局：加载 DNDL、data-product=lab
+│   │   ├── main/page.tsx                # 工作台外壳：d3-rail + d3-topbar + 内容路由
+│   │   ├── layout.tsx                   # 根布局：加载 tokens.css / dndl.css，data-theme=paper
 │   │   ├── page.tsx                     # 首页
-│   │   └── globals.css                  # shadcn → --sys-* 映射、.cc-* 产品层
+│   │   └── globals.css                  # shadcn → --d3-* 映射、.cc-* 产品层
 │   ├── components/
 │   │   ├── landing/                     # HeroSection、FeatureGrid
 │   │   ├── layout/                      # AppSidebar、ContentRouter
@@ -143,7 +143,7 @@ career-compass/
 │   ├── lib/                              # ai、rag、planner、data-store、achievement…
 │   └── types/
 ├── public/
-│   ├── vendor/dndl/                      # DNDL 2.0：css、js、tokens.json、fonts、VERSION
+│   ├── vendor/dndl3/                     # DNDL 3.0 固定层：tokens.css、dndl.css、js/dndl.js、assets/fonts
 │   └── data/*.json                       # 薪资、城市、行业等静态数据
 ├── docs/
 │   ├── screenshots/                      # README 截图（生产构建）
@@ -190,6 +190,13 @@ python main.py
 
 ---
 
+## 限制与已知边界
+
+- **键盘与覆盖层**：欢迎引导、历史抽屉、徽章解锁弹层都可用 Esc 关闭，关闭后焦点回到触发按钮，Tab 焦点圈定在弹层内；固定层菜单同样支持 Esc。顶部主题切换写入 localStorage 的 `dndl-theme`。
+- **静态数据**：首页数字与「静态数据 · 非实时」标注来自构建期常量（`src/data/catalog.ts`），不是在线状态；产品没有服务端数据库。
+- **验证范围**：构建、类型检查、121 个单元测试与 Edge 审计（1440×900 / 390×844，paper / terminal，9 条路由）通过；未覆盖 Safari、Firefox 与真机屏幕阅读器。
+- **AI 可选**：生产环境未配置 `API_AUTH_TOKEN` 时，`/api/chat`、`/api/plan`、`/api/competency` 返回 503；画像、资源库、数据对比、测评与路径模拟不依赖 AI。
+
 ## 贡献
 
 欢迎贡献！详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
@@ -204,7 +211,8 @@ python main.py
 
 ## 设计文档
 
-- [DNDL 2.0 接入与信息架构](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 接入与信息架构](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 偏移记录](docs/DNDL-DECISIONS.md)
 - [设计推导：从 CIP CASVE 到四段路](docs/design-process/design-derivation.md)
 - [产品设计文档](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
 - [知识库设计文档](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)

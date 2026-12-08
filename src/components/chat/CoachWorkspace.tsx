@@ -31,7 +31,7 @@ export function CoachWorkspace() {
   return (
     <div className="grid h-full min-h-0 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
       <section className="flex min-h-0 flex-col" aria-label="决策教练">
-        <div className="shrink-0 border-b border-[var(--sys-line)] px-4 py-4 sm:px-6">
+        <div className="shrink-0 border-b border-[var(--d3-line)] px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="cc-kicker">可选辅助 · 不替你做决定</p>
@@ -39,7 +39,7 @@ export function CoachWorkspace() {
             </div>
             <Link
               href="/main?tab=profile"
-              className="dn-focus inline-flex min-h-9 items-center gap-2 border border-[var(--sys-line-strong)] px-2.5 text-[11px] text-muted-foreground transition-colors hover:border-[var(--sys-ink)] hover:text-foreground"
+              className="dn-focus inline-flex min-h-10 items-center gap-2 border border-[var(--d3-line-strong)] px-2.5 text-[11px] text-muted-foreground transition-colors hover:border-[var(--d3-ink)] hover:text-foreground"
             >
               角色卡 <span className="cc-num text-foreground">{filled}/8</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -54,8 +54,8 @@ export function CoachWorkspace() {
         </div>
       </section>
 
-      <aside className="hidden min-h-0 flex-col border-l border-[var(--sys-line)] lg:flex" aria-label="角色卡与下一步">
-        <div className="shrink-0 border-b border-[var(--sys-line)] p-4">
+      <aside className="hidden min-h-0 flex-col border-l border-[var(--d3-line)] lg:flex" aria-label="角色卡与下一步">
+        <div className="shrink-0 border-b border-[var(--d3-line)] p-4">
           <p className="cc-kicker">下一步</p>
           {next ? (
             <>
@@ -73,7 +73,7 @@ export function CoachWorkspace() {
 
         <div className="min-h-0 flex-1 overflow-y-auto p-4">
           <ProfileCard profile={profile} />
-          <div className="mt-4 border border-[var(--sys-line)] p-3">
+          <div className="mt-4 border border-[var(--d3-line)] p-3">
             <p className="cc-kicker">H-I-P</p>
             <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
               只呈现取舍，不给“你应该选 X”。每条判断带来源；来源缺失时明确写未知。
@@ -81,7 +81,7 @@ export function CoachWorkspace() {
           </div>
         </div>
 
-        <div className="shrink-0 border-t border-[var(--sys-line)] p-4">
+        <div className="shrink-0 border-t border-[var(--d3-line)] p-4">
           <Link href="/main?tab=profile" className="dn-focus inline-flex min-h-6 items-center gap-2 text-xs text-foreground">
             打开完整画像与能力诊断
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

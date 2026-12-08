@@ -75,7 +75,7 @@ export function RouteDashboard() {
         </div>
         <h3 className="cc-h2 text-foreground mb-2">还没有路线规划</h3>
         <p className="text-sm text-muted-foreground mb-6">完善个人画像后，可选用 AI 整理职业路线</p>
-        <button onClick={() => router.push('/main?tab=profile')} className="min-h-11 bg-primary px-6 text-sm text-primary-foreground btn-press">
+        <button onClick={() => router.push('/main?tab=profile')} className="min-h-10 bg-primary px-6 text-sm text-primary-foreground btn-press">
           去完善画像
         </button>
       </div>
@@ -131,7 +131,7 @@ export function RouteDashboard() {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setExpandedId(isExpanded ? null : route.id)}
-                  className="flex min-h-11 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
+                  className="flex min-h-10 min-w-11 items-center justify-center text-muted-foreground hover:bg-dn-divider hover:text-foreground transition-colors"
                   aria-label={isExpanded ? '收起路线详情' : '展开路线详情'}
                   aria-expanded={isExpanded}
                 >
@@ -154,7 +154,7 @@ export function RouteDashboard() {
                       {idx > 0 && (
                         <div className="relative flex items-center w-10 h-12">
                           <div className="w-full h-[2px]"
-                            style={{ background: isDone ? 'var(--ref-mint)' : isActive ? 'var(--ref-lilac)' : 'var(--sys-line)' }}
+                            style={{ background: isDone ? 'var(--d3-accent-1)' : isActive ? 'var(--d3-accent-4)' : 'var(--d3-line)' }}
                           />
                           {isActive && (
                             <div className="absolute top-1/2 left-0 w-2 h-2 bg-dn-teal" style={{ transform: 'translate(-50%, -50%)' }} />
@@ -228,7 +228,7 @@ export function RouteDashboard() {
                 <div className="flex gap-2 pt-2">
                   <button
                     onClick={() => handleAbandon(route.id, route.title)}
-                    className="inline-flex min-h-11 items-center gap-1.5 bg-dn-crimson px-3 text-[11px] font-medium text-dn-on-color btn-press"
+                    className="inline-flex min-h-10 items-center gap-1.5 bg-dn-crimson px-3 text-[11px] font-medium text-dn-on-color btn-press"
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> 放弃此路线
                   </button>

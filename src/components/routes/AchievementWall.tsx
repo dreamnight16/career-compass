@@ -54,7 +54,7 @@ export function AchievementWall({ context }: AchievementWallProps) {
             key={item.key}
             onClick={() => setCategory(item.key)}
             className={cn(
-              'inline-flex min-h-11 items-center gap-1.5 px-3 text-sm transition-colors duration-200',
+              'inline-flex min-h-10 items-center gap-1.5 px-3 text-sm transition-colors duration-200',
               category === item.key
                 ? 'bg-primary text-primary-foreground'
                 : 'bg-dn-divider text-foreground'
@@ -88,10 +88,10 @@ export function AchievementWall({ context }: AchievementWallProps) {
               )}
               aria-label={`${badge.title}${isUnlocked ? ' — 已解锁' : ' — 未解锁'}`}
             >
-              {/* Icon：圆形图标容器是 rounded-full 的合理用法 */}
+              {/* Icon：直角图标容器，圆角只留给头像、圆点与状态标记 */}
               <div
                 className={cn(
-                  'flex h-14 w-14 items-center justify-center rounded-full text-3xl',
+                  'flex h-12 w-14 items-center justify-center text-3xl',
                   isUnlocked
                     ? 'border-2 border-dn-emerald bg-dn-emerald text-dn-on-color'
                     : 'border border-border bg-dn-canvas grayscale opacity-60'

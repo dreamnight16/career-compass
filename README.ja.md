@@ -13,22 +13,22 @@
 
 ## スクリーンショット
 
-現在の本番ビルド（`npm run build` + `npm start`）から撮影したもので、設計稿や旧版の画像ではありません。
+現在の本番ビルド（`npm run build` + `npm start`）から撮影した6枚で、paper / terminal の両テーマと 390px の1列レイアウトを網羅する。設計稿や旧版の画像ではない。
 
-| ホーム · 1440×900 | コーチングワークベンチ · 1440×900 |
+| ホーム · 1440×900 · paper | コーチングワークベンチ · 1440×900 · paper |
 | --- | --- |
-| ![ホーム：巨大なタイトル、2つの入口、181専攻の初任給サンプルを示すインクのデータ面](docs/screenshots/home-1440.png) | ![ワークベンチ：コーチング会話、ロールカード、任意の補助パネル](docs/screenshots/main-1440.png) |
-| 巨大な「歧点」と181専攻の初任給サンプル。データ面は静的でリアルタイムではないと明記。 | 左に会話、右に8次元ロールカード。6/8未満では情報を並べるだけで推薦しない。 |
+| ![ホーム：巨大なタイトル、2つの入口、181専攻の初任給サンプルを示すインクのデータ面](docs/screenshots/home-1440.png) | ![ワークベンチ：左のナビゲーションレール、コーチング会話、ロールカード、任意の補助パネル](docs/screenshots/main-1440.png) |
+| 巨大な「歧点」と181専攻の初任給サンプル。データ面は静的でリアルタイムではないと明記。 | 56px のレールが 01–08 の実モジュールを保持。8次元ロールカードは 6/8 未満では情報を並べるだけで推薦しない。 |
+
+| ホーム · 1440×900 · terminal | ワークベンチ · 1440×900 · terminal |
+| --- | --- |
+| ![ターミナルテーマのホーム：暗いキャンバス、同じ切り替えボタンとデータ面](docs/screenshots/home-terminal-1440.png) | ![ターミナルテーマのワークベンチ：暗いキャンバス、レールと会話パネル](docs/screenshots/main-terminal-1440.png) |
+| トップバーの `data-theme-toggle` が paper / terminal を切り替え、選択を localStorage に保存する。 | 両テーマは同じセマンティック Token を消費し、第2の配色を持たない。 |
 
 | ホーム · 390×844 | ワークベンチ · 390×844 |
 | --- | --- |
-| ![モバイルのホーム：1列のタイトル、2つの入口、インクのデータ面](docs/screenshots/home-390.png) | ![モバイルのワークベンチ：1列の会話、入力欄、下部ナビゲーション](docs/screenshots/main-390.png) |
-| モバイルでは1列にし、操作領域の後にデータ面を置く。横スクロールはない。 | ロールカードは上部の入口に畳み、下部はコーチ・プロフィール・経路探索・その他を残す。 |
-
-| 読み込み · 1440×900 | 失敗 · 1440×900 |
-| --- | --- |
-| ![ワークベンチの読み込み状態：実色パネル、プレースホルダー線、読み込み表示](docs/screenshots/loading-1440.png) | ![会話の失敗状態：API未設定の案内と引き続き使えるローカル機能](docs/screenshots/failure-1440.png) |
-| 本番ビルドの初回描画待ち。プレースホルダー線はデータを偽装しない。 | `/api/chat` が503を返すと会話を止め、引き続き使えるローカル機能を明示する。 |
+| ![モバイルのホーム：1列のタイトル、2つの入口、インクのデータ面](docs/screenshots/home-390.png) | ![モバイルのワークベンチ：トップバーの横ナビゲーション、1列の会話と入力欄](docs/screenshots/main-390.png) |
+| モバイルでは1列にし、操作領域の後にデータ面を置く。横スクロールはない。 | レールはトップバーの横ナビゲーション（01–08）になり、ハンバーガーは使わない。会話と入力欄は1列のまま。 |
 
 ---
 
@@ -108,7 +108,7 @@ npm run test       # Vitest ユニットテスト
 | [TypeScript](https://www.typescriptlang.org/) | 型安全性 |
 | [shadcn/ui](https://ui.shadcn.com/) | UIコンポーネントライブラリ |
 | [Tailwind CSS](https://tailwindcss.com/) | スタイリングシステム |
-| [DNDL 2.0](https://github.com/dreamnight16/dreamnight-design) | UI文法、token、マテリアル、モーション。固定版を `public/vendor/dndl` に vendored |
+| [DNDL 3.0 · Precision Paper](https://github.com/dreamnight16/dreamnight-design) | UI文法、セマンティック token、マテリアル、モーション。固定層を `public/vendor/dndl3` にバイト単位で vendored |
 | [Claude API](https://docs.anthropic.com/) | 任意のAIチャット／計画支援 |
 | [lucide-react](https://lucide.dev/) | アイコンライブラリ |
 | ブラウザ localStorage + 静的 JSON | チャット（直近 50 件）、プロフィール、意思決定ログ、実績などのローカル状態。コンテンツデータは `public/data/*.json` から取得し、サーバー側 DB はありません |
@@ -122,10 +122,10 @@ career-compass/
 ├── src/
 │   ├── app/
 │   │   ├── api/{chat,plan,competency}/  # サーバールート（認証 + レート制限）
-│   │   ├── main/page.tsx                # ワークベンチ外殻：DNDL rail + コンテンツルーター
-│   │   ├── layout.tsx                   # ルートレイアウト：DNDL 読み込み、data-product=lab
+│   │   ├── main/page.tsx                # ワークベンチ外殻：d3-rail + d3-topbar + コンテンツルーター
+│   │   ├── layout.tsx                   # ルートレイアウト：tokens.css / dndl.css を読み込み、data-theme=paper
 │   │   ├── page.tsx                     # ホーム
-│   │   └── globals.css                  # shadcn -> --sys-* マッピング、.cc-* 製品レイヤー
+│   │   └── globals.css                  # shadcn -> --d3-* マッピング、.cc-* 製品レイヤー
 │   ├── components/
 │   │   ├── landing/                     # HeroSection、FeatureGrid
 │   │   ├── layout/                      # AppSidebar、ContentRouter
@@ -139,7 +139,7 @@ career-compass/
 │   ├── lib/                              # ai、rag、planner、data-store、achievement…
 │   └── types/
 ├── public/
-│   ├── vendor/dndl/                      # DNDL 2.0：css、js、tokens.json、fonts、VERSION
+│   ├── vendor/dndl3/                     # DNDL 3.0 固定層：tokens.css、dndl.css、js/dndl.js、assets/fonts
 │   └── data/*.json                       # 給与・都市・業界などの静的データ
 ├── docs/
 │   ├── screenshots/                      # README 用スクリーンショット（本番ビルド）
@@ -186,6 +186,13 @@ python main.py
 
 ---
 
+## 制限と既知の境界
+
+- **キーボードとオーバーレイ**：ウェルカムガイド、履歴ドロワー、バッジダイアログは Esc で閉じ、フォーカスをトリガーへ戻す。Tab はダイアログ内に留まる。固定層のメニューも Esc に対応。テーマ切り替えは `dndl-theme` を localStorage に保存する。
+- **静的データ**：ホームの数値と「静的データ・非リアルタイム」表示はビルド時の定数（`src/data/catalog.ts`）であり、ライブ状態ではない。サーバー側データベースはない。
+- **検証範囲**：ビルド、型チェック、121 個のユニットテスト、Edge 監査（1440×900 / 390×844、paper / terminal、9 ルート）が通過。Safari、Firefox、実機のスクリーンリーダーは未検証。
+- **AI は任意**：本番環境で `API_AUTH_TOKEN` 未設定の場合、`/api/chat`、`/api/plan`、`/api/competency` は 503 を返す。プロフィール、リソース、比較、テスト、ルートシミュレーションは AI なしで動作する。
+
 ## コントリビューション
 
 貢献を歓迎します！詳細は [CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。
@@ -200,7 +207,8 @@ python main.py
 
 ## 設計ドキュメント
 
-- [DNDL 2.0 の導入と情報アーキテクチャ](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 の導入と情報アーキテクチャ](docs/design-process/dndl-adoption.md)
+- [DNDL 3.0 逸脱記録](docs/DNDL-DECISIONS.md)
 - [設計の導出：CIP CASVE から四段階の進路盤へ](docs/design-process/design-derivation.md)
 - [製品設計ドキュメント](docs/superpowers/specs/2026-07-16-college-career-maze-design.md)
 - [知識ベース設計ドキュメント](docs/superpowers/specs/2026-07-16-knowledge-base-redesign.md)

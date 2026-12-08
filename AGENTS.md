@@ -19,8 +19,8 @@ A career planning tool for Chinese university students. Helps students see the r
 - `src/app/page.tsx` — Landing page: hero with a real data snapshot + the four-stage board
 - `src/components/landing/FeatureGrid.tsx` — 四段路歧路板 (stages × module entries, real counts)
 - `src/data/catalog.ts` — real numbers shown on the landing page (computed from the data files)
-- `src/app/main/page.tsx` — Main app shell: staged Ink rail + module content
-- `src/components/layout/AppSidebar.tsx` — staged navigation rail (4 stages + optional coach)
+- `src/app/main/page.tsx` — Main app shell: d3-rail + d3-topbar + content router
+- `src/components/layout/AppSidebar.tsx` — navigation rail (8 module routes, shared index)
 - `src/components/chat/ChatInterface.tsx` — Main coaching chat
 - `src/components/chat/ProfileCard.tsx` — 8-dimension role card
 - `src/components/chat/ResourceBrowser.tsx` — Full-page resource directory (310+ links)
@@ -38,36 +38,36 @@ npm run typecheck  # tsc --noEmit
 npm run test       # vitest
 ```
 
-## Design System — DNDL 2.0 (DreamNight Design Language)
+## Design System — DNDL 3.0 (Precision Paper)
 
-The product uses DNDL 2.0 (implementation 2.0.1, upstream `e5327c9`). Read
-`docs/design-process/dndl-adoption.md` for how it is wired in, and
-`public/vendor/dndl/VERSION` for the pinned source.
+The product uses DNDL 3.0 (fixed layer from dreamnight-design `dndl-3.0.0-rc.1`).
+Read `docs/design-process/dndl-adoption.md` for the wiring, `docs/DNDL-DECISIONS.md`
+for every deviation, and `public/vendor/dndl3/tokens.css` for the values.
 
-- Token source of truth: `public/vendor/dndl/tokens.json`. The token block in
-  `public/vendor/dndl/css/dndl.css` is generated from it. **Vendored files are byte-identical
-  to upstream — never edit values in place.**
-- `src/app/layout.tsx` loads `css/dndl.css` and mounts `DndlRuntime`; the document uses
-  `data-product="lab"` (the documented light palette). `js/dndl.js` only drives reveal,
-  stagger and spatial motion.
-- `src/app/globals.css` maps shadcn semantic variables onto `--sys-*` and defines the
-  product-local `--cc-*` / `.cc-*` layer. Do not redefine brand primitives there.
-- Use semantic tokens (`bg-background`, `text-foreground`, `border-border`) first. The
-  Tailwind `dn-*` aliases map to 2.0 reference tokens for the modules that still use them.
+- Fixed layer: `public/vendor/dndl3/tokens.css`, `public/vendor/dndl3/dndl.css`,
+  `public/vendor/dndl3/js/dndl.js` and `public/vendor/dndl3/assets/fonts` are copied
+  byte-identical from upstream. **Never edit values in place.**
+- Three layers: `tokens.css` holds values, `dndl.css` holds implementation, the upstream
+  SPEC holds the rules. The product only sets `data-theme` / `data-density` and writes
+  its own `.cc-*` layout classes.
+- `src/app/layout.tsx` loads `tokens.css` and `dndl.css`, sets `data-theme="paper"` and
+  mounts `DndlRuntime`; `js/dndl.js` drives reveal, motion and `[data-theme-toggle]`
+  (persisted in `localStorage` under `dndl-theme`).
+- Component markup is copied from `pages/components.html` (`d3-btn`, `d3-field`,
+  `d3-table`, `d3-dialog`, ...). Do not fork component CSS or its radius, height or type.
+- Tailwind aliases live in `tailwind.config.ts`: semantic colours map to `--d3-*`,
+  `dn-*` maps to `--d3-accent-1..8`, `borderRadius` is forced to `0`.
 
 Rules that are easy to get wrong:
 
 - **Tailwind v3 silently drops opacity modifiers on `var()` colours.** `bg-primary/10`
-  and `text-muted-foreground/40` generate *nothing*. Use full-strength tokens, or the
-  `.cc-tint-*` classes for tints.
-- Text on the Ink field uses `text-[var(--cc-on-ink)]`; text on a brand colour field uses
-  `text-[var(--ref-ink)]`. Never `text-white`.
-- `text-muted-foreground` maps to `--sys-muted`; it is the only secondary text colour for
-  small text. Do not reach for raw reference tokens to dim text.
-- Shape follows the `--shape-*` scale. Product surfaces use `.d-card` / `.d-panel`;
-  `rounded-full` is only for avatars, dots and status marks.
-- No gradients, glass, blur, inner highlights or acrylic. Surfaces are solid; shadows use
-  `--elev-*` only to explain elevation.
-- Entrance motion comes from DNDL reveal/stagger and runs once; do not replay it on data
-  refresh and do not add decorative infinite motion. Respect reduced-motion.
-- Never fabricate dynamic data. Static values must be labelled as static.
+  generates *nothing*. Use full-strength tokens, or the `.cc-tint-*` classes for tints.
+- Page CSS never writes hex colours. Brand chips and charts are the only exception.
+- Four font roles: serif display, sans body/controls, narrow numerals, mono technical text.
+- Signal (`--d3-signal`) marks state and action only; keep it under 10% of any screen.
+  Use `.cc-ink` / `.d3-ink-field` for large dark blocks instead of a signal field.
+- Control heights are 28 / 32 / 40 / 48 only; navigation hit targets are at least 44px
+  (`--d3-target-min`).
+- Focus must stay visible; dialogs and menus close on Esc and return focus to the trigger.
+- Status never relies on colour alone. Static data is labelled as static — never fabricate
+  live state, timestamps or progress.

@@ -25,11 +25,11 @@ function readToken(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || 'transparent';
 }
 
-/** 粒子配色全部来自 DNDL 2.0 reference token，不使用品牌外颜色。 */
+/** 粒子配色全部来自 DNDL 3.0 语义 Token，不使用品牌外颜色。 */
 const TOKENS_BY_MODE: Record<ParticleMode, string[]> = {
-  'confetti': ['--ref-mint', '--ref-moe-sky', '--ref-acid', '--ref-lilac', '--ref-coral', '--ref-moe-cream', '--ref-slate'],
-  'gold-spark': ['--ref-acid', '--ref-coral', '--ref-moe-sky', '--ref-mint'],
-  'smoke': ['--ref-slate', '--sys-muted', '--ref-slate'],
+  'confetti': ['--d3-accent-1', '--d3-accent-2', '--d3-accent-5', '--d3-accent-4', '--d3-accent-6', '--d3-surface', '--d3-ink-3'],
+  'gold-spark': ['--d3-accent-5', '--d3-accent-6', '--d3-accent-2', '--d3-accent-1'],
+  'smoke': ['--d3-ink-3', '--d3-ink-2', '--d3-ink-3'],
 };
 
 function colorsByMode(mode: ParticleMode): string[] {

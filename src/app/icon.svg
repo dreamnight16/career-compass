@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="歧点">
+  <!-- 品牌方标：直角方块 + 分岔线，颜色取 DNDL 3.0 inverse-surface / inverse-ink。 -->
+  <rect width="64" height="64" fill="#12140f"/>
+  <path d="M32 10v20M32 30 14 52M32 30l18 22" fill="none" stroke="#fbfbf6" stroke-width="6"/>
+  <rect x="26" y="24" width="12" height="12" fill="#12140f" stroke="#fbfbf6" stroke-width="4"/>
+</svg>
