@@ -106,9 +106,9 @@ export function WelcomeGuide() {
                 aria-current={active ? 'step' : undefined}
                 className={`dn-focus flex min-h-12 w-full items-center gap-4 border px-4 py-3 text-left transition-colors ${
                   active
-                    ? 'border-[var(--d3-accent-2)] bg-[var(--d3-accent-2)] text-[var(--d3-ink)]'
+                    ? 'border-[var(--d3-accent-2)] bg-[var(--d3-accent-2)] text-[var(--d3-on-signal)]'
                     : done
-                      ? 'border-[var(--d3-accent-1)] bg-[var(--d3-accent-1)] text-[var(--d3-ink)]'
+                      ? 'border-[var(--d3-accent-1)] bg-[var(--d3-accent-1)] text-[var(--d3-on-signal)]'
                       : 'border-[var(--d3-line-strong)] bg-[var(--d3-surface-sunken)] text-foreground'
                 }`}
               >
@@ -117,10 +117,10 @@ export function WelcomeGuide() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-bold">{s.title}</span>
-                  <span className={`mt-0.5 block text-xs leading-relaxed ${onField ? 'text-[var(--d3-ink)] opacity-80' : 'text-muted-foreground'}`}>{s.desc}</span>
+                  <span className={`mt-0.5 block text-xs leading-relaxed ${onField ? 'text-[var(--d3-on-signal)]' : 'text-muted-foreground'}`}>{s.desc}</span>
                 </span>
                 {done && <Check className="ml-auto h-4 w-4 shrink-0" aria-label="已完成" />}
-                {active && <span className="cc-kicker ml-auto shrink-0">当前</span>}
+                {active && <span className="cc-kicker ml-auto shrink-0 text-[var(--d3-on-signal)]">当前</span>}
               </button>
             );
           })}
